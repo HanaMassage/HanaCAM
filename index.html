@@ -1,0 +1,3873 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#252b18">
+<title>NICHA CRM | สมาชิก</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+
+<style>
+:root{
+  --green:#123d32;
+  --green2:#1d5143;
+  --gold:#c9a96e;
+  --cream:#f7f3e9;
+  --ink:#26352f;
+  --muted:#78827b;
+  --line:#e8e1d3;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Arial,"Noto Sans Thai",sans-serif
+}
+
+button,input{font:inherit}
+button{cursor:pointer}
+
+.app{
+  max-width:520px;
+  margin:auto;
+  min-height:100vh;
+  padding-bottom:85px;
+  background:#fbfaf6
+}
+
+.top{
+  background:linear-gradient(135deg,#0d3028,#1d5143);
+  color:white;
+  padding:22px 20px 25px;
+  border-radius:0 0 26px 26px
+}
+
+.brand{display:flex;justify-content:space-between}
+.brand-name{font-size:13px;letter-spacing:2px;color:#ead7ad}
+.brand-sub{font-size:11px;color:#d9dfd9;margin-top:4px}
+.status{font-size:11px;color:#ead7ad}
+
+.content{padding:18px 16px}
+.page{display:none}
+.page.active{display:block}
+
+.section-title{
+  font-size:18px;
+  color:var(--green);
+  font-weight:bold;
+  margin:6px 0 4px
+}
+
+.section-sub{
+  font-size:12px;
+  color:var(--muted);
+  margin:0 0 16px
+}
+
+.member-card{
+  background:linear-gradient(135deg,#174638,#0b2d25);
+  color:white;
+  border:1px solid #b99a61;
+  border-radius:20px;
+  padding:20px;
+  margin-top:-2px;
+  box-shadow:0 10px 24px #153c3022
+}
+
+.card-head{display:flex;justify-content:space-between}
+.card-label{font-size:10px;letter-spacing:2px;color:#e4d0a5}
+
+.tier{
+  border:1px solid var(--gold);
+  border-radius:20px;
+  padding:5px 11px;
+  font-size:10px;
+  color:#f3dfb4
+}
+
+.member-name{font-size:23px;font-weight:bold;margin:22px 0 3px}
+.member-phone{font-size:12px;color:#d3ddd6}
+
+.points-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-top:20px;
+  gap:12px
+}
+
+.points-number{font-size:38px;color:#f0d7a3;font-weight:bold}
+.points-caption{font-size:11px;color:#e0e6df;margin-top:5px}
+
+.visit-mini{
+  text-align:right;
+  min-width:85px;
+  padding-left:12px;
+  border-left:1px solid #ffffff35
+}
+
+.visit-mini-label{font-size:10px;letter-spacing:1.2px;color:#ead7ad}
+.visit-mini-number{font-size:25px;font-weight:bold;color:#f0d7a3;margin-top:5px;white-space:nowrap}
+.visit-mini-caption{font-size:10px;color:#e0e6df;margin-top:3px}
+
+.card-foot{border-top:1px solid #ffffff2b;margin-top:18px;padding-top:13px}
+.progress-line{height:6px;background:#ffffff35;border-radius:8px;overflow:hidden;margin:9px 0 6px}
+.progress-fill{height:100%;width:0;background:#ead7ad;transition:width .3s}
+
+.progress-text{
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  color:#e0e6df;
+  gap:8px
+}
+
+/* เมนูหลัก 6 ปุ่ม: 2 แถว แถวละ 3 ปุ่ม */
+.quick-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:20px 0;
+  padding:4px 0 12px;
+  width:100%;
+}
+
+.quick{
+  position:relative;
+  overflow:hidden;
+  min-width:0;
+  min-height:115px;
+  border:1px solid #c9a96e;
+  border-radius:15px;
+  background:linear-gradient(145deg,#1d5143,#0d3028);
+  color:#fff;
+  padding:12px 5px;
+  text-align:center;
+  box-shadow:0 5px 13px #123d321c;
+  transition:transform .2s,box-shadow .2s
+}
+
+.quick::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:4px;
+  background:linear-gradient(90deg,#a98243,#f2dfb5,#a98243)
+}
+
+.quick::after{
+  content:"";
+  position:absolute;
+  width:90px;
+  height:90px;
+  right:-38px;
+  bottom:-43px;
+  border:1px solid #d8bd8060;
+  border-radius:50%;
+  pointer-events:none
+}
+
+.quick:active{
+  transform:scale(.97);
+  box-shadow:0 2px 7px #123d3230
+}
+
+.quick .ico{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:45px;
+  height:45px;
+  margin:3px auto 9px;
+  border:1px solid #d7b978;
+  border-radius:50%;
+  background:linear-gradient(145deg,#f5e6c5,#c9a96e);
+  font-size:23px;
+  box-shadow:0 3px 10px #00000025
+}
+
+.quick span:last-child{
+  display:block;
+  position:relative;
+  z-index:1;
+  font-size:11px;
+  font-weight:bold;
+  color:#f5e7c7;
+  line-height:1.4
+}
+
+.panel{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px;
+  margin:12px 0
+}
+
+.panel-title{font-weight:bold;color:var(--green);font-size:14px;margin-bottom:10px}
+
+.row-between{display:flex;justify-content:space-between;align-items:center}
+
+.btn{
+  border:0;
+  border-radius:12px;
+  background:var(--green);
+  color:white;
+  padding:12px 16px;
+  font-weight:bold
+}
+
+.btn.gold{background:var(--gold);color:#2d2a20}
+.btn.full{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.back{
+  border:0;
+  background:transparent;
+  color:var(--green);
+  padding:5px 0 13px;
+  font-size:13px
+}
+
+.item{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid #eee9df
+}
+
+.item:last-child{border-bottom:0}
+.item-title{font-size:13px;font-weight:bold;color:#34453c}
+.item-meta{font-size:11px;color:var(--muted);margin-top:5px}
+.item-points{font-weight:bold;font-size:13px;white-space:nowrap}
+.plus{color:#34835c}
+.minus{color:#a84e45}
+
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:24px 10px}
+
+.field{margin:12px 0}
+.field label{display:block;font-size:12px;color:#5c6a62;margin-bottom:6px}
+
+.field input{
+  width:100%;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:white
+}
+
+.notice{font-size:11px;color:var(--muted);line-height:1.6}
+
+.reward{
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px;
+  margin:10px 0;
+  background:white
+}
+
+.reward h3{font-size:14px;margin:0 0 6px;color:var(--green)}
+.reward .cost{font-size:12px;color:#9a7842;margin-bottom:12px}
+
+.coupon-box{
+  border:1px dashed var(--gold);
+  background:#fffdf7;
+  border-radius:14px;
+  padding:16px;
+  margin:10px 0
+}
+
+.coupon-tag{font-size:10px;letter-spacing:1px;color:#9a7842}
+.coupon-image-frame{
+  display:block;width:100%;height:auto;aspect-ratio:auto;box-sizing:border-box;
+  padding:6px;margin:0 0 14px;overflow:hidden;border:1px solid #d7b96f;
+  border-radius:15px;background:linear-gradient(135deg,#ead5a4,#fff5df 50%,#e5c987);
+  box-shadow:inset 0 0 0 4px #fff7e5,inset 0 0 0 5px #d6b76f;
+}
+.coupon-image{
+  display:block;width:100%;height:auto;max-width:100%;object-fit:contain;
+  padding:0;border-radius:10px;
+}
+.coupon-box h3{margin:7px 0;color:var(--green);font-size:16px}
+.coupon-discount{font-size:22px;font-weight:bold;color:#9a7842;margin:10px 0}
+.coupon-status{font-size:12px;font-weight:bold;margin-top:12px}
+
+.coupon-nav-btn{
+  border:1px solid var(--gold);
+  background:#fffdf7;
+  color:#8b6c38;
+  border-radius:12px;
+  padding:11px 14px;
+  font-size:12px;
+  font-weight:bold
+}
+
+.privilege{
+  display:flex;
+  gap:12px;
+  padding:14px 0;
+  border-bottom:1px solid #eee9df
+}
+
+.privilege:last-child{border:0}
+.privilege-icon{font-size:23px}
+.privilege-name{font-size:14px;font-weight:bold;color:var(--green)}
+.privilege-detail{font-size:12px;color:var(--muted);line-height:1.6;margin-top:5px}
+.privilege-condition{font-size:11px;color:#9a7842;line-height:1.6;margin-top:6px}
+
+.visit-card{
+  background:linear-gradient(135deg,#174638,#0b2d25);
+  color:white;
+  border:1px solid var(--gold);
+  border-radius:20px;
+  padding:20px;
+  margin:12px 0;
+  box-shadow:0 10px 24px #153c3022
+}
+
+.visit-label{font-size:11px;letter-spacing:1.5px;color:#ead7ad}
+.visit-number{font-size:54px;font-weight:bold;color:#f0d7a3;text-align:center;margin:12px 0 0}
+.visit-caption{text-align:center;font-size:12px;color:#e0e6df}
+.visit-progress{height:9px;background:#ffffff35;border-radius:10px;overflow:hidden;margin:14px 0 8px}
+.visit-progress-fill{height:100%;width:0;background:#ead7ad;border-radius:10px;transition:width .3s}
+
+.visit-reward{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:15px;
+  margin:10px 0
+}
+
+.visit-reward h3{margin:0 0 6px;font-size:15px;color:var(--green)}
+.visit-reward .visit-cost{font-size:12px;color:#9a7842;margin:6px 0 12px}
+
+.visit-status{
+  display:inline-block;
+  border-radius:20px;
+  padding:5px 10px;
+  font-size:11px;
+  background:#f2eee4;
+  color:#78643d;
+  margin:5px 0 10px
+}
+
+.visit-status.ready{background:#e8f3eb;color:#286044}
+.visit-history-row{padding:12px 0;border-bottom:1px solid #eee9df}
+.visit-history-row:last-child{border-bottom:0}
+.visit-history-title{font-size:13px;font-weight:bold;color:#34453c}
+.visit-history-meta{font-size:11px;color:var(--muted);margin-top:5px}
+.visit-history-count{font-size:12px;font-weight:bold;margin-top:5px}
+
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(520px,100%);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  background:white;
+  border-top:1px solid var(--line);
+  padding:8px 5px calc(8px + env(safe-area-inset-bottom));
+  z-index:10
+}
+
+.nav-btn{
+  border:0;
+  background:transparent;
+  color:#89928c;
+  font-size:10px;
+  padding:5px 2px
+}
+
+.nav-btn b{display:block;font-size:19px;margin-bottom:3px}
+.nav-btn.active{color:var(--green);font-weight:bold}
+
+.loader{text-align:center;padding:34px 15px;color:var(--muted);font-size:13px}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:92px;
+  transform:translateX(-50%);
+  background:#243c32;
+  color:white;
+  padding:11px 16px;
+  border-radius:12px;
+  font-size:12px;
+  display:none;
+  z-index:30;
+  max-width:90%;
+  text-align:center
+}
+
+.hidden{display:none!important}
+
+.member-disabled-banner{
+  background:#fff0ed;
+  border:1px solid #e7a49b;
+  color:#9c352b;
+  border-radius:15px;
+  padding:16px;
+  margin:0 0 16px;
+  line-height:1.7
+}
+
+.member-disabled-banner strong{display:block;font-size:16px;margin-bottom:6px}
+.member-disabled-banner p{font-size:12px;margin:0}
+
+@media(max-width:360px){
+  .quick-grid{gap:7px}
+  .quick{min-height:108px;padding:11px 3px}
+  .quick .ico{width:40px;height:40px;font-size:21px}
+  .quick span:last-child{font-size:10px}
+}
+
+@media(min-width:400px){
+  .quick{min-height:120px}
+}
+
+/* ===== NICHA LUXURY OLIVE & CHAMPAGNE THEME ===== */
+:root{
+  --green:#687054;
+  --green2:#7b8062;
+  --gold:#b9a071;
+  --cream:#f5ecdc;
+  --ink:#505542;
+  --muted:#898875;
+  --line:#d9c9a8;
+}
+body{
+  background:#687054;
+  color:var(--ink);
+}
+.app{
+  background:#f5ecdc;
+  box-shadow:0 0 35px #30362535;
+}
+.top{
+  background:
+    radial-gradient(ellipse at 8% 15%,#a4a17a30 0 2%,transparent 22%),
+    radial-gradient(ellipse at 96% 82%,#c5b58a24 0 2%,transparent 24%),
+    linear-gradient(135deg,#70785a,#596348 58%,#73785b);
+  color:#f7efdf;
+  border-radius:0 0 26px 26px;
+  border-bottom:1px solid #c8b17e;
+  padding:25px 20px 28px;
+}
+.brand-name{color:#e7d2a5;font-family:Georgia,serif;font-size:18px;letter-spacing:2.5px}
+.brand-sub{color:#f2eadb}
+.status{color:#ead9b5}
+.content{background:#f5ecdc}
+.section-title,.panel-title{color:#555b45}
+.section-sub{color:#8b8977}
+.member-card{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 100% 20%,#b6aa8140 0 2%,transparent 26%),
+    radial-gradient(ellipse at 0% 100%,#c6b78d35 0 2%,transparent 23%),
+    linear-gradient(135deg,#fbf5e9,#f1e6d3);
+  color:#505542;
+  border:1px solid #bda878;
+  border-radius:25px;
+  padding:23px;
+  box-shadow:inset 0 0 0 4px #f5ecdc,inset 0 0 0 5px #d8c49a,0 12px 25px #343b2830;
+}
+.card-label,.tier,.visit-mini-label{color:#9b875c}
+.tier{border-color:#b9a071;background:#f8f1e5;color:#6a684f}
+.member-name{color:#515743;font-family:Georgia,"Noto Serif Thai",serif;font-size:27px}
+.member-phone,.points-caption,.visit-mini-caption{color:#777762}
+.points-number,.visit-mini-number{color:#596348}
+.visit-mini{border-left:1px solid #d7c8a9}
+.card-foot{border-top:1px solid #d8c9aa}
+.progress-text{color:#696b55}
+.progress-line{background:#e5dac3}
+.progress-fill{background:#687054}
+.quick{
+  background:linear-gradient(145deg,#fbf5e9,#f0e5d2);
+  color:#555b45;
+  border:1px solid #c5ad7d;
+  border-radius:19px;
+  box-shadow:0 5px 14px #4b503f18,inset 0 0 0 3px #fbf5e9,inset 0 0 0 4px #dfcfad;
+}
+.quick::before{background:linear-gradient(90deg,#b49a68,#ead9b3,#b49a68);height:3px}
+.quick::after{border-color:#b6a47755}
+.quick .ico{
+  border:1px solid #c5ad7d;
+  background:linear-gradient(145deg,#fffaf0,#e8dcc4);
+  color:#8d805d;
+  box-shadow:0 3px 10px #766b4b18;
+}
+.quick span:last-child{color:#555b45}
+.panel,.reward,.visit-reward{
+  background:#fbf6eb;
+  border:1px solid #d9c9a8;
+  border-radius:18px;
+  box-shadow:0 4px 12px #555b4510;
+}
+.item{border-bottom-color:#e5dac5}
+.item-title,.visit-history-title{color:#555b45}
+.item-meta,.visit-history-meta{color:#898875}
+.btn{background:#687054;color:#fff8e9}
+.btn.gold{background:#c2aa79;color:#4e503d}
+.back{color:#687054}
+.field label{color:#666a53}
+.field input{background:#fffaf1;border-color:#d9c9a8;color:#505542}
+.notice{color:#898875}
+.reward h3,.visit-reward h3,.privilege-name{color:#555b45}
+.reward .cost,.privilege-condition,.coupon-tag{color:#9b875c}
+.coupon-box{
+  background:#fbf5e9;
+  border-color:#b9a071;
+  color:#505542;
+}
+.coupon-box h3{color:#555b45}
+.coupon-discount{color:#9b875c}
+.coupon-nav-btn{background:#f8f0e2;color:#786b4b;border-color:#c5ad7d}
+.privilege{border-bottom-color:#e5dac5}
+.privilege-detail{color:#898875}
+.visit-card{
+  background:linear-gradient(135deg,#70785a,#596348);
+  color:#f8f0e2;
+  border:1px solid #c5ad7d;
+  box-shadow:0 10px 24px #343b2825;
+}
+.visit-label{color:#e8d6ae}
+.visit-number{color:#f4e5c5}
+.visit-caption{color:#f0eadc}
+.visit-progress{background:#ffffff45}
+.visit-progress-fill{background:#e5d2a8}
+.visit-status{background:#eee5d3;color:#766b4b}
+.visit-status.ready{background:#e8eadc;color:#586348}
+.bottom-nav{
+  background:#f5ecdc;
+  border-top:1px solid #cdbb96;
+  box-shadow:0 -5px 18px #4b503f12;
+}
+.nav-btn{color:#9a957f}
+.nav-btn.active{color:#687054}
+.toast{background:#596348;color:#fff8e9}
+.member-disabled-banner{background:#f8e9e2;border-color:#d7a89a;color:#8d4037}
+@media(max-width:360px){
+  .member-card{padding:19px}
+}
+
+/* ===== NICHA MEMBER CARD: OLIVE GREEN EDITION ===== */
+.member-card{
+  background:
+    radial-gradient(ellipse at 100% 0%,#d8c6a025 0 2%,transparent 32%),
+    radial-gradient(ellipse at 0% 100%,#f5ecdc18 0 2%,transparent 28%),
+    linear-gradient(135deg,#7b8062 0%,#687054 52%,#596348 100%);
+  color:#f5ecdc;
+  border:1px solid #c6ad7a;
+  box-shadow:inset 0 0 0 4px #687054,inset 0 0 0 5px #c6ad7a,0 12px 25px #343b2838;
+}
+.member-card .card-label,
+.member-card .visit-mini-label{color:#e8d9b8}
+.member-card .tier{
+  border-color:#d8c6a0;
+  background:#f5ecdc20;
+  color:#f5ecdc;
+}
+.member-card .member-name{color:#fff9ed}
+.member-card .member-phone,
+.member-card .points-caption,
+.member-card .visit-mini-caption{color:#eee6d5}
+.member-card .points-number,
+.member-card .visit-mini-number{color:#f0dfb8}
+.member-card .visit-mini{border-left:1px solid #f5ecdc55}
+.member-card .card-foot{border-top:1px solid #f5ecdc55}
+.member-card .progress-text{color:#f5ecdc}
+.member-card .progress-line{background:#f5ecdc55}
+.member-card .progress-fill{background:#d8c6a0}
+
+
+/* ===== NICHA MEMBER CARD: OLIVE GREEN + CHAMPAGNE GOLD ===== */
+.member-card{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 100% 15%,#d8c6a033 0 2%,transparent 28%),
+    radial-gradient(ellipse at 0% 100%,#f5ebd322 0 2%,transparent 25%),
+    linear-gradient(135deg,#7b8062 0%,#687054 52%,#505a43 100%);
+  color:#f5ebdd;
+  border:1px solid #c6ad7a;
+  border-radius:25px;
+  padding:23px;
+  box-shadow:inset 0 0 0 4px #687054,inset 0 0 0 5px #c6ad7a,0 12px 25px #343b2838;
+}
+.member-card .card-label,
+.member-card .visit-mini-label{color:#ead9b5}
+.member-card .tier{
+  border:1px solid #d8c6a0;
+  background:#f5ebdd1a;
+  color:#f5ebdd;
+}
+.member-card .member-name{color:#fff8e9}
+.member-card .member-phone,
+.member-card .points-caption,
+.member-card .visit-mini-caption{color:#eee6d5}
+.member-card .points-number,
+.member-card .visit-mini-number{color:#f0dcae}
+.member-card .visit-mini{border-left:1px solid #f5ebdd55}
+.member-card .card-foot{border-top:1px solid #f5ebdd55}
+.member-card .progress-text{color:#f2eadb}
+.member-card .progress-line{background:#ffffff45}
+.member-card .progress-fill{background:#e3d0a5}
+
+
+/* =========================================================
+   NICHA MEMBER — LUXURY GOLD SPA THEME
+   ปรับเฉพาะ CSS / หน้าตา ไม่เปลี่ยน JavaScript หรือ API
+   ========================================================= */
+:root{
+  --green:#4a2b08;
+  --green2:#6c410d;
+  --gold:#d6a43e;
+  --cream:#fff0cf;
+  --ink:#432b12;
+  --muted:#8a6a3b;
+  --line:#e4c47e;
+}
+html{background:#f7e4b9}
+body{
+  background:
+    radial-gradient(ellipse at 8% 8%,#fff9e9 0,transparent 32%),
+    radial-gradient(ellipse at 95% 45%,#e9c77e55 0,transparent 30%),
+    linear-gradient(180deg,#f7e5bd,#fff3d7 55%,#f4dfb0);
+  color:#4b2d0c;
+  font-family:Arial,"Noto Sans Thai",sans-serif;
+}
+.app{
+  max-width:520px;
+  background:linear-gradient(180deg,#fff0cf,#fff8e8 46%,#f8e8c4);
+  box-shadow:0 0 35px #6e440d20;
+  padding-bottom:100px;
+}
+.top{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:27px 20px 30px;
+  border-radius:0 0 30px 30px;
+  border-bottom:4px solid #d5a13a;
+  background:
+    radial-gradient(ellipse at 50% -20%,#98600c 0,#4a2600 58%,#241300 100%);
+  box-shadow:0 7px 20px #5b350b35;
+}
+.top:before,.top:after{
+  content:"✿";
+  position:absolute;
+  color:#e4b74e;
+  opacity:.28;
+  font-size:72px;
+  line-height:1;
+  pointer-events:none;
+}
+.top:before{left:-7px;bottom:-9px;transform:rotate(-25deg)}
+.top:after{right:-5px;top:13px;transform:rotate(20deg)}
+.brand{position:relative;z-index:1;display:block}
+.brand-name{
+  font-family:Georgia,serif;
+  font-size:27px;
+  letter-spacing:3px;
+  font-weight:bold;
+  color:#f7d77e;
+  text-shadow:0 2px 8px #000;
+}
+.brand-sub{font-size:13px;color:#ffedc2;margin-top:6px}
+.status{
+  position:absolute;right:0;top:0;
+  color:#ffedc2;font-size:11px;
+}
+.content{padding:20px 16px 22px}
+.section-title{color:#70420c}
+.section-sub{color:#9a7846}
+.member-card{
+  position:relative;
+  overflow:hidden;
+  margin-top:0;
+  padding:22px;
+  border:3px double #f4ce67;
+  border-radius:25px;
+  color:#fff0c8;
+  background:
+    radial-gradient(ellipse at 100% 85%,#d6a33a45 0 3%,transparent 32%),
+    radial-gradient(ellipse at 0% 0%,#f7d77a20 0 3%,transparent 34%),
+    linear-gradient(135deg,#78480b 0%,#4a2804 48%,#2b1702 100%);
+  box-shadow:inset 0 0 0 4px #5c3507,inset 0 0 0 6px #d9aa47,
+             0 12px 26px #70450d40;
+}
+.member-card:after{
+  content:"✿";
+  position:absolute;
+  right:10px;bottom:55px;
+  font-size:90px;line-height:1;
+  color:#f0c45c;opacity:.10;pointer-events:none;
+}
+.member-card .card-label,.member-card .visit-mini-label{color:#f4d77f}
+.member-card .tier{
+  border:1px solid #f0ce78;
+  background:#fff0c51c;color:#fff0c8;
+}
+.member-card .member-name{color:#fff4d5;font-family:Georgia,"Noto Serif Thai",serif}
+.member-card .member-phone,.member-card .points-caption,
+.member-card .visit-mini-caption{color:#f6e4bc}
+.member-card .points-number,.member-card .visit-mini-number{
+  color:#ffe18a;text-shadow:0 2px 12px #ffcf58;
+}
+.member-card .visit-mini{border-left:1px solid #f2d27c88}
+.member-card .card-foot{border-top:1px solid #f2d27c77}
+.member-card .progress-text{color:#f9e9c7}
+.member-card .progress-line{background:#ffffff3b;height:8px}
+.member-card .progress-fill{background:linear-gradient(90deg,#f6d36c,#fff0a8,#c58a20)}
+.quick-grid{gap:10px;margin:18px 0 20px}
+.quick{
+  min-height:120px;
+  border:2px solid #d8a53d;
+  border-radius:18px;
+  color:#fff0c8;
+  background:
+    radial-gradient(circle at 50% 35%,#9a641a 0,#613705 48%,#351d02 100%);
+  box-shadow:inset 0 0 0 2px #4d2b04,inset 0 0 0 3px #e4b84e,
+             0 6px 14px #6d430e30;
+}
+.quick:before{
+  height:3px;
+  background:linear-gradient(90deg,#9e6a1b,#fff0a8,#c48b26);
+}
+.quick:after{border-color:#f4d27b55}
+.quick .ico{
+  width:54px;height:54px;
+  border:1px solid #f8d777;
+  background:radial-gradient(circle,#fff2b8,#d89d2f 68%,#89500a);
+  color:#5a3204;
+  box-shadow:0 0 14px #ffd96c88;
+}
+.quick span:last-child{color:#fff0c8;font-size:11px}
+.panel{
+  background:linear-gradient(145deg,#fff8e7,#f9e7bf);
+  border:1px solid #dfb85e;
+  border-radius:18px;
+  box-shadow:0 4px 13px #8b5a1420;
+}
+.panel-title{color:#6c410d}
+.item{border-bottom-color:#ead7ae}
+.item-title{color:#59370e}
+.item-meta{color:#967747}
+.item-points{color:#6d480f}
+.btn{
+  background:linear-gradient(135deg,#82500e,#4a2a05);
+  color:#fff0c9;
+  box-shadow:0 4px 10px #71470e30;
+}
+.btn.gold{
+  background:linear-gradient(135deg,#f1d17b,#c18a2d);
+  color:#482b06;
+}
+.back{color:#82500e}
+.field label{color:#79531b}
+.field input{
+  border-color:#dfc17c;
+  background:#fffaf0;
+  color:#4b2d0c;
+}
+.reward{
+  border-color:#dfbd70;
+  background:linear-gradient(145deg,#fff9ea,#f9e8c3);
+}
+.reward h3{color:#6c410d}
+.reward .cost{color:#956719}
+.coupon-box{background:#fff8e8;border-color:#d7a844}
+.coupon-box h3,.privilege-name{color:#6c410d}
+.coupon-nav-btn{
+  border-color:#d5a342;background:#fff4d8;color:#70430b;
+}
+.privilege{border-bottom-color:#ead7ae}
+.privilege-detail,.notice{color:#896b3e}
+.privilege-condition{color:#96691e}
+.visit-card{
+  background:linear-gradient(135deg,#75470b,#3d2304);
+  border:2px solid #d9aa47;
+  box-shadow:inset 0 0 0 3px #4e2d05,0 8px 20px #70450d30;
+}
+.visit-label{color:#f5d77f}
+.visit-number{color:#ffe18a}
+.visit-caption{color:#f8e7c3}
+.visit-progress{background:#ffffff44}
+.visit-progress-fill{background:linear-gradient(90deg,#e9b949,#fff0a8)}
+.visit-status{background:#f7e7c3;color:#785116}
+.visit-status.ready{background:#f5d77f;color:#593500}
+.bottom-nav{
+  background:linear-gradient(180deg,#fff3d8,#e8c77e);
+  border:2px solid #d5a13a;
+  border-bottom:0;
+  border-radius:22px 22px 0 0;
+  box-shadow:0 -6px 22px #75490e30;
+  padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+}
+.nav-btn{
+  color:#79531c;
+  font-size:11px;
+}
+.nav-btn b{font-size:22px;color:inherit}
+.nav-btn.active{
+  color:#fff0c5;
+  background:linear-gradient(145deg,#86520b,#3c2204);
+  border:1px solid #f0ca62;
+  border-radius:14px;
+  box-shadow:inset 0 0 0 2px #d7a440;
+}
+.toast{background:#593407;color:#fff0ca}
+.member-disabled-banner{background:#fff0e5;border-color:#d59b76;color:#8d4037}
+.loader{color:#8c6a36}
+.empty{color:#8c6a36}
+@media(max-width:380px){
+  .content{padding-left:12px;padding-right:12px}
+  .member-card{padding:19px}
+  .quick-grid{gap:7px}
+  .quick{min-height:112px}
+  .quick span:last-child{font-size:10px}
+}
+
+
+/* ===== FINAL VISUAL REDESIGN: NICHA SPA GOLD MEMBER ===== */
+:root{--green:#261704;--green2:#4a2b08;--gold:#e9bd55;--cream:#1b1003;--ink:#f8e7b9;--muted:#d0b879;--line:#b98528}
+html,body{background:#160d02!important;color:#f7e5b1!important}
+body{background:radial-gradient(ellipse at 50% 0%,#573500 0,#261602 42%,#100900 100%)!important}
+.app{background:linear-gradient(180deg,#1b1003,#2b1904 55%,#160d02)!important;box-shadow:0 0 45px #000!important}
+.top{position:relative;overflow:hidden;text-align:center;background:linear-gradient(145deg,#5d3905,#241300 55%,#120900)!important;border-radius:0 0 26px 26px;border:1px solid #dcae43;border-top:0;box-shadow:inset 0 -3px 0 #704607,0 8px 20px #0009;padding:28px 18px 30px!important}
+.top:before,.top:after{content:"✿";position:absolute;font-size:72px;color:#e7b849;opacity:.35;pointer-events:none;text-shadow:0 0 15px #e7b849}
+.top:before{left:-8px;bottom:-17px;transform:rotate(-25deg)}.top:after{right:-8px;top:7px;transform:rotate(20deg)}
+.brand{position:relative;z-index:1;display:block!important}.brand-name{font-family:Georgia,serif;font-size:25px!important;letter-spacing:3px;color:#ffe18a!important;text-shadow:0 2px 1px #5a3300,0 0 12px #e7b849}.brand-sub{font-size:12px!important;color:#f5dfaa!important}.status{position:absolute;right:0;top:0;color:#e8c66d!important}
+.content{padding:18px 14px!important}.section-title,.panel-title{color:#f1cd72!important}.section-sub{color:#c9ae71!important}
+.member-card{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 88% 82%,#95620b66,transparent 30%),radial-gradient(ellipse at 8% 0%,#f0c45b22,transparent 35%),linear-gradient(135deg,#70480a 0%,#3a2405 45%,#1b1003 100%)!important;color:#ffedc4!important;border:2px solid #e8b94d!important;border-radius:25px!important;padding:22px!important;box-shadow:inset 0 0 0 3px #382100,inset 0 0 0 5px #b78020,inset 0 0 24px #e7b84935,0 14px 25px #000b!important}
+.member-card:before{content:"";position:absolute;inset:8px;border:1px solid #f3d47d88;border-radius:18px;pointer-events:none;z-index:-1}
+.member-card:after{content:"✿";position:absolute;right:-10px;bottom:-26px;font-size:130px;line-height:1;color:#eac15c30;text-shadow:0 0 20px #e6b44344;pointer-events:none;z-index:-1}
+.card-label{color:#ffe29a!important;letter-spacing:2px}.tier{background:linear-gradient(145deg,#fbe5a0,#a56b13)!important;color:#2b1802!important;border:1px solid #ffe8a5!important;box-shadow:inset 0 1px 2px #fff8d9,0 3px 7px #0008}
+.member-name{color:#fff1c9!important;text-shadow:0 2px 3px #0009}.member-phone{color:#f1dca8!important}.points-number,.visit-mini-number{color:#ffe08a!important;text-shadow:0 2px 3px #0009}.points-caption,.visit-mini-label,.visit-mini-caption,.progress-text{color:#f2dfb4!important}.visit-mini{border-left:1px solid #e6c16b88!important}.card-foot{border-top:1px solid #e6c16b88!important}.progress-line{height:9px!important;background:#100900!important;border:1px solid #bd8c2d}.progress-fill{background:linear-gradient(90deg,#9c650b,#ffe68d,#b47b17)!important;box-shadow:0 0 8px #e9bd55}
+.quick-grid{gap:9px!important;margin:18px 0!important}.quick{background:linear-gradient(145deg,#f8df96 0%,#bd8423 22%,#593504 23%,#211302 100%)!important;color:#fff1c9!important;border:2px solid #e7b94b!important;border-radius:17px!important;min-height:116px!important;box-shadow:inset 0 0 0 2px #4c2b02,inset 0 0 0 4px #c18a27,0 7px 14px #0009!important}.quick:before{height:3px!important;background:linear-gradient(90deg,#7e4c07,#fff0b2,#9d640e)!important}.quick:after{border-color:#f1d07866!important}.quick .ico{background:linear-gradient(145deg,#fff2c4,#d8a63e)!important;color:#4b2b03!important;border:2px solid #f4d77d!important;box-shadow:inset 0 2px 4px #fff9dd,0 4px 8px #0008!important}.quick span:last-child{color:#ffe8ad!important;text-shadow:0 1px 3px #000!important}
+.panel{background:linear-gradient(145deg,#3a2508,#1b1003)!important;border:1px solid #c18a2b!important;border-radius:18px!important;color:#f8e7b9!important;box-shadow:inset 0 0 0 2px #6c450d,0 7px 16px #0007!important}.item{border-bottom-color:#9d742c!important}.item-title,.field label{color:#f5d98e!important}.item-meta,.empty{color:#d0b879!important}.item-points{color:#f4d580!important}.btn{background:linear-gradient(145deg,#eac45e,#8b570b)!important;color:#241400!important;border:1px solid #ffe5a0!important;box-shadow:inset 0 1px 2px #fff8d7,0 4px 8px #0007!important}.btn.gold{background:linear-gradient(145deg,#fff0b5,#bd8423)!important;color:#281700!important}.back{color:#f1cd72!important}.field input{background:#1b1003!important;color:#ffedc4!important;border:1px solid #b98528!important}.nav-btn{color:#d9bd77!important}.nav-btn.active{background:linear-gradient(145deg,#8b570b,#291803)!important;color:#ffe7a1!important;border:1px solid #e9bd55!important;box-shadow:inset 0 0 0 2px #6f450b,0 3px 10px #0008!important}.toast{background:#5b3707!important;color:#ffedc4!important}.member-disabled-banner{background:#321a06!important;border-color:#c88735!important;color:#ffdfb4!important}
+@media(max-width:380px){.member-card{padding:18px!important}.quick-grid{gap:7px!important}}
+
+
+/* NICHA REWARD IMAGE CARD — static image presentation only */
+.reward{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #d8bd7c!important;
+  border-radius:20px!important;
+  padding:14px!important;
+  background:linear-gradient(145deg,#fffaf0 0%,#fff2d7 58%,#f7e5bd 100%)!important;
+  box-shadow:0 8px 22px #7a51151a,inset 0 0 0 3px #fff8e8;
+}
+.reward-image-frame{
+  position:relative;
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:auto;
+  box-sizing:border-box;
+  padding:6px;
+  overflow:hidden;
+  border:1px solid #d7b96f;
+  border-radius:15px;
+  margin:0 0 14px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#fff9e8 0%,transparent 60%),
+    linear-gradient(135deg,#ead5a4,#fff5df 50%,#e5c987);
+  box-shadow:inset 0 0 0 4px #fff7e5,inset 0 0 0 5px #d6b76f;
+}
+.reward-image{
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:100%;
+  object-fit:contain;
+  padding:0;
+  border-radius:10px;
+}
+.reward-image-frame.no-image{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:150px;
+}
+.reward-image-frame.no-image{
+  color:#92733c;
+  font-family:Georgia,serif;
+  font-size:18px;
+  letter-spacing:3px;
+  font-weight:600;
+  text-shadow:0 1px #fff8e9;
+}
+.reward h3{font-size:15px!important;line-height:1.5;margin:0 0 7px!important;color:#65400d!important}
+.reward .cost{font-size:13px!important;font-weight:700;color:#9b701f!important;margin-bottom:13px!important}
+.reward .btn.full{border-radius:12px;box-shadow:0 5px 12px #7b4e1025}
+@media(max-width:360px){.reward{padding:11px!important}.reward-image-frame{border-radius:12px}}
+
+
+/* NICHA INDEX: clearer point history + detailed member profile */
+.history-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.history-summary-card{padding:13px;border:1px solid #d9c69d;border-radius:14px;background:linear-gradient(145deg,#fffdf7,#f3ead8)}
+.history-summary-card span{display:block;font-size:11px;color:#817456;margin-bottom:6px}
+.history-summary-card strong{font-size:20px;color:#526047;font-weight:700}
+.history-group{margin:13px 0 0;padding:12px;border:1px solid #e7dcc5;border-radius:14px;background:#fffdf8}
+.history-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:13px;font-weight:700;color:#4d5b43}
+.history-group-head small{font-size:11px;font-weight:500;color:#8b8068}
+.history-group .item{padding:11px 0}
+.history-group .item-title{line-height:1.5}
+.history-group .item-meta{line-height:1.5}
+.member-info-card{padding:17px;border:1px solid #c9ad72;border-radius:20px;background:linear-gradient(150deg,#fffdf7,#f3ead8);box-shadow:0 8px 20px #47391b12;color:#3d4936}
+.member-info-heading{display:flex;align-items:center;gap:12px;padding-bottom:15px;margin-bottom:14px;border-bottom:1px solid #dfd1b3}
+.member-info-emblem{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid #c5a45e;background:#687054;color:#f8edcf;font-family:Georgia,serif;font-size:22px}
+.member-info-kicker{font-size:10px;letter-spacing:1.5px;color:#9a7b3f}
+.member-info-heading-title{font-size:17px;font-weight:700;color:#4b5740;margin-top:3px}
+.member-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.member-info-cell{min-width:0;padding:11px;border-radius:12px;background:#ffffffa8;border:1px solid #e9dfca}
+.member-info-cell span,.member-info-stats span{display:block;font-size:11px;color:#8b806b;margin-bottom:6px}
+.member-info-cell strong{display:block;font-size:13px;line-height:1.5;overflow-wrap:anywhere;color:#394638;font-weight:600}
+.member-info-stats{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.member-info-stats>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:12px;background:#687054;color:#f8edcf}
+.member-info-stats span{color:#e5d8b9;margin:0}
+.member-info-stats strong{font-size:14px;color:#fff0c9;text-align:right}
+.member-info-note{font-size:11px;line-height:1.7;color:#8b806b;margin:14px 2px 0}
+@media(max-width:360px){.member-info-grid{grid-template-columns:1fr}.history-summary-card strong{font-size:18px}}
+
+
+/* ===== NICHA CAM SPA LUXURY OLIVE & CHAMPAGNE — VISUAL ONLY ===== */
+:root{
+  --green:#303725;
+  --green2:#454b32;
+  --gold:#c6a14e;
+  --cream:#f7f5f1;
+  --ink:#343728;
+  --muted:#817f70;
+  --line:#d8cba9;
+}
+html,body{background:#20251b!important;color:#343728!important}
+body{background:linear-gradient(180deg,#20251b 0,#343a28 31%,#f7f5f1 31.1%,#f7f5f1 100%)!important;font-family:Arial,"Noto Sans Thai",sans-serif}
+.app{background:#f7f5f1!important;box-shadow:0 0 35px #0002!important;padding-bottom:100px!important}
+.top{
+  background:radial-gradient(ellipse at 50% 0%,#51563a 0,#303625 54%,#1e241a 100%)!important;
+  border:0!important;border-bottom:1px solid #b99b51!important;border-radius:0 0 28px 28px!important;
+  box-shadow:0 8px 22px #15190f55!important;padding:25px 18px 30px!important;color:#f8f3e7!important
+}
+.top:before,.top:after{color:#c6a14e!important;opacity:.16!important}
+.brand-name{color:#d5b76b!important;font-family:Georgia,"Noto Serif Thai",serif!important;letter-spacing:2.5px!important;text-shadow:none!important}
+.brand-sub{color:#e8dfc9!important}.status{color:#d7c28d!important}
+.content{background:#f7f5f1!important;padding:18px 14px!important}
+.section-title,.panel-title{color:#424831!important}
+.member-card{
+ background:radial-gradient(ellipse at 90% 90%,#8b885733,transparent 34%),radial-gradient(ellipse at 10% 0%,#d5c17a25,transparent 36%),linear-gradient(135deg,#77794e 0%,#4c5238 46%,#252b20 100%)!important;
+ color:#f8f2e2!important;border:1px solid #bfa45e!important;border-radius:24px!important;padding:22px!important;
+ box-shadow:inset 0 0 0 1px #d6bd7955,0 10px 24px #22261930!important
+}
+.member-card:before{border:1px solid #d6bd7966!important;border-radius:18px!important}
+.member-card:after{color:#d7b96720!important;text-shadow:none!important}
+.card-label{color:#ead9a8!important}.tier{background:linear-gradient(135deg,#f0dfad,#c6a14e)!important;color:#343625!important;border:1px solid #f5e6b9!important;box-shadow:none!important}
+.member-name{color:#fffaf0!important;text-shadow:none!important}.member-phone{color:#eee5ce!important}
+.points-number,.visit-mini-number{color:#f0d58d!important;text-shadow:none!important}
+.points-caption,.visit-mini-label,.visit-mini-caption,.progress-text{color:#f1e7ce!important}
+.visit-mini{border-left:1px solid #e8d7a655!important}.card-foot{border-top:1px solid #e8d7a655!important}
+.progress-line{background:#292e22!important;border:1px solid #bca15c!important}.progress-fill{background:linear-gradient(90deg,#a98531,#e8d18d,#b18a39)!important;box-shadow:none!important}
+.quick-grid{gap:8px!important;margin:16px 0 22px!important}
+.quick{
+ background:linear-gradient(145deg,#fffefd,#f4f1eb)!important;color:#3d432d!important;
+ border:1px solid #e6e0d5!important;border-radius:20px!important;min-height:112px!important;
+ box-shadow:0 5px 14px #29271918!important
+}
+.quick:before{height:0!important;background:none!important}.quick:after{border-color:#d8cba966!important}
+.quick .ico{background:transparent!important;color:#454b32!important;border:0!important;box-shadow:none!important}
+.quick span:last-child{color:#353a2a!important;text-shadow:none!important}
+.panel{background:#fffdfa!important;border:1px solid #e6e0d5!important;border-radius:18px!important;color:#343728!important;box-shadow:0 5px 16px #29271912!important}
+.item{border-bottom-color:#e8e2d7!important}.item-title,.field label{color:#414831!important}.item-meta,.empty{color:#817f70!important}.item-points{color:#a18135!important}
+.btn{background:linear-gradient(135deg,#d9bd70,#b18c3e)!important;color:#2d311f!important;border:1px solid #e8d69b!important;box-shadow:0 3px 9px #6e572019!important}
+.btn.gold{background:linear-gradient(135deg,#e8d49a,#c4a04d)!important;color:#303322!important}
+.back{color:#687054!important}.field input{background:#fffdfa!important;color:#343728!important;border:1px solid #d8cba9!important}
+.nav-btn{color:#e5dcc6!important}.nav-btn.active{background:linear-gradient(145deg,#d8b65d,#b58b35)!important;color:#303522!important;border:1px solid #e8d69b!important;border-radius:50%!important;box-shadow:0 4px 14px #a17d2d55!important}
+.toast{background:#414831!important;color:#fff8e8!important}.member-disabled-banner{background:#f4eee3!important;border-color:#d8cba9!important;color:#665a40!important}
+.reward{background:linear-gradient(145deg,#fffdfa,#f5f0e6)!important;border-color:#d9c99f!important;box-shadow:0 7px 18px #44391b12!important}
+.reward h3{color:#414831!important}.reward .cost{color:#9b7a32!important}
+.history-summary-card{background:#fffdfa!important;border-color:#e3d8c1!important}.history-summary-card strong{color:#50563a!important}
+.history-group{background:#fffdfa!important;border-color:#e8e1d4!important}.history-group-head{color:#414831!important}
+.member-info-card{background:linear-gradient(150deg,#fffdfa,#f3eee4)!important;color:#3d4936!important}
+.member-info-emblem{background:#414831!important;color:#f8edcf!important}
+.member-info-stats>div{background:#4a5037!important;color:#f8edcf!important}
+@media(max-width:380px){.member-card{padding:18px!important}.quick-grid{gap:7px!important}.quick{min-height:105px!important}}
+
+
+/* ===== NICHA CAM MEMBER HOME — REFERENCE DESIGN ===== */
+:root{
+  --olive-950:#171b10;
+  --olive-900:#252b18;
+  --olive-800:#343b22;
+  --olive-700:#454d2d;
+  --olive-600:#626b43;
+  --champagne:#d8b765;
+  --champagne-light:#f0d99a;
+  --cream:#f8f5ef;
+  --cream-2:#fffdfa;
+  --ink:#303323;
+  --muted:#777765;
+  --line:#e7e0d4;
+}
+html,body{background:var(--cream)!important;color:var(--ink)!important}
+body{
+  background:linear-gradient(180deg,#1b2014 0,#272d1b 335px,#f8f5ef 335px,#f8f5ef 100%)!important;
+  font-family:"Noto Sans Thai",Arial,sans-serif!important;
+}
+.app{
+  max-width:520px!important;
+  min-height:100vh;
+  background:transparent!important;
+  box-shadow:none!important;
+  padding-bottom:108px!important;
+  overflow:hidden;
+}
+.top{
+  position:relative!important;
+  min-height:178px;
+  padding:26px 20px 78px!important;
+  margin:0!important;
+  overflow:visible!important;
+  text-align:center!important;
+  border:0!important;
+  border-radius:0 0 30px 30px!important;
+  background:
+    radial-gradient(ellipse at 50% 5%,#41482a 0,#2a301d 45%,#171b10 100%)!important;
+  box-shadow:none!important;
+}
+.top:before,.top:after{content:none!important}
+.top-tools{
+  display:grid;grid-template-columns:52px 1fr 52px;align-items:center;
+  gap:8px;position:relative;z-index:5;
+}
+.top-icon{
+  position:relative;width:46px;height:46px;border:1px solid #d8c58c33;
+  border-radius:50%;background:#ffffff12;color:#fffdf5;
+  font-size:27px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px #0002;
+}
+.menu-trigger{font-size:25px}
+.notification-trigger{font-size:26px}
+.notification-dot{
+  position:absolute;right:-1px;top:-3px;width:18px;height:18px;border-radius:50%;
+  background:#c84b3d;color:white;font-size:11px;line-height:18px;font-weight:bold;
+}
+.brand{
+  display:flex!important;justify-content:center;align-items:center;gap:9px;
+  text-align:left!important;min-width:0;
+}
+.brand-mark{
+  font-family:Georgia,serif;font-size:44px;line-height:1;color:var(--champagne);
+  transform:rotate(-18deg);text-shadow:0 2px 10px #d6b35c30;
+}
+.brand-name{
+  font-family:Georgia,"Noto Serif Thai",serif!important;
+  font-size:25px!important;letter-spacing:2px!important;font-weight:500!important;
+  line-height:1.1;color:var(--champagne-light)!important;text-shadow:none!important;
+}
+.brand-sub{
+  font-size:10px!important;letter-spacing:2.2px!important;
+  color:#e5d5a7!important;margin-top:5px!important;
+}
+.status{
+  position:absolute!important;left:50%;bottom:54px;transform:translateX(-50%);
+  font-size:10px!important;color:#d7cba6!important;white-space:nowrap;
+}
+.member-menu{
+  display:none;position:absolute;z-index:20;left:18px;top:78px;width:230px;
+  padding:8px;background:#fdfaf3;border:1px solid #d8c58c;border-radius:14px;
+  box-shadow:0 12px 30px #0004;text-align:left;
+}
+.member-menu.open{display:block}
+.member-menu button{
+  display:block;width:100%;padding:11px 12px;border:0;border-bottom:1px solid #eee6d7;
+  background:transparent;color:#3e452b;text-align:left;font-size:13px;
+}
+.member-menu button:last-child{border-bottom:0}
+.content{padding:0 16px 22px!important;margin-top:-55px!important;position:relative;z-index:2}
+#homePage .member-card{
+  position:relative;overflow:hidden;margin:-2px 0 14px!important;padding:22px 20px 18px!important;
+  border:1px solid #bba45e!important;border-radius:23px!important;color:#fffdf2!important;
+  background:
+    radial-gradient(circle at 100% 100%,#d6b75b20 0 2%,transparent 32%),
+    radial-gradient(circle at 0 0,#d6b75b12 0 2%,transparent 35%),
+    linear-gradient(125deg,#646b3d 0%,#3a4127 48%,#252b18 100%)!important;
+  box-shadow:0 8px 22px #20251635!important;
+}
+#homePage .member-card:after{
+  content:"❀";position:absolute;right:-14px;bottom:-32px;font-size:145px;
+  line-height:1;color:#e6c46c;opacity:.12;pointer-events:none;
+}
+#homePage .card-head{align-items:center;gap:10px}
+#homePage .card-label,#homePage .visit-mini-label{color:#e9d9a9!important}
+#homePage .tier{
+  border:1px solid #e4c77d!important;border-radius:22px!important;
+  background:linear-gradient(135deg,#f1dfad,#c9a354)!important;
+  color:#343722!important;font-size:10px!important;font-weight:bold;
+}
+#homePage .member-name{
+  margin:18px 0 3px!important;font-size:25px!important;
+  font-family:"Noto Serif Thai",Georgia,serif!important;color:#fffdf2!important;
+}
+#homePage .member-phone,#homePage .points-caption,#homePage .visit-mini-caption{color:#f2ead5!important}
+#homePage .points-row{margin-top:19px!important;align-items:flex-end}
+#homePage .points-number,#homePage .visit-mini-number{color:#f0d58c!important;text-shadow:none!important}
+#homePage .visit-mini{border-left:1px solid #f5e9c455!important}
+#homePage .card-foot{border-top:1px solid #f5e9c433!important}
+#homePage .progress-text{color:#f4ebd5!important}
+#homePage .progress-line{background:#ffffff35!important;height:6px!important}
+#homePage .progress-fill{background:linear-gradient(90deg,#c9a24b,#f2dc9a)!important}
+.quick-grid{
+  position:relative;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:0!important;margin:14px 0 25px!important;padding:13px 8px!important;
+  border:1px solid #eee7dc!important;border-radius:22px!important;
+  background:linear-gradient(145deg,#fffdfa,#f4f0e9)!important;
+  box-shadow:0 8px 18px #302b1d1b!important;
+}
+.quick{
+  min-height:104px!important;padding:10px 4px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#3c4328!important;box-shadow:none!important;
+}
+.quick:before,.quick:after{content:none!important}
+.quick .ico{
+  width:47px!important;height:47px!important;margin:0 auto 8px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  color:#41482b!important;font-size:32px!important;box-shadow:none!important;
+}
+.quick span:last-child{
+  color:#343a26!important;font-size:12px!important;font-weight:500!important;
+  text-shadow:none!important;line-height:1.35!important;
+}
+.quick:active{transform:scale(.97)}
+.home-offers-section{margin:20px 0 25px}
+.home-section-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 12px;
+}
+.home-section-heading h2{
+  margin:0;color:#41482b;font-size:17px;font-weight:700;line-height:1.45;
+}
+.home-section-heading h2:before{content:"✦";color:#b99542;margin-right:7px;font-size:14px}
+.home-section-heading button{
+  flex-shrink:0;border:0;background:transparent;color:#9b7a35;
+  font-size:13px;padding:4px 0;
+}
+.home-offer-row,.home-promo-row{display:flex;gap:12px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x mandatory}
+.home-offer-row .panel,.home-promo-row .panel{
+  flex:0 0 92%;max-width:92%;margin:0!important;scroll-snap-align:start;
+  border:1px solid #d5c69b!important;border-radius:18px!important;overflow:hidden;
+  background:linear-gradient(135deg,#303720,#171d11)!important;color:#fff9e9!important;
+  box-shadow:0 7px 16px #272d1b22!important;padding:0!important;
+}
+.home-offer-row .panel img,.home-promo-row .panel img{
+  display:block;width:100%;height:150px;max-height:none!important;object-fit:cover;
+  border-radius:0!important;margin:0!important;
+}
+.home-offer-row .panel .panel-title,.home-promo-row .panel .panel-title{
+  color:#f0d89b!important;font-size:17px!important;padding:12px 14px 0;margin:0!important;
+}
+.home-offer-row .panel .notice,.home-promo-row .panel .notice{
+  color:#f4ead2!important;padding:5px 14px 12px;margin:0!important;font-size:12px;
+}
+.home-offer-row .panel .notice:last-child,.home-promo-row .panel .notice:last-child{
+  color:#dfc47b!important;
+}
+.recent-panel,.content .panel:not(.home-offer-row .panel):not(.home-promo-row .panel){
+  background:#fffdfa;border:1px solid #e8e0d4;border-radius:17px;
+}
+#memberOffersPage .panel{
+  background:#fffdfa!important;border:1px solid #e7dfd1!important;
+  border-radius:18px!important;box-shadow:0 5px 16px #312b1c12!important;
+  color:#33382a!important;padding:15px!important;
+}
+#memberOffersPage .panel-title{color:#41482b!important}
+#memberOffersPage .notice{color:#777765!important}
+.section-title{color:#41482b!important}
+.section-sub{color:#777765!important}
+.btn,.btn.gold{
+  border-radius:25px!important;background:linear-gradient(100deg,#d9b65f,#b78b34)!important;
+  color:#303520!important;box-shadow:0 4px 10px #b38c3b22!important;
+}
+.bottom-nav{
+  position:fixed!important;left:50%!important;transform:translateX(-50%)!important;
+  bottom:0!important;width:min(520px,100%)!important;z-index:50;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:end!important;gap:2px!important;
+  padding:10px 5px calc(10px + env(safe-area-inset-bottom))!important;
+  border:0!important;border-top:1px solid #bba45d!important;border-radius:0!important;
+  background:linear-gradient(180deg,#333a22,#1b2013)!important;
+  box-shadow:0 -5px 20px #1a1e1230!important;
+}
+.nav-btn{
+  min-width:0!important;border:0!important;border-radius:10px!important;
+  background:transparent!important;color:#e8e2d2!important;
+  font-size:10px!important;line-height:1.3;padding:5px 1px!important;
+}
+.nav-btn b{display:block;font-size:22px!important;margin-bottom:3px;color:inherit}
+.nav-btn.active{background:transparent!important;border:0!important;box-shadow:none!important;color:#d8b765!important;font-weight:bold}
+.nav-booking{
+  transform:translateY(-12px);width:58px;height:58px;justify-self:center;
+  border-radius:50%!important;border:1px solid #e7ca75!important;
+  background:linear-gradient(145deg,#e4c16b,#b68b35)!important;
+  color:#343a22!important;box-shadow:0 5px 15px #c4a14b66!important;
+}
+.nav-booking b{font-size:27px!important}
+.toast{z-index:100;background:#343b22!important;color:#fff6df!important}
+@media(max-width:380px){
+  .brand-name{font-size:21px!important;letter-spacing:1.5px!important}
+  .brand-mark{font-size:36px}
+  .top-tools{grid-template-columns:44px 1fr 44px;gap:5px}
+  .top-icon{width:40px;height:40px}
+  .quick-grid{padding:10px 5px!important}
+  .quick{min-height:96px!important}
+  .quick span:last-child{font-size:10px!important}
+  #homePage .member-card{padding:18px 16px 16px!important}
+}
+
+
+/* Landscape offer cards: image left, information right, like the reference */
+.home-offer-row .panel,.home-promo-row .panel{
+  display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:auto auto auto;
+  align-items:center;min-height:170px;flex-basis:94%;max-width:94%;
+}
+.home-offer-row .panel img,.home-promo-row .panel img{
+  grid-column:1;grid-row:1 / 4;width:100%;height:100%;min-height:170px;max-height:none;
+  object-fit:cover;border-radius:0!important;margin:0!important;
+}
+.home-offer-row .panel .panel-title,.home-promo-row .panel .panel-title{
+  grid-column:2;grid-row:1;padding:12px 12px 2px;font-size:15px!important;
+}
+.home-offer-row .panel .notice,.home-promo-row .panel .notice{
+  grid-column:2;padding:3px 12px 8px;font-size:11px!important;line-height:1.45;
+}
+.home-offer-row .panel .notice:first-of-type,.home-promo-row .panel .notice:first-of-type{grid-row:2}
+.home-offer-row .panel .notice:last-child,.home-promo-row .panel .notice:last-child{grid-row:3}
+
+
+/* ===== PRECISE MEMBER CARD MATCH: NICHA CAM REFERENCE ===== */
+.top{min-height:180px!important;padding-top:27px!important;padding-bottom:70px!important}
+.top-tools{grid-template-columns:52px 1fr 52px!important}
+.brand{gap:8px!important}
+.brand-mark{font-size:49px!important}
+.brand-name{font-size:27px!important;letter-spacing:2.4px!important}
+.brand-sub{font-size:10px!important;letter-spacing:2.4px!important}
+.content{margin-top:-1px!important;padding-left:16px!important;padding-right:16px!important}
+#homePage .member-card{
+  min-height:344px!important;position:relative!important;isolation:isolate;
+  margin:-1px 0 14px!important;padding:27px 19px 22px!important;
+  border-radius:23px!important;overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 83% 10%,#b3a45b4a 0%,transparent 43%),
+    linear-gradient(115deg,#505936 0%,#343c24 50%,#242b19 100%)!important;
+  border:1px solid #8c824b!important;
+  box-shadow:0 8px 20px #1b201333!important;
+}
+#homePage .member-card:after{content:none!important}
+.member-card-top{
+  position:relative;z-index:2;display:grid;grid-template-columns:116px 1fr;
+  align-items:center;gap:14px;min-height:128px;
+}
+.member-emblem{
+  width:112px;height:112px;border:2px solid #c7ad62;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff9e9;background:linear-gradient(145deg,#ffffff08,#00000012);
+  box-shadow:inset 0 0 0 4px #d6bd6b16;
+}
+.member-emblem span{font-family:Georgia,serif;font-size:53px;line-height:1;color:#fffdf5}
+.member-emblem small{font-family:Georgia,serif;font-size:10px;letter-spacing:1px;margin-top:4px}
+.member-identity{min-width:0;position:relative;z-index:2}
+.member-greeting{font-size:15px;color:#fff9e9;margin-bottom:5px}
+.member-name-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#homePage .member-name{
+  margin:0!important;font-size:26px!important;line-height:1.3!important;
+  color:#fffdf5!important;font-weight:700!important;white-space:nowrap;
+}
+#homePage .tier{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:28px;padding:3px 12px!important;border-radius:18px!important;
+  font-size:10px!important;letter-spacing:.3px;
+  background:linear-gradient(135deg,#f3dfaa,#c7a04e)!important;
+  color:#343820!important;border:1px solid #f0d99a!important;
+}
+.member-code-line{margin-top:8px;color:#f4ead1;font-size:13px;letter-spacing:.2px}
+.member-card-stats{
+  position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;
+  margin-top:28px;min-height:120px;
+}
+.member-points-block{padding:0 14px 0 3px;border-right:1px solid #e4d49b55}
+.member-tier-block{padding:0 0 0 28px}
+#homePage .member-card .card-label{
+  color:#f5edda!important;font-size:13px!important;font-weight:500;
+}
+.member-points-line{display:flex;align-items:baseline;gap:8px;margin:4px 0 1px}
+#homePage .member-points-line strong{
+  font-family:Arial,sans-serif;font-size:44px;line-height:1.15;
+  color:#e7c66e;font-weight:700;letter-spacing:-1px;
+}
+.member-points-line span{font-size:17px;color:#fff8e9}
+#homePage .member-points-block .points-caption{
+  margin-top:8px;padding-top:7px;border-top:1px solid #f1e6c22b;
+  color:#fff8e9!important;font-size:12px!important;
+}
+#homePage .member-tier-block>strong{
+  display:block;font-size:25px;line-height:1.3;color:#e6c36b;
+  margin:3px 0 13px;font-weight:700;
+}
+.member-spend-label{font-size:12px;color:#f2e9d5;margin-bottom:2px}
+.member-spend-value{font-size:18px;color:#fffdf5;font-weight:500}
+.member-card-botanical{
+  position:absolute;right:-10px;bottom:-10px;width:205px;height:185px;
+  color:#d7b65e;opacity:.62;z-index:1;pointer-events:none;
+}
+.member-card-botanical svg{width:100%;height:100%;overflow:visible}
+.member-card-hidden-data{
+  position:absolute!important;width:1px!important;height:1px!important;
+  overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;
+}
+@media(max-width:390px){
+  #homePage .member-card{min-height:315px!important;padding:21px 15px 18px!important}
+  .member-card-top{grid-template-columns:94px 1fr;gap:11px;min-height:108px}
+  .member-emblem{width:90px;height:90px}
+  .member-emblem span{font-size:44px}
+  #homePage .member-name{font-size:21px!important}
+  #homePage .tier{font-size:9px!important;padding:2px 8px!important}
+  .member-greeting{font-size:13px}
+  .member-code-line{font-size:11px}
+  .member-card-stats{margin-top:24px;min-height:105px}
+  .member-tier-block{padding-left:17px}
+  #homePage .member-points-line strong{font-size:38px}
+  #homePage .member-tier-block>strong{font-size:22px}
+  .member-spend-value{font-size:16px}
+  .member-card-botanical{width:165px;height:150px;right:-8px;bottom:-8px}
+}
+
+
+/* Show accumulated visit count on the member card */
+.member-visits-visible{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-top:8px;padding-top:7px;border-top:1px solid #f1e6c233;
+  color:#f5edda;font-size:11px;line-height:1.35;
+  position:relative;z-index:3;
+}
+.member-visits-visible strong{
+  color:#f0d58c;font-size:14px;font-weight:700;white-space:nowrap;
+}
+@media(max-width:390px){
+  .member-visits-visible{font-size:10px}
+  .member-visits-visible strong{font-size:13px}
+}
+
+
+
+/* NICHA — member special course image fit (Index only) */
+.home-offer-row .panel img{
+  object-fit:contain!important;
+  object-position:center!important;
+  background:linear-gradient(145deg,#f8f5ed,#eee8d9)!important;
+  padding:8px!important;
+  box-sizing:border-box!important;
+}
+#memberCoursesList .offer-card > img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  aspect-ratio:16/9!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:linear-gradient(145deg,#faf7f0,#eee8d9)!important;
+  border:1px solid #e8dfcc!important;
+  border-radius:14px!important;
+  padding:8px!important;
+  box-sizing:border-box!important;
+  margin:0 0 13px!important;
+}
+
+
+/* NICHA — final image framing for member special courses (Index only) */
+.home-offer-row .panel,
+.home-promo-row .panel{
+  min-height:178px!important;
+  grid-template-columns:minmax(0,42%) minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto!important;
+  align-items:stretch!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+.home-offer-row .panel img,
+.home-promo-row .panel img{
+  grid-column:1!important;
+  grid-row:1 / 4!important;
+  display:block!important;
+  width:100%!important;
+  height:178px!important;
+  min-height:178px!important;
+  max-height:178px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:9px!important;
+  box-sizing:border-box!important;
+  background:linear-gradient(145deg,#faf7f0,#e9e1d0)!important;
+  border:0!important;
+  border-right:1px solid #b9a36b!important;
+  border-radius:0!important;
+  margin:0!important;
+}
+.home-offer-row .panel .panel-title,
+.home-promo-row .panel .panel-title{
+  grid-column:2!important;
+  grid-row:1!important;
+  align-self:end!important;
+  padding:13px 13px 5px!important;
+  line-height:1.4!important;
+  overflow-wrap:anywhere;
+}
+.home-offer-row .panel .notice,
+.home-promo-row .panel .notice{
+  grid-column:2!important;
+  padding:4px 13px 8px!important;
+  line-height:1.5!important;
+  overflow-wrap:anywhere;
+}
+.home-offer-row .panel .notice:first-of-type,
+.home-promo-row .panel .notice:first-of-type{grid-row:2!important}
+.home-offer-row .panel .notice:last-child,
+.home-promo-row .panel .notice:last-child{grid-row:3!important;align-self:start!important}
+#memberOffersPage .member-offer-image-frame{
+  width:100%!important;
+  aspect-ratio:16/9!important;
+  max-height:260px!important;
+  min-height:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  padding:8px!important;
+  box-sizing:border-box!important;
+  background:linear-gradient(145deg,#faf7f0,#e9e1d0)!important;
+  border:1px solid #e3d8c2!important;
+  border-radius:15px!important;
+  margin:0 0 13px!important;
+}
+#memberOffersPage .member-offer-image{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:9px!important;
+  background:transparent!important;
+}
+@media(max-width:390px){
+  .home-offer-row .panel,.home-promo-row .panel{min-height:164px!important}
+  .home-offer-row .panel img,.home-promo-row .panel img{
+    height:164px!important;min-height:164px!important;max-height:164px!important;padding:6px!important;
+  }
+  .home-offer-row .panel .panel-title,.home-promo-row .panel .panel-title{font-size:14px!important;padding:10px 10px 4px!important}
+  .home-offer-row .panel .notice,.home-promo-row .panel .notice{font-size:10px!important;padding:3px 10px 6px!important}
+}
+
+
+
+/* NICHA FIX: actual rendered member-course cards on Index home preview */
+#homeCoursesPreview .offer-card,
+#homePromotionsPreview .offer-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,42%) minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto!important;
+  align-items:stretch!important;
+  min-height:178px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+#homeCoursesPreview .member-offer-image-frame,
+#homePromotionsPreview .member-offer-image-frame{
+  grid-column:1!important;
+  grid-row:1 / 4!important;
+  width:100%!important;
+  height:178px!important;
+  min-height:178px!important;
+  max-height:178px!important;
+  aspect-ratio:auto!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-right:1px solid #b9a36b!important;
+  border-radius:0!important;
+  background:#fff!important;
+  box-sizing:border-box!important;
+}
+#homeCoursesPreview .member-offer-image,
+#homePromotionsPreview .member-offer-image{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#fff!important;
+}
+#homeCoursesPreview .offer-card > .panel-title,
+#homePromotionsPreview .offer-card > .panel-title{
+  grid-column:2!important;
+  grid-row:1!important;
+  align-self:end!important;
+  padding:13px 13px 5px!important;
+  margin:0!important;
+  line-height:1.4!important;
+  overflow-wrap:anywhere!important;
+}
+#homeCoursesPreview .offer-card > .notice,
+#homePromotionsPreview .offer-card > .notice{
+  grid-column:2!important;
+  padding:4px 13px 8px!important;
+  margin:0!important;
+  line-height:1.5!important;
+  overflow-wrap:anywhere!important;
+}
+#homeCoursesPreview .offer-card > .notice:first-of-type,
+#homePromotionsPreview .offer-card > .notice:first-of-type{grid-row:2!important}
+#homeCoursesPreview .offer-card > .notice:last-child,
+#homePromotionsPreview .offer-card > .notice:last-child{grid-row:3!important;align-self:start!important}
+@media(max-width:390px){
+  #homeCoursesPreview .offer-card,
+  #homePromotionsPreview .offer-card{min-height:160px!important;grid-template-columns:minmax(0,40%) minmax(0,1fr)!important}
+  #homeCoursesPreview .member-offer-image-frame,
+  #homePromotionsPreview .member-offer-image-frame{height:160px!important;min-height:160px!important;max-height:160px!important;padding:0!important}
+  #homeCoursesPreview .offer-card > .panel-title,
+  #homePromotionsPreview .offer-card > .panel-title{font-size:14px!important;padding:10px 10px 4px!important}
+  #homeCoursesPreview .offer-card > .notice,
+  #homePromotionsPreview .offer-card > .notice{font-size:10px!important;padding:3px 10px 6px!important}
+}
+
+
+/* NICHA MEMBER NOTIFICATIONS — isolated UI module */
+.nicha-notification-overlay{position:fixed;inset:0;z-index:99999;background:rgba(18,22,13,.62);display:none;align-items:flex-start;justify-content:center;padding:22px 12px;overflow-y:auto}
+.nicha-notification-overlay.open{display:flex}
+.nicha-notification-panel{width:min(100%,480px);background:#fbf8f0;border:1px solid #c6a36b;border-radius:22px;box-shadow:0 18px 55px #0005;overflow:hidden;color:#303323;margin:auto 0}
+.nicha-notification-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 14px;background:linear-gradient(135deg,#414936,#252b1b);color:#f8f1df}
+.nicha-notification-heading{font-family:Georgia,"Noto Serif Thai",serif;font-size:20px;letter-spacing:.3px}
+.nicha-notification-sub{font-size:12px;color:#e1d2ae;margin-top:3px}
+.nicha-notification-close{border:1px solid #d9c58c66;background:#ffffff12;color:#fff;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer;flex:0 0 auto}
+.nicha-notification-list{padding:12px;display:grid;gap:10px;max-height:min(68vh,620px);overflow:auto}
+.nicha-notification-item{border:1px solid #e4dac7;border-radius:15px;padding:14px;background:#fffdf8;cursor:pointer;text-align:left;width:100%;color:inherit}
+.nicha-notification-item.unread{border-color:#bda06a;background:#f8f0df;box-shadow:inset 3px 0 #bda06a}
+.nicha-notification-item-title{font-weight:700;font-size:15px;line-height:1.45;display:flex;align-items:center;gap:7px}
+.nicha-notification-unread{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b68d45;flex:0 0 auto}
+.nicha-notification-message{font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:7px;color:#555744}
+.nicha-notification-date{font-size:11px;color:#8a8778;margin-top:9px}
+.nicha-notification-empty,.nicha-notification-loading{padding:30px 16px;text-align:center;color:#777765;font-size:13px}
+@media(max-width:420px){.nicha-notification-overlay{padding:12px 8px}.nicha-notification-head{padding:15px}.nicha-notification-list{padding:9px}}
+
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="top">
+  <div class="top-tools">
+    <button class="top-icon menu-trigger" type="button" aria-label="เมนูสมาชิก" onclick="toggleMemberMenu()">☰</button>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">❧</div>
+      <div>
+        <div class="brand-name">NICHA CAM</div>
+        <div class="brand-sub">NICHA SPA MEMBER</div>
+      </div>
+    </div>
+    <button class="top-icon notification-trigger" type="button" aria-label="การแจ้งเตือน" onclick="nichaOpenNotifications()">♧<span class="notification-dot" id="nichaNotificationDot" style="display:none">0</span></button>
+  </div>
+  <div class="member-menu" id="memberMenu">
+    <button onclick="showPage('memberPage');toggleMemberMenu(false)">ข้อมูลสมาชิก</button>
+    <button onclick="showPage('couponsPage');toggleMemberMenu(false)">คูปองของฉัน</button>
+    <button onclick="showPage('privilegesPage');toggleMemberMenu(false)">สิทธิพิเศษสมาชิก</button>
+    <button onclick="showPage('memberOffersPage');toggleMemberMenu(false)">คอร์สสมาชิก & โปรโมชั่น</button>
+  </div>
+  <div class="status" id="connectionStatus">กำลังเชื่อมต่อ…</div>
+</header>
+
+<main class="content">
+
+<section class="page active" id="homePage">
+  <div id="loading" class="loader">กำลังเริ่มต้นระบบสมาชิก…</div>
+
+  <div id="homeContent" class="hidden">
+
+    <div id="memberDisabledBanner" class="member-disabled-banner hidden">
+      <strong>⚠️ บัญชีสมาชิกถูกปิดใช้งาน</strong>
+      <p>ขณะนี้บัญชีสมาชิกของคุณถูกระงับการใช้งานชั่วคราว ไม่สามารถสะสมคะแนน แลกรางวัล ใช้คูปอง หรือรับสิทธิพิเศษสมาชิกได้ กรุณาติดต่อพนักงานที่ร้านเพื่อสอบถามข้อมูลเพิ่มเติมค่ะ</p>
+    </div>
+
+    <div class="member-card">
+      <div class="member-card-top">
+        <div class="member-emblem"><span>N</span><small>NICHA SPA</small></div>
+        <div class="member-identity">
+          <div class="member-greeting">สวัสดีค่ะ</div>
+          <div class="member-name-line">
+            <div class="member-name" id="memberName">สมาชิก NICHA</div>
+            <div class="tier" id="tierLabel">รอตรวจสอบ</div>
+          </div>
+          <div class="member-code-line">Member ID : <span id="memberCode">—</span></div>
+        </div>
+      </div>
+
+      <div class="member-card-stats">
+        <div class="member-points-block">
+          <div class="card-label">แต้มคงเหลือ</div>
+          <div class="member-points-line"><strong id="pointsValue">0</strong><span>แต้ม</span></div>
+          <div class="points-caption">100 บาท = 1 แต้ม</div>
+          <div class="member-visits-visible">
+            <span>จำนวนครั้งสะสม</span>
+            <strong id="memberVisitsDisplay">กำลังโหลด...</strong>
+          </div>
+        </div>
+        <div class="member-tier-block">
+          <div class="card-label">ระดับสมาชิก</div>
+          <strong id="memberTierDisplay">รอตรวจสอบ</strong>
+          <div class="member-spend-label">ยอดใช้จ่ายสะสม</div>
+          <div class="member-spend-value" id="memberSpendValue">กำลังโหลด...</div>
+        </div>
+      </div>
+
+      <div class="member-card-botanical" aria-hidden="true">
+        <svg viewBox="0 0 220 190" role="presentation">
+          <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M110 178 C80 130 80 75 110 18 C140 75 140 130 110 178Z"/>
+            <path d="M110 178 C52 145 23 103 28 62 C75 78 103 119 110 178Z"/>
+            <path d="M110 178 C168 145 197 103 192 62 C145 78 117 119 110 178Z"/>
+            <path d="M110 178 C65 166 30 143 12 111 C57 104 91 132 110 178Z"/>
+            <path d="M110 178 C155 166 190 143 208 111 C163 104 129 132 110 178Z"/>
+            <path d="M110 178 C78 158 59 133 58 105 C91 119 106 146 110 178Z"/>
+            <path d="M110 178 C142 158 161 133 162 105 C129 119 114 146 110 178Z"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="member-card-hidden-data" aria-hidden="true">
+        <span id="memberPhone">—</span>
+        <span id="memberVisitsValue">—/50</span>
+        <span id="tierProgressText">ระดับสมาชิก</span>
+        <span id="nextTierText">—</span>
+        <span id="spendText">ยอดใช้จ่ายสะสม —</span>
+        <span id="needText"></span>
+        <span class="progress-line"><span class="progress-fill" id="tierProgress"></span></span>
+      </div>
+    </div>
+
+    <!-- เมนูหลัก 6 ปุ่ม: 2 แถว แถวละ 3 ปุ่ม -->
+    <div class="quick-grid">
+
+      <button class="quick" onclick="showPage('rewardsPage')">
+        <span class="ico">♧</span>
+        <span>แลกของรางวัล</span>
+      </button>
+
+      <button class="quick" onclick="showPage('visitPage')">
+        <span class="ico">◷</span>
+        <span>สะสมครบ 10 ฟรี 1</span>
+      </button>
+
+      <button class="quick" onclick="showPage('historyPage')">
+        <span class="ico">☆</span>
+        <span>ประวัติแต้มสะสม</span>
+      </button>
+
+      <button class="quick" onclick="showPage('couponsPage')">
+        <span class="ico">▤</span>
+        <span>คูปองของฉัน</span>
+      </button>
+
+      <button class="quick" onclick="showPage('privilegesPage')">
+        <span class="ico">♕</span>
+        <span>สิทธิพิเศษสมาชิก</span>
+      </button>
+
+      <button class="quick" onclick="showPage('memberPage')">
+        <span class="ico">♙</span>
+        <span>ข้อมูลสมาชิก</span>
+      </button>
+
+    </div>
+
+    <section class="home-offers-section">
+      <div class="home-section-heading">
+        <h2>✦ คอร์สพิเศษเฉพาะสมาชิก ✦</h2>
+        <button type="button" onclick="showPage('memberOffersPage')">ดูทั้งหมด ›</button>
+      </div>
+      <div id="homeCoursesPreview" class="home-offer-row">
+        <div class="loader">กำลังโหลดคอร์สสมาชิก...</div>
+      </div>
+    </section>
+
+    <section class="home-offers-section">
+      <div class="home-section-heading">
+        <h2>โปรโมชั่นสำหรับคุณ</h2>
+        <button type="button" onclick="showPage('memberOffersPage')">ดูทั้งหมด ›</button>
+      </div>
+      <div id="homePromotionsPreview" class="home-promo-row">
+        <div class="loader">กำลังโหลดโปรโมชั่น...</div>
+      </div>
+    </section>
+
+    <div class="panel recent-panel">
+      <div class="row-between">
+        <div class="panel-title" style="margin:0">รายการล่าสุด</div>
+        <button class="back" style="padding:0" onclick="showPage('historyPage')">ดูทั้งหมด ›</button>
+      </div>
+      <div id="recentList" class="empty">ยังไม่มีรายการ</div>
+    </div>
+
+  </div>
+
+  <div id="registerBox" class="panel hidden">
+    <div class="panel-title">สมัครสมาชิก NICHA</div>
+    <p class="notice">กรอกข้อมูลเพื่อเริ่มสะสมคะแนนกับณิชานวดเพื่อสุขภาพ</p>
+
+    <div class="field">
+      <label>ชื่อ-นามสกุล</label>
+      <input id="registerName" maxlength="80" placeholder="กรอกชื่อของคุณ">
+    </div>
+
+    <div class="field">
+      <label>เบอร์โทรศัพท์</label>
+      <input id="registerPhone" inputmode="tel" maxlength="20" placeholder="กรอกเบอร์โทรศัพท์">
+    </div>
+
+    <button class="btn full" onclick="registerMember()">ยืนยันสมัครสมาชิก</button>
+  </div>
+</section>
+
+<section class="page" id="rewardsPage">
+  <button class="back" onclick="showPage('homePage')">‹ กลับหน้าสมาชิก</button>
+  <div class="section-title">แลกของรางวัล</div>
+  <p class="section-sub">ใช้คะแนนสะสมแลกรับสิทธิพิเศษจาก NICHA</p>
+  <div id="rewardsList"><div class="loader">กำลังโหลดของรางวัล…</div></div>
+</section>
+
+<section class="page" id="visitPage">
+  <button class="back" onclick="showPage('homePage')">‹ กลับหน้าสมาชิก</button>
+  <div class="section-title">สะสมครั้ง รับรางวัล</div>
+  <p class="section-sub">ใช้บริการครบ 10 ครั้ง รับฟรี 1 ครั้ง จากณิชานวดเพื่อสุขภาพ</p>
+
+  <div class="visit-card">
+    <div class="visit-label">NICHA VISIT REWARDS</div>
+    <div class="visit-number" id="currentVisits">0</div>
+    <div class="visit-caption">ครั้งสะสมของคุณ</div>
+
+    <div class="visit-progress">
+      <div class="visit-progress-fill" id="visitProgressFill"></div>
+    </div>
+
+    <div class="progress-text">
+      <span id="visitProgressText">เริ่มสะสมครั้งแรก</span>
+      <span id="visitNextText">อีก 10 ครั้ง</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">สิทธิพิเศษสะสมครั้ง</div>
+    <p class="notice">ทุกครั้งที่ใช้บริการนวดที่ร้าน นับเป็น 1 ครั้ง เมื่อสะสมครบตามจำนวนที่กำหนด สามารถแลกรางวัลได้</p>
+    <p class="notice">หมายเหตุ: เมื่อแลกรางวัลแล้ว จำนวนครั้งสะสมจะเริ่มนับใหม่จาก 0 โดยไม่มีการยกยอดครั้งที่เหลือ</p>
+  </div>
+
+  <div class="section-title">รางวัลที่สามารถแลกได้</div>
+  <div id="visitRewardsList"><div class="loader">กำลังโหลดรางวัลสะสมครั้ง...</div></div>
+
+  <div class="section-title" style="margin-top:22px">ประวัติสะสมครั้ง</div>
+  <p class="section-sub">รายการเพิ่มครั้งและแลกรางวัลของคุณ</p>
+
+  <div class="panel">
+    <div id="visitHistoryList"><div class="loader">กำลังโหลดประวัติ...</div></div>
+  </div>
+
+  <button class="btn full" onclick="loadVisitPage(true)">รีเฟรชข้อมูลสะสมครั้ง ↻</button>
+</section>
+
+<section class="page" id="historyPage">
+  <button class="back" onclick="showPage('homePage')">‹ กลับหน้าสมาชิก</button>
+  <div class="section-title">ประวัติแต้มสะสม</div>
+  <p class="section-sub">ตรวจสอบรายการได้รับและใช้คะแนนของคุณ</p>
+
+  <div class="panel">
+    <div class="panel-title">ประวัติการสะสมคะแนน</div>
+    <div id="transactionsList"><div class="loader">กำลังโหลดประวัติ…</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">ประวัติการแลกรางวัล</div>
+    <div id="redemptionsList"><div class="loader">กำลังโหลดประวัติ…</div></div>
+  </div>
+</section>
+
+<section class="page" id="memberPage">
+  <button class="back" onclick="showPage('homePage')">‹ กลับหน้าสมาชิก</button>
+  <div class="section-title">ข้อมูลสมาชิก</div>
+  <p class="section-sub">ข้อมูลบัญชีสมาชิก NICHA ของคุณ</p>
+
+  <div class="member-info-card">
+    <div class="member-info-heading">
+      <div class="member-info-emblem">N</div>
+      <div><div class="member-info-kicker">NICHA MEMBER PROFILE</div><div class="member-info-heading-title">ข้อมูลบัญชีของคุณ</div></div>
+    </div>
+    <div class="member-info-grid">
+      <div class="member-info-cell"><span>ชื่อสมาชิก</span><strong id="infoName">—</strong></div>
+      <div class="member-info-cell"><span>เบอร์โทรศัพท์</span><strong id="infoPhone">—</strong></div>
+      <div class="member-info-cell"><span>รหัสสมาชิก</span><strong id="infoMemberCode">—</strong></div>
+      <div class="member-info-cell"><span>วันที่สมัครสมาชิก</span><strong id="infoJoinDate">—</strong></div>
+      <div class="member-info-cell"><span>ระดับสมาชิก</span><strong id="infoTier">กำลังตรวจสอบ</strong></div>
+      <div class="member-info-cell"><span>สถานะบัญชี</span><strong id="infoStatus">—</strong></div>
+    </div>
+    <div class="member-info-stats">
+      <div><span>คะแนนคงเหลือ</span><strong id="infoPoints">0 คะแนน</strong></div>
+      <div><span>ยอดใช้จ่ายสะสม</span><strong id="infoLifetimeSpend">กำลังโหลด</strong></div>
+      <div><span>จำนวนครั้งสะสม</span><strong id="infoVisitCount">กำลังโหลด</strong></div>
+    </div>
+    <p class="member-info-note">ข้อมูลสมาชิกนี้แสดงจากบัญชีที่เชื่อมกับ LINE หากต้องการแก้ไขชื่อหรือเบอร์โทร กรุณาติดต่อพนักงานที่ร้าน</p>
+  </div>
+</section>
+
+<section class="page" id="couponsPage">
+  <button class="back" onclick="showPage('homePage')">‹ กลับหน้าสมาชิก</button>
+  <div class="section-title">คูปองของฉัน</div>
+  <p class="section-sub">สิทธิ์ส่วนลดและคูปองพิเศษสำหรับสมาชิก NICHA</p>
+
+  <div class="row-between" style="margin-bottom:12px">
+    <span class="notice">คูปองส่วนตัวของคุณ</span>
+    <button class="back" style="padding:0" onclick="loadCoupons(true)">รีเฟรชรายการ ↻</button>
+  </div>
+
+  <button class="coupon-nav-btn" style="width:100%;margin-bottom:14px" onclick="showPage('usedCouponsPage')">✓ ดูคูปองที่ใช้แล้ว</button>
+  <div id="couponsList"><div class="loader">กำลังโหลดคูปอง...</div></div>
+</section>
+
+<section class="page" id="usedCouponsPage">
+  <button class="back" onclick="showPage('couponsPage')">‹ กลับหน้าคูปองของฉัน</button>
+  <div class="section-title">คูปองที่ใช้แล้ว</div>
+  <p class="section-sub">รายการคูปองที่พนักงานยืนยันการใช้เรียบร้อยแล้ว</p>
+
+  <div class="row-between" style="margin-bottom:12px">
+    <span class="notice">ประวัติคูปองของคุณ</span>
+    <button class="back" style="padding:0" onclick="loadUsedCoupons(true)">รีเฟรชรายการ ↻</button>
+  </div>
+
+  <div id="usedCouponsList"><div class="loader">กำลังโหลดคูปองที่ใช้แล้ว...</div></div>
+  <button class="coupon-nav-btn" style="width:100%;margin-top:14px" onclick="showPage('memberCouponHistoryPage')">🧾 ประวัติการใช้คูปอง</button>
+</section>
+
+<section class="page" id="memberCouponHistoryPage">
+  <button class="back" onclick="showPage('usedCouponsPage')">‹ กลับหน้าคูปองที่ใช้แล้ว</button>
+  <div class="section-title">ประวัติการใช้คูปอง</div>
+  <p class="section-sub">รายการคูปองที่พนักงานยืนยันการใช้เรียบร้อยแล้ว</p>
+
+  <div class="row-between" style="margin-bottom:12px">
+    <span class="notice">ประวัติการใช้สิทธิ์ของคุณ</span>
+    <button class="back" style="padding:0" onclick="loadMemberCouponHistory()">รีเฟรชรายการ ↻</button>
+  </div>
+
+  <div id="memberCouponHistoryList"><div class="loader">กำลังโหลดประวัติ...</div></div>
+</section>
+
+<section class="page" id="memberOffersPage">
+  <button class="back" onclick="showPage('homePage')">‹ กลับหน้าสมาชิก</button>
+  <div class="section-title">คอร์สพิเศษเฉพาะสมาชิก</div>
+  <p class="section-sub">คอร์สและประสบการณ์พิเศษที่ NICHA คัดสรรให้สมาชิก</p>
+  <div id="memberCoursesList"><div class="loader">กำลังโหลดคอร์สสมาชิก...</div></div>
+  <div class="section-title" style="margin-top:22px">โปรโมชั่นสำหรับคุณ</div>
+  <p class="section-sub">ข้อเสนอพิเศษและโปรโมชั่นที่กำลังให้บริการ</p>
+  <div id="memberPromotionsList"><div class="loader">กำลังโหลดโปรโมชั่น...</div></div>
+  <button class="btn full" onclick="loadMemberOffers(true)">รีเฟรชคอร์สและโปรโมชั่น ↻</button>
+</section>
+
+<section class="page" id="privilegesPage">
+  <button class="back" onclick="showPage('homePage')">‹ กลับหน้าสมาชิก</button>
+  <div class="section-title">สิทธิพิเศษสมาชิก</div>
+  <p class="section-sub">ความพิเศษที่ NICHA ตั้งใจมอบให้สมาชิก</p>
+
+  <div class="panel">
+    <div class="row-between">
+      <div class="panel-title" style="margin:0">สิทธิพิเศษของคุณ</div>
+      <div class="tier" id="privilegeTier">รอตรวจสอบ</div>
+    </div>
+    <div id="memberPrivilegesList"><div class="loader">กำลังโหลดสิทธิพิเศษ...</div></div>
+  </div>
+
+  <p class="notice">สิทธิพิเศษและเงื่อนไขเป็นไปตามประกาศของณิชานวดเพื่อสุขภาพ</p>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="homePage" onclick="showPage('homePage')"><b>⌂</b>หน้าแรก</button>
+  <button class="nav-btn" data-page="rewardsPage" onclick="showPage('rewardsPage')"><b>♧</b>ของรางวัล</button>
+  <button class="nav-btn nav-booking" data-page="visitPage" onclick="showPage('visitPage')"><b>▣</b>สะสมครั้ง</button>
+  <button class="nav-btn" data-page="historyPage" onclick="showPage('historyPage')"><b>▤</b>ประวัติแต้ม</button>
+  <button class="nav-btn" data-page="memberPage" onclick="showPage('memberPage')"><b>♙</b>สมาชิก</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* CONFIG */
+const API_URL='https://script.google.com/macros/s/AKfycbyTicniXNgmKtRavQPXdaJa8FWU05-_alup6V4A6Ikm5B1rxMDs8Bv4cj5G6ywPt0Pu0Q/exec';
+const LIFF_ID='2012451889-JlA6fHip';
+
+let lineUserId='';
+let member=null;
+let rewardsLoaded=false;
+let historyLoaded=false;
+let couponsLoaded=false;
+let couponsData=[];
+let privilegesLoaded=false;
+let memberOffersLoaded=false;
+let memberOffersCache={courses:[],promotions:[]};
+let visitData=null;
+let visitRewardsData=[];
+let visitPageLoaded=false;
+let visitHistoryData=[];
+let memberVisitCount=null;
+
+/* เกณฑ์ระดับสมาชิกดึงจาก Code.gs เท่านั้น */
+let tierRules=[];
+let tierSettingsLoaded=false;
+
+/* COMMON */
+function money(n){
+  return Number(n||0).toLocaleString('th-TH');
+}
+
+function showToast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.style.display='block';
+  setTimeout(()=>el.style.display='none',2800);
+}
+
+/* MEMBER STATUS */
+function isMemberDisabled(){
+  if(!member)return false;
+
+  const rawStatus=
+    member.status ??
+    member.memberStatus ??
+    member.member_status ??
+    member['สถานะสมาชิก'] ??
+    member['สถานะ'] ??
+    'เปิดใช้งาน';
+
+  const status=String(rawStatus).trim().toLowerCase();
+
+  return [
+    'ปิด','ปิดใช้งาน','ระงับ','ระงับการใช้งาน',
+    'disabled','inactive','suspended','false','0'
+  ].includes(status);
+}
+
+function renderMemberStatus(){
+  const banner=document.getElementById('memberDisabledBanner');
+  if(!banner)return;
+  banner.classList.toggle('hidden',!isMemberDisabled());
+}
+
+function checkMemberActive(){
+  if(!member){
+    showToast('ไม่พบข้อมูลสมาชิก');
+    return false;
+  }
+
+  if(!isMemberDisabled())return true;
+
+  showPageDisabledHome();
+  showToast('บัญชีสมาชิกถูกปิดใช้งาน กรุณาติดต่อพนักงาน');
+  return false;
+}
+
+/* PAGE NAVIGATION */
+function showPage(id){
+  if(member&&isMemberDisabled()&&id!=='homePage'){
+    showPageDisabledHome();
+    showToast('บัญชีสมาชิกถูกปิดใช้งาน กรุณาติดต่อพนักงาน');
+    return;
+  }
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+
+  if(id==='rewardsPage'&&!rewardsLoaded)loadRewards();
+  if(id==='historyPage'&&!historyLoaded)loadHistory();
+  if(id==='memberPage')renderMemberInfo();
+  if(id==='visitPage')loadVisitPage();
+  if(id==='couponsPage')loadCoupons(true);
+  if(id==='usedCouponsPage')loadUsedCoupons(true);
+  if(id==='memberCouponHistoryPage')loadMemberCouponHistory();
+  if(id==='privilegesPage')loadMemberPrivileges();
+  if(id==='memberOffersPage')loadMemberOffers();
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showPageDisabledHome(){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='homePage'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page==='homePage'));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* JSONP — fast, retry once, always clean up */
+function jsonp(action,params={},options={}){
+  const timeoutMs=Number(options.timeout)||9000;
+  const maxAttempts=Number(options.attempts)||2;
+
+  function request(attempt){
+    return new Promise((resolve,reject)=>{
+      const cb='nicha_cb_'+Date.now()+'_'+Math.floor(Math.random()*1000000);
+      const script=document.createElement('script');
+      let finished=false;
+
+      const cleanup=()=>{
+        clearTimeout(timer);
+        script.onerror=null;
+        if(script.parentNode)script.parentNode.removeChild(script);
+        try{delete window[cb];}catch(_){window[cb]=undefined;}
+      };
+
+      const finish=(error,data)=>{
+        if(finished)return;
+        finished=true;
+        cleanup();
+        if(error)reject(error);
+        else resolve(data);
+      };
+
+      const timer=setTimeout(()=>{
+        finish(new Error('ระบบตอบกลับช้าเกินกำหนด'));
+      },timeoutMs);
+
+      window[cb]=(data)=>{
+        if(!data||typeof data!=='object'){
+          finish(new Error('ข้อมูลตอบกลับจากระบบไม่ถูกต้อง'));
+          return;
+        }
+        finish(null,data);
+      };
+
+      const query=new URLSearchParams();
+      Object.entries(params||{}).forEach(([key,value])=>{
+        if(value!==undefined&&value!==null)query.set(key,String(value));
+      });
+      query.set('action',action);
+      query.set('callback',cb);
+      query.set('_',String(Date.now()));
+
+      script.async=true;
+      script.src=API_URL+(API_URL.includes('?')?'&':'?')+query.toString();
+      script.onerror=()=>finish(new Error('ไม่สามารถเรียก Google Apps Script ได้'));
+      document.head.appendChild(script);
+    }).catch(error=>{
+      if(attempt+1<maxAttempts){
+        return new Promise(resolve=>setTimeout(resolve,350))
+          .then(()=>request(attempt+1));
+      }
+      throw new Error(
+        action==='getMember'
+          ?'เชื่อมต่อฐานข้อมูลสมาชิกไม่สำเร็จ กรุณาลองเปิดใหม่อีกครั้ง'
+          :(error.message||'เชื่อมต่อระบบไม่สำเร็จ')
+      );
+    });
+  }
+  return request(0);
+}
+
+/* NICHA CUSTOMER ACTIVITY TRACKER — automatic, records navigation only */
+function nichaStartActivityTracking_(){
+  try{
+    if(!window.liff || !liff.getAccessToken) return;
+    const sessionId='nicha_'+Date.now()+'_'+Math.random().toString(36).slice(2,10);
+    let lastSent=0;
+    async function sendActivity(eventType){
+      const now=Date.now();
+      if(eventType==='heartbeat' && now-lastSent<55000) return;
+      lastSent=now;
+      try{
+        const accessToken=liff.getAccessToken();
+        if(!accessToken) return;
+        const active=document.querySelector('.page.active');
+        const page=(active && active.id) || document.title || 'member';
+        const payload={
+          action:'customerActivityTrack', accessToken:accessToken,
+          eventType:eventType, page:page, sessionId:sessionId,
+          userAgent:navigator.userAgent
+        };
+        // POST แบบ text/plain เพื่อให้ browser ส่งข้ามโดเมนได้โดยไม่ต้อง CORS preflight
+        fetch(API_URL,{
+          method:'POST',
+          mode:'no-cors',
+          headers:{'Content-Type':'text/plain;charset=UTF-8'},
+          body:JSON.stringify(payload),
+          keepalive:true
+        }).catch(err=>console.warn('NICHA activity tracker network:',err));
+      }catch(err){ console.warn('NICHA activity tracker:',err); }
+    }
+    sendActivity('pageview');
+    setInterval(()=>sendActivity('heartbeat'),60000);
+    document.addEventListener('click',function(ev){
+      const target=ev.target && ev.target.closest ? ev.target.closest('.nav-btn,[data-page]') : null;
+      if(target) setTimeout(()=>sendActivity('action'),250);
+    },true);
+  }catch(err){ console.warn('NICHA activity tracker disabled:',err); }
+}
+
+/* START LINE */
+async function startApp(){
+  try{
+    if(!window.liff)throw new Error('โหลด LINE LIFF ไม่สำเร็จ');
+
+    await liff.init({liffId:LIFF_ID});
+
+    if(!liff.isLoggedIn()){
+      liff.login();
+      return;
+    }
+
+    const profile=await liff.getProfile();
+    lineUserId=profile.userId;
+
+    document.getElementById('connectionStatus').textContent='กำลังโหลดข้อมูลสมาชิก...';
+
+    // Load the essential member record first; start the background tracker afterwards.
+    await loadMember();
+    nichaStartActivityTracking_();
+
+  }catch(e){
+    document.getElementById('connectionStatus').textContent='เชื่อมต่อไม่สำเร็จ';
+    document.getElementById('loading').textContent=e.message||'เกิดข้อผิดพลาดในการเริ่มต้นระบบ';
+    console.error('NICHA LIFF error:',e);
+  }
+}
+
+/* MEMBER */
+async function loadMember(){
+  try{
+    const data=await jsonp('getMember',{lineUserId});
+
+    document.getElementById('loading').classList.add('hidden');
+
+    if(data&&data.success&&data.member){
+      member=data.member;
+      renderMember();
+      document.getElementById('homeContent').classList.remove('hidden');
+      document.getElementById('connectionStatus').textContent='เชื่อมต่อแล้ว';
+      loadMemberOffers();
+      nichaLoadNotifications_(false);
+    }else{
+      member=null;
+      document.getElementById('registerBox').classList.remove('hidden');
+      document.getElementById('connectionStatus').textContent='เชื่อมต่อแล้ว';
+    }
+
+  }catch(e){
+    document.getElementById('connectionStatus').textContent='เชื่อมต่อฐานข้อมูลไม่สำเร็จ';
+    document.getElementById('loading').textContent=(e.message||'โหลดข้อมูลสมาชิกไม่สำเร็จ')+' กดรีเฟรชเพื่อลองอีกครั้ง';
+    console.error('โหลดสมาชิกไม่สำเร็จ:',e);
+  }
+}
+
+/* TIER INFORMATION */
+function tierInfo(){
+
+  if(!tierSettingsLoaded || !tierRules.length){
+    return {
+      tier:null,
+      spend:null,
+      verified:false
+    };
+  }
+
+  const rawSpend=
+    member?.lifetimeSpend ??
+    member?.totalSpend ??
+    member?.totalSpent;
+
+  if(
+    rawSpend===undefined ||
+    rawSpend===null ||
+    rawSpend==='' ||
+    !Number.isFinite(Number(rawSpend)) ||
+    Number(rawSpend)<0
+  ){
+    return {
+      tier:null,
+      spend:null,
+      verified:false
+    };
+  }
+
+  const spend=Number(rawSpend);
+  let idx=0;
+
+  for(let i=0;i<tierRules.length;i++){
+    if(spend>=tierRules[i].min){
+      idx=i;
+    }
+  }
+
+  return {
+    tier:tierRules[idx],
+    spend,
+    verified:true
+  };
+}
+
+/* LOAD MEMBER SPENDING + DATABASE LEVEL SETTINGS */
+async function loadMemberSpending(){
+
+  if(!lineUserId||!member)return;
+
+  try{
+
+    console.log('กำลังโหลดเกณฑ์ระดับสมาชิกและยอดใช้จ่าย');
+
+    const results=await Promise.all([
+      jsonp('getMemberSpending',{lineUserId}),
+      jsonp('getPublicLevelSettings')
+    ]);
+
+    const data=results[0];
+    const levelData=results[1];
+
+    if(
+      !levelData ||
+      !levelData.success ||
+      !Array.isArray(levelData.levels) ||
+      !levelData.levels.length
+    ){
+      throw new Error('ไม่สามารถโหลดเกณฑ์ระดับสมาชิกจากฐานข้อมูลได้');
+    }
+
+    const levels=levelData.levels.map(level=>({
+      name:String(level.name||'').trim().toUpperCase(),
+      min:Number(level.min)
+    }));
+
+    for(let i=0;i<levels.length;i++){
+
+      if(
+        !levels[i].name ||
+        !Number.isFinite(levels[i].min) ||
+        levels[i].min<0
+      ){
+        throw new Error('ข้อมูลเกณฑ์ระดับสมาชิกไม่ถูกต้อง');
+      }
+
+      if(i>0 && levels[i].min<=levels[i-1].min){
+        throw new Error('เกณฑ์ระดับสมาชิกต้องเรียงจากน้อยไปมาก');
+      }
+    }
+
+    tierRules=levels.map((level,index)=>({
+      name:level.name,
+      min:level.min,
+      next:levels[index+1]
+        ?levels[index+1].min
+        :null
+    }));
+
+    tierSettingsLoaded=true;
+
+    console.log('เกณฑ์ระดับสมาชิกจากฐานข้อมูล:',tierRules);
+
+    if(!data||!data.success){
+      throw new Error(data?.message||'โหลดข้อมูลยอดใช้จ่ายไม่สำเร็จ');
+    }
+
+    const rawSpend=
+      data.totalSpend ??
+      data.lifetimeSpend ??
+      data.totalSpent;
+
+    if(
+      rawSpend===undefined ||
+      rawSpend===null ||
+      rawSpend==='' ||
+      !Number.isFinite(Number(rawSpend)) ||
+      Number(rawSpend)<0
+    ){
+      throw new Error('ไม่พบยอดใช้จ่ายสะสมที่ถูกต้อง');
+    }
+
+    const spend=Number(rawSpend);
+
+    member.lifetimeSpend=spend;
+    member.totalSpend=spend;
+
+    renderTierSpending();
+    renderMemberInfo();
+
+    console.log('ยอดใช้จ่ายสะสม:',spend);
+    console.log('ระดับสมาชิก:',tierInfo().tier.name);
+
+  }catch(error){
+
+    console.error('โหลดข้อมูลระดับสมาชิกผิดพลาด:',error);
+
+    tierSettingsLoaded=false;
+    tierRules=[];
+
+    document.getElementById('tierLabel').textContent='ตรวจสอบข้อมูล';
+    document.getElementById('spendText').textContent='ไม่สามารถโหลดข้อมูลระดับสมาชิกได้';
+
+    document.getElementById('needText').textContent='';
+    document.getElementById('tierProgress').style.width='0%';
+    document.getElementById('tierProgressText').textContent='ไม่สามารถตรวจสอบระดับสมาชิกได้';
+    document.getElementById('nextTierText').textContent='กรุณาลองใหม่';
+
+    const infoTier=document.getElementById('infoTier');
+    if(infoTier)infoTier.value='รอตรวจสอบข้อมูล';
+
+    const privilegeTier=document.getElementById('privilegeTier');
+    if(privilegeTier)privilegeTier.textContent='รอตรวจสอบ';
+  }
+}
+
+/* RENDER TIER FROM DATABASE SETTINGS */
+function renderTierSpending(){
+  const info=tierInfo();
+
+  if(!info.verified){
+    document.getElementById('tierLabel').textContent='รอตรวจสอบ';
+    const visualTier=document.getElementById('memberTierDisplay');
+    if(visualTier)visualTier.textContent='รอตรวจสอบ';
+    const visualSpend=document.getElementById('memberSpendValue');
+    if(visualSpend)visualSpend.textContent='กำลังตรวจสอบ';
+    document.getElementById('tierProgress').style.width='0%';
+    document.getElementById('tierProgressText').textContent='ระดับสมาชิก';
+    document.getElementById('nextTierText').textContent='รอตรวจสอบยอดใช้จ่าย';
+    document.getElementById('spendText').textContent='กำลังโหลดยอดใช้จ่ายสะสม...';
+    document.getElementById('needText').textContent='';
+    return;
+  }
+
+  document.getElementById('tierLabel').textContent=info.tier.name;
+  const visualTier=document.getElementById('memberTierDisplay');
+  if(visualTier)visualTier.textContent=info.tier.name;
+  const visualSpend=document.getElementById('memberSpendValue');
+  if(visualSpend)visualSpend.textContent=money(info.spend)+' บาท';
+
+  const next=info.tier.next;
+
+  const progress=next
+    ?Math.max(0,Math.min(100,
+      (info.spend-info.tier.min)/(next-info.tier.min)*100
+    ))
+    :100;
+
+  document.getElementById('tierProgress').style.width=progress+'%';
+
+  document.getElementById('tierProgressText').textContent=
+    'ความคืบหน้าระดับ '+info.tier.name;
+
+  document.getElementById('nextTierText').textContent=
+    next
+      ?'ระดับถัดไป '+tierRules[tierRules.indexOf(info.tier)+1].name
+      :'ระดับสูงสุด';
+
+  document.getElementById('spendText').textContent=
+    'ยอดใช้จ่ายสะสม ฿'+money(info.spend);
+
+  document.getElementById('needText').textContent=
+    next
+      ?'อีก ฿'+money(Math.max(0,next-info.spend))
+      :'คุณอยู่ระดับสูงสุดแล้ว';
+}
+
+/* LOAD REAL VISIT COUNT FOR MEMBER CARD */
+async function loadMemberVisitCount(){
+  const display=document.getElementById('memberVisitsValue');
+  if(!display)return;
+
+  if(!lineUserId){
+    memberVisitCount=null;
+    display.textContent='—/50';
+    const visible=document.getElementById('memberVisitsDisplay');
+    if(visible)visible.textContent='— ครั้ง';
+    return;
+  }
+
+  display.textContent='—/50';
+  const visibleLoading=document.getElementById('memberVisitsDisplay');
+  if(visibleLoading)visibleLoading.textContent='กำลังโหลด...';
+
+  try{
+    const data=await jsonp('getMemberVisits',{lineUserId});
+
+    if(!data||!data.success){
+      throw new Error(data?.message||'โหลดจำนวนครั้งไม่สำเร็จ');
+    }
+
+    const count=Number(data.currentVisits);
+
+    if(!Number.isFinite(count)||count<0){
+      throw new Error('ไม่พบจำนวนครั้งสะสม');
+    }
+
+    memberVisitCount=count;
+    display.textContent=money(count)+'/50';
+    const visible=document.getElementById('memberVisitsDisplay');
+    if(visible)visible.textContent=money(count)+' ครั้ง';
+    const infoVisits=document.getElementById('infoVisitCount');
+    if(infoVisits)infoVisits.textContent=money(count)+' ครั้ง';
+
+  }catch(e){
+    memberVisitCount=null;
+    display.textContent='—/50';
+    const visible=document.getElementById('memberVisitsDisplay');
+    if(visible)visible.textContent='ไม่สามารถโหลดได้';
+    const infoVisits=document.getElementById('infoVisitCount');
+    if(infoVisits)infoVisits.textContent='ไม่สามารถโหลดได้';
+    console.error('โหลดจำนวนครั้งสะสมไม่สำเร็จ:',e);
+  }
+}
+
+/* RENDER MEMBER */
+function renderMember(){
+  const name=member.name||member.memberName||'สมาชิก NICHA';
+  const phone=member.phone||'';
+  const points=Number(member.points||0);
+
+  renderMemberStatus();
+
+  document.getElementById('memberName').textContent=name;
+  document.getElementById('memberPhone').textContent=phone;
+  document.getElementById('pointsValue').textContent=money(points);
+  const memberCode=member.memberId||member.memberCode||member.code||member.id||'';
+  const memberCodeEl=document.getElementById('memberCode');
+  if(memberCodeEl)memberCodeEl.textContent=memberCode?String(memberCode):'—';
+
+  renderTierSpending();
+  renderMemberInfo();
+
+  loadMemberVisitCount();
+  loadMemberSpending();
+}
+
+function renderMemberInfo(){
+  if(!member)return;
+
+  document.getElementById('infoName').textContent=
+    member.name||member.memberName||'ไม่ระบุ';
+
+  document.getElementById('infoPhone').textContent=
+    member.phone||'ไม่ระบุ';
+
+  const info=tierInfo();
+
+  document.getElementById('infoTier').textContent=
+    info.verified?info.tier.name:'กำลังตรวจสอบยอดใช้จ่าย';
+
+  document.getElementById('infoPoints').textContent=
+    money(member.points||0)+' คะแนน';
+
+  const code=member.memberId||member.memberCode||member.code||member.id||'';
+  const joinDate=member.joinDate||member.createdAt||member.registeredAt||member.dateCreated||'';
+  const status=member.status||member.memberStatus||member.member_status||member['สถานะสมาชิก']||member['สถานะ']||'';
+  const codeEl=document.getElementById('infoMemberCode');
+  const joinEl=document.getElementById('infoJoinDate');
+  const statusEl=document.getElementById('infoStatus');
+  const spendEl=document.getElementById('infoLifetimeSpend');
+  const visitsEl=document.getElementById('infoVisitCount');
+  if(codeEl)codeEl.textContent=code?String(code):'ไม่ระบุ';
+  if(joinEl)joinEl.textContent=joinDate?formatDate(joinDate):'ไม่ระบุ';
+  if(statusEl)statusEl.textContent=status?String(status):'สมาชิก';
+  if(spendEl){
+    const infoSpend=tierInfo();
+    spendEl.textContent=infoSpend.verified?'฿'+money(infoSpend.spend):'กำลังตรวจสอบ';
+  }
+  if(visitsEl)visitsEl.textContent=memberVisitCount===null||memberVisitCount===undefined?'กำลังโหลด':money(memberVisitCount)+' ครั้ง';
+
+  const privilegeTier=document.getElementById('privilegeTier');
+
+  if(privilegeTier){
+    privilegeTier.textContent=
+      info.verified?info.tier.name:'รอตรวจสอบ';
+  }
+}
+
+/* REGISTER */
+async function registerMember(){
+  if(member&&isMemberDisabled()){
+    showToast('บัญชีสมาชิกถูกปิดใช้งาน');
+    return;
+  }
+
+  const name=document.getElementById('registerName').value.trim();
+  const phone=document.getElementById('registerPhone').value.trim();
+
+  if(!name||!phone){
+    showToast('กรุณากรอกชื่อและเบอร์โทรศัพท์');
+    return;
+  }
+
+  try{
+    const data=await jsonp('register',{lineUserId,name,phone});
+
+    if(!data.success){
+      throw new Error(data.message||'สมัครสมาชิกไม่สำเร็จ');
+    }
+
+    member=data.member||{
+      name,phone,points:0,status:'เปิดใช้งาน'
+    };
+
+    document.getElementById('registerBox').classList.add('hidden');
+
+    renderMember();
+    document.getElementById('homeContent').classList.remove('hidden');
+
+    showToast('สมัครสมาชิกเรียบร้อยแล้ว');
+
+  }catch(e){
+    showToast(e.message);
+  }
+}
+
+/* POINT REWARDS — display uploaded Google Drive images reliably */
+function getRewardImageCandidates(rawUrl){
+  const raw=String(rawUrl||'').trim();
+  if(!raw)return [];
+  if(/^data:image\//i.test(raw))return [raw];
+
+  let fileId='';
+  try{
+    const parsed=new URL(raw,window.location.href);
+    fileId=parsed.searchParams.get('id')||'';
+    if(!fileId){
+      const match=parsed.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/)||
+                 parsed.pathname.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if(match)fileId=match[1];
+    }
+  }catch(e){}
+
+  // Drive file ID only: use thumbnail as the first source for <img>.
+  if(!fileId){
+    const match=raw.match(/[?&]id=([a-zA-Z0-9_-]+)/)||
+               raw.match(/\/d\/([a-zA-Z0-9_-]+)/);
+    if(match)fileId=match[1];
+  }
+  if(fileId){
+    const id=encodeURIComponent(fileId);
+    return [
+      'https://drive.google.com/thumbnail?id='+id+'&sz=w1200',
+      'https://drive.google.com/uc?export=view&id='+id,
+      'https://drive.google.com/uc?export=download&id='+id
+    ];
+  }
+  return [raw];
+}
+
+async function loadRewards(){
+  if(!checkMemberActive())return;
+
+  rewardsLoaded=true;
+
+  const box=document.getElementById('rewardsList');
+  box.innerHTML='<div class="loader">กำลังโหลดของรางวัล…</div>';
+
+  try{
+    const data=await jsonp('getRewards');
+
+    if(!data.success){
+      throw new Error(data.message||'โหลดของรางวัลไม่ได้');
+    }
+
+    const list=data.rewards||[];
+    box.innerHTML='';
+
+    if(!list.length){
+      box.innerHTML='<div class="empty">ยังไม่มีของรางวัลในขณะนี้</div>';
+      return;
+    }
+
+    list.forEach(r=>{
+      const id=r.rewardId??r.id;
+      const cost=Number(r.points||0);
+
+      const el=document.createElement('div');
+      el.className='reward';
+
+      const imageFrame=document.createElement('div');
+      imageFrame.className='reward-image-frame';
+
+      if(r.imageUrl){
+        const image=document.createElement('img');
+        image.className='reward-image';
+        image.alt=r.name||r.rewardName||'รูปของรางวัล NICHA';
+        image.loading='lazy';
+        image.referrerPolicy='no-referrer';
+
+        const imageCandidates=getRewardImageCandidates(r.imageUrl);
+        let imageCandidateIndex=0;
+        image.onerror=function(){
+          imageCandidateIndex++;
+          if(imageCandidateIndex<imageCandidates.length){
+            image.src=imageCandidates[imageCandidateIndex];
+            return;
+          }
+          image.style.display='none';
+          imageFrame.classList.add('no-image');
+          imageFrame.textContent='NICHA REWARD';
+        };
+        imageFrame.appendChild(image);
+        image.src=imageCandidates[0]||String(r.imageUrl||'');
+      }else{
+        imageFrame.classList.add('no-image');
+        imageFrame.textContent='NICHA REWARD';
+      }
+      el.appendChild(imageFrame);
+
+      const title=document.createElement('h3');
+      title.textContent=r.name||r.rewardName||'ของรางวัล';
+
+      const price=document.createElement('div');
+      price.className='cost';
+      price.textContent=money(cost)+' คะแนน';
+
+      const btn=document.createElement('button');
+      btn.className='btn full';
+      btn.textContent='ยืนยันแลก';
+      btn.disabled=Number(member?.points||0)<cost;
+
+      btn.addEventListener('click',()=>{
+        redeemReward(id,r.name||r.rewardName||'ของรางวัล',cost,btn);
+      });
+
+      el.append(title,price,btn);
+      box.appendChild(el);
+    });
+
+  }catch(e){
+    rewardsLoaded=false;
+    box.innerHTML='';
+
+    const msg=document.createElement('div');
+    msg.className='empty';
+    msg.textContent=e.message;
+
+    box.appendChild(msg);
+  }
+}
+
+async function redeemReward(rewardId,name,cost,btn){
+  if(!checkMemberActive())return;
+
+  if(!confirm('ยืนยันแลก "'+name+'" ใช้ '+cost+' คะแนนใช่หรือไม่?'))return;
+
+  btn.disabled=true;
+
+  try{
+    const data=await jsonp('redeem',{lineUserId,rewardId});
+
+    if(!data.success){
+      throw new Error(data.message||'แลกรางวัลไม่สำเร็จ');
+    }
+
+    showToast('แลกรางวัลเรียบร้อยแล้ว');
+
+    await loadMember();
+
+    rewardsLoaded=false;
+    historyLoaded=false;
+
+    await loadRewards();
+
+  }catch(e){
+    showToast(e.message);
+    btn.disabled=false;
+  }
+}
+
+/* VISIT REWARDS */
+async function loadVisitPage(forceRefresh=false){
+  if(!checkMemberActive())return;
+
+  const rewardBox=document.getElementById('visitRewardsList');
+  const historyBox=document.getElementById('visitHistoryList');
+
+  if(!lineUserId){
+    rewardBox.innerHTML='<div class="empty">กรุณาเข้าสู่ระบบสมาชิกก่อน</div>';
+    return;
+  }
+
+  if(visitPageLoaded&&!forceRefresh&&visitData){
+    renderVisitPage();
+    return;
+  }
+
+  rewardBox.innerHTML='<div class="loader">กำลังโหลดข้อมูลสะสมครั้ง...</div>';
+  historyBox.innerHTML='<div class="loader">กำลังโหลดประวัติ...</div>';
+
+  try{
+    const results=await Promise.all([
+      jsonp('getMemberVisits',{lineUserId}),
+      jsonp('getVisitRewards'),
+      jsonp('getVisitHistory',{lineUserId})
+    ]);
+
+    const statusData=results[0];
+    const rewardsResult=results[1];
+    const historyResult=results[2];
+
+    if(!statusData||!statusData.success){
+      throw new Error(statusData?.message||'ไม่สามารถโหลดจำนวนครั้งสะสมได้');
+    }
+
+    if(!rewardsResult||!rewardsResult.success){
+      throw new Error(rewardsResult?.message||'ไม่สามารถโหลดรายการรางวัลได้');
+    }
+
+    if(!historyResult||!historyResult.success){
+      throw new Error(historyResult?.message||'ไม่สามารถโหลดประวัติสะสมครั้งได้');
+    }
+
+    visitData=statusData;
+
+    visitRewardsData=Array.isArray(rewardsResult.rewards)
+      ?rewardsResult.rewards
+      :(Array.isArray(statusData.rewards)?statusData.rewards:[]);
+
+    visitHistoryData=Array.isArray(historyResult.history)
+      ?historyResult.history
+      :(Array.isArray(historyResult.records)?historyResult.records:[]);
+
+    visitPageLoaded=true;
+    renderVisitPage();
+
+  }catch(e){
+    visitPageLoaded=false;
+    rewardBox.innerHTML='';
+
+    const error=document.createElement('div');
+    error.className='empty';
+    error.textContent=e.message;
+
+    const retry=document.createElement('button');
+    retry.className='btn full';
+    retry.textContent='ลองโหลดอีกครั้ง';
+    retry.style.marginTop='12px';
+    retry.onclick=()=>loadVisitPage(true);
+
+    rewardBox.append(error,retry);
+
+    historyBox.innerHTML='<div class="empty">ไม่สามารถโหลดประวัติได้</div>';
+  }
+}
+
+function renderVisitPage(){
+  const current=Number(visitData?.currentVisits||0);
+  const next=visitData?.nextReward||null;
+
+  const eligible=Array.isArray(visitData?.eligibleRewards)
+    ?visitData.eligibleRewards
+    :[];
+
+  memberVisitCount=current;
+
+  const memberVisitDisplay=document.getElementById('memberVisitsValue');
+
+  if(memberVisitDisplay){
+    memberVisitDisplay.textContent=money(current)+'/50';
+  }
+
+  document.getElementById('currentVisits').textContent=money(current);
+
+  let target=next?Number(next.visitsRequired||0):10;
+
+  if(!target&&visitRewardsData.length){
+    const upcoming=visitRewardsData
+      .filter(r=>String(r.status||'ใช้งาน').trim()==='ใช้งาน')
+      .map(r=>Number(r.visitsRequired||0))
+      .filter(n=>n>current)
+      .sort((a,b)=>a-b);
+
+    target=upcoming[0]||10;
+  }
+
+  const progress=target>0
+    ?Math.max(0,Math.min(100,current/target*100))
+    :0;
+
+  document.getElementById('visitProgressFill').style.width=progress+'%';
+
+  document.getElementById('visitProgressText').textContent=
+    current>0?'สะสมแล้ว '+money(current)+' ครั้ง':'เริ่มสะสมครั้งแรก';
+
+  document.getElementById('visitNextText').textContent=
+    'อีก '+money(Math.max(0,target-current))+' ครั้ง';
+
+  renderVisitRewards(eligible,current);
+  renderVisitHistory(visitHistoryData);
+}
+
+function renderVisitRewards(eligible,current){
+  const box=document.getElementById('visitRewardsList');
+  box.innerHTML='';
+
+  const activeRewards=visitRewardsData.filter(
+    r=>String(r.status||'ใช้งาน').trim()==='ใช้งาน'
+  );
+
+  if(!activeRewards.length){
+    box.innerHTML='<div class="empty">ขณะนี้ยังไม่มีการกำหนดรางวัลสะสมครั้ง</div>';
+    return;
+  }
+
+  activeRewards
+    .sort((a,b)=>Number(a.visitsRequired||0)-Number(b.visitsRequired||0))
+    .forEach(r=>{
+      const required=Number(r.visitsRequired||0);
+      const rewardId=r.rewardId||r.id;
+
+      const isEligible=
+        current>=required||
+        eligible.some(x=>(x.rewardId||x.id)===rewardId);
+
+      const card=document.createElement('div');
+      card.className='visit-reward';
+
+      const title=document.createElement('h3');
+      title.textContent=r.name||'รางวัลสะสมครั้ง';
+
+      const description=document.createElement('div');
+      description.className='notice';
+      description.textContent=r.description||'รางวัลพิเศษสำหรับสมาชิก NICHA';
+
+      const cost=document.createElement('div');
+      cost.className='visit-cost';
+      cost.textContent='ใช้จำนวน '+money(required)+' ครั้ง เพื่อแลกรางวัล';
+
+      const status=document.createElement('div');
+      status.className='visit-status'+(isEligible?' ready':'');
+      status.textContent=isEligible
+        ?'✓ คุณสามารถแลกรางวัลนี้ได้'
+        :'สะสมอีก '+money(Math.max(0,required-current))+' ครั้ง';
+
+      const button=document.createElement('button');
+      button.className='btn full';
+      button.textContent=isEligible?'แจ้งพนักงานเพื่อแลกรางวัล':'ยังแลกไม่ได้';
+      button.disabled=!isEligible||!rewardId;
+
+      button.addEventListener('click',()=>{
+        redeemVisitRewardForMember(
+          rewardId,r.name||'รางวัลสะสมครั้ง',required,button
+        );
+      });
+
+      card.append(title,description,cost,status,button);
+      box.appendChild(card);
+    });
+}
+
+function redeemVisitRewardForMember(rewardId,name,required,button){
+  if(!checkMemberActive())return;
+
+  if(!rewardId){
+    showToast('ไม่พบรหัสรางวัล กรุณาติดต่อพนักงาน');
+    return;
+  }
+
+  alert(
+    '🎁 คุณมีสิทธิ์แลกรางวัลแล้ว!\n\n'+
+    'รางวัล: '+name+'\n'+
+    'ใช้จำนวน: '+required+' ครั้ง\n\n'+
+    'กรุณาแสดงหน้าจอนี้ให้พนักงานตรวจสอบ\n'+
+    'พนักงานจะเป็นผู้ยืนยันการแลกรางวัลให้คุณค่ะ'
+  );
+}
+
+function renderVisitHistory(list){
+  const box=document.getElementById('visitHistoryList');
+  box.innerHTML='';
+
+  if(!Array.isArray(list)||!list.length){
+    box.innerHTML='<div class="empty">ยังไม่มีประวัติสะสมครั้ง</div>';
+    return;
+  }
+
+  list.forEach(item=>{
+    const row=document.createElement('div');
+    row.className='visit-history-row';
+
+    const title=document.createElement('div');
+    title.className='visit-history-title';
+    title.textContent=item.action||'รายการสะสมครั้ง';
+
+    const meta=document.createElement('div');
+    meta.className='visit-history-meta';
+    meta.textContent=formatDateTime(item.date);
+
+    const count=document.createElement('div');
+    count.className='visit-history-count';
+
+    const added=Number(item.visitsAdded||0);
+    const used=Number(item.visitsUsed||0);
+
+    if(added>0){
+      count.style.color='#34835c';
+      count.textContent='+'+money(added)+' ครั้ง';
+    }else if(used>0){
+      count.style.color='#a84e45';
+      count.textContent='ใช้แลก '+money(used)+' ครั้ง';
+    }else{
+      count.textContent='รายการสะสมครั้ง';
+    }
+
+    row.append(title,meta,count);
+
+    if(item.rewardName){
+      const reward=document.createElement('div');
+      reward.className='visit-history-meta';
+      reward.textContent='รางวัล: '+item.rewardName;
+      row.appendChild(reward);
+    }
+
+    box.appendChild(row);
+  });
+}
+
+/* POINT HISTORY */
+async function loadHistory(){
+  if(!checkMemberActive())return;
+
+  historyLoaded=true;
+
+  document.getElementById('transactionsList').innerHTML=
+    '<div class="loader">กำลังโหลดประวัติ…</div>';
+
+  document.getElementById('redemptionsList').innerHTML=
+    '<div class="loader">กำลังโหลดประวัติ…</div>';
+
+  try{
+    const data=await jsonp('getHistory',{lineUserId});
+
+    if(!data.success){
+      throw new Error(data.message||'โหลดประวัติไม่ได้');
+    }
+
+    renderTransactions(data.transactions||[]);
+    renderRedemptions(data.redemptions||[]);
+    renderRecent(data.transactions||[],data.redemptions||[]);
+
+  }catch(e){
+    historyLoaded=false;
+    document.getElementById('transactionsList').textContent=e.message;
+    document.getElementById('redemptionsList').textContent='ไม่สามารถโหลดข้อมูลได้';
+  }
+}
+
+function renderTransactions(list){
+  const box=document.getElementById('transactionsList');
+  box.innerHTML='';
+
+  if(!list.length){
+    box.innerHTML='<div class="empty">ยังไม่มีประวัติสะสมคะแนน</div>';
+    return;
+  }
+
+  const ordered=[...list].reverse();
+  const earnedItems=ordered.filter(t=>Number(t.earned||0)>0);
+  const usedItems=ordered.filter(t=>Number(t.deducted||0)>0);
+  const otherItems=ordered.filter(t=>Number(t.earned||0)<=0&&Number(t.deducted||0)<=0);
+  const earnedTotal=earnedItems.reduce((sum,t)=>sum+Number(t.earned||0),0);
+  const usedTotal=usedItems.reduce((sum,t)=>sum+Number(t.deducted||0),0);
+
+  const summary=document.createElement('div');
+  summary.className='history-summary';
+  summary.innerHTML='<div class="history-summary-card"><span>แต้มที่ได้รับทั้งหมด</span><strong>+'+money(earnedTotal)+'</strong></div><div class="history-summary-card"><span>แต้มที่ใช้ทั้งหมด</span><strong>−'+money(usedTotal)+'</strong></div>';
+  box.appendChild(summary);
+
+  function addGroup(title,items,kind){
+    if(!items.length)return;
+    const group=document.createElement('div');
+    group.className='history-group';
+    const head=document.createElement('div');
+    head.className='history-group-head';
+    const label=document.createElement('span');
+    label.textContent=title;
+    const count=document.createElement('small');
+    count.textContent=items.length+' รายการ';
+    head.append(label,count);
+    group.appendChild(head);
+
+    items.forEach(t=>{
+      const earned=Number(t.earned||0);
+      const deducted=Number(t.deducted||0);
+      const row=document.createElement('div');
+      row.className='item';
+      const left=document.createElement('div');
+      const name=document.createElement('div');
+      name.className='item-title';
+      name.textContent=t.description||t.item||'รายการคะแนน';
+      const meta=document.createElement('div');
+      meta.className='item-meta';
+      meta.textContent=formatDate(t.date);
+      left.append(name,meta);
+      const right=document.createElement('div');
+      right.className='item-points '+(earned>0?'plus':deducted>0?'minus':'');
+      right.textContent=earned>0?'+'+money(earned):deducted>0?'−'+money(deducted):'0';
+      row.append(left,right);
+      group.appendChild(row);
+    });
+    box.appendChild(group);
+  }
+
+  addGroup('แต้มที่ได้รับ',earnedItems,'earned');
+  addGroup('แต้มที่ใช้ / หักออก',usedItems,'used');
+  addGroup('รายการอื่น ๆ',otherItems,'other');
+}
+
+function renderRedemptions(list){
+  const box=document.getElementById('redemptionsList');
+  box.innerHTML='';
+
+  if(!list.length){
+    box.innerHTML='<div class="empty">ยังไม่มีประวัติแลกรางวัล</div>';
+    return;
+  }
+
+  [...list].reverse().forEach(r=>{
+    const row=document.createElement('div');
+    row.className='item';
+
+    const left=document.createElement('div');
+
+    const title=document.createElement('div');
+    title.className='item-title';
+    title.textContent=r.rewardName||'แลกรางวัล';
+
+    const meta=document.createElement('div');
+    meta.className='item-meta';
+    meta.textContent=formatDate(r.date)+' · '+(r.status||'รอดำเนินการ');
+
+    left.append(title,meta);
+
+    const right=document.createElement('div');
+    right.className='item-points minus';
+    right.textContent='-'+money(r.points||0);
+
+    row.append(left,right);
+    box.appendChild(row);
+  });
+}
+
+function renderRecent(transactions,redemptions){
+  const all=[
+    ...transactions.map(t=>({
+      date:t.date,
+      title:t.description||t.item||'รายการคะแนน',
+      value:Number(t.earned||0)>0
+        ?'+'+t.earned
+        :Number(t.deducted||0)>0
+          ?'-'+t.deducted
+          :'0',
+      positive:Number(t.earned||0)>0
+    })),
+    ...redemptions.map(r=>({
+      date:r.date,
+      title:'แลก '+(r.rewardName||'ของรางวัล'),
+      value:'-'+money(r.points||0),
+      positive:false
+    }))
+  ].slice(-4).reverse();
+
+  const box=document.getElementById('recentList');
+  box.innerHTML='';
+
+  if(!all.length){
+    box.className='empty';
+    box.textContent='ยังไม่มีรายการ';
+    return;
+  }
+
+  box.className='';
+
+  all.forEach(a=>{
+    const row=document.createElement('div');
+    row.className='item';
+
+    const left=document.createElement('div');
+
+    const title=document.createElement('div');
+    title.className='item-title';
+    title.textContent=a.title;
+
+    const meta=document.createElement('div');
+    meta.className='item-meta';
+    meta.textContent=formatDate(a.date);
+
+    left.append(title,meta);
+
+    const right=document.createElement('div');
+    right.className='item-points '+(a.positive?'plus':'minus');
+    right.textContent=a.value;
+
+    row.append(left,right);
+    box.appendChild(row);
+  });
+}
+
+/* COUPONS */
+async function getCouponsData(forceRefresh=false){
+  if(!checkMemberActive())throw new Error('บัญชีสมาชิกถูกปิดใช้งาน');
+  if(!lineUserId)throw new Error('กรุณาเข้าสู่ระบบสมาชิกก่อน');
+
+  if(couponsLoaded&&!forceRefresh)return couponsData;
+
+  const data=await jsonp('getMemberCoupons',{lineUserId});
+
+  if(!data||!data.success){
+    throw new Error(data?.message||'ไม่สามารถโหลดคูปองได้');
+  }
+
+  couponsData=Array.isArray(data.coupons)?data.coupons:[];
+  couponsLoaded=true;
+
+  return couponsData;
+}
+
+function getCouponImageCandidates(rawUrl){
+  const raw=String(rawUrl||'').trim();
+  if(!raw)return [];
+  if(/^data:image\//i.test(raw))return [raw];
+  let fileId='';
+  try{
+    const parsed=new URL(raw,window.location.href);
+    fileId=parsed.searchParams.get('id')||'';
+    if(!fileId){
+      const match=parsed.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/)||
+                 parsed.pathname.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if(match)fileId=match[1];
+    }
+  }catch(e){}
+  if(!fileId){
+    const match=raw.match(/[?&]id=([a-zA-Z0-9_-]+)/)||
+               raw.match(/\/d\/([a-zA-Z0-9_-]+)/);
+    if(match)fileId=match[1];
+  }
+  if(fileId){
+    const id=encodeURIComponent(fileId);
+    return [
+      'https://drive.google.com/thumbnail?id='+id+'&sz=w1200',
+      'https://drive.google.com/uc?export=view&id='+id,
+      'https://drive.google.com/uc?export=download&id='+id
+    ];
+  }
+  return [raw];
+}
+
+function renderCouponCards(list,box,emptyTitle){
+  box.innerHTML='';
+
+  if(!list.length){
+    const empty=document.createElement('div');
+    empty.className='coupon-box';
+
+    const tag=document.createElement('div');
+    tag.className='coupon-tag';
+    tag.textContent='NICHA MEMBER';
+
+    const title=document.createElement('h3');
+    title.textContent=emptyTitle;
+
+    const note=document.createElement('div');
+    note.className='notice';
+    note.textContent='รายการคูปองจะแสดงที่หน้านี้ตามสถานะการใช้งาน';
+
+    empty.append(tag,title,note);
+    box.appendChild(empty);
+    return;
+  }
+
+  list.forEach(c=>{
+    const name=c.name||'คูปองพิเศษ';
+    const type=c.discountType||'บาท';
+    const value=Number(c.discountValue||0);
+    const minimum=Number(c.minimumSpend||0);
+    const start=c.startDate||'';
+    const expiry=c.expiryDate||'';
+    const condition=c.condition||'ไม่มีเงื่อนไขเพิ่มเติม';
+    const status=String(c.status||'ใช้งาน').trim();
+    const couponId=c.couponId||c.id||c['Coupon ID']||'';
+
+    const discount=type==='%'?'ส่วนลด '+value+'%':'ส่วนลด '+money(value)+' บาท';
+
+    let statusColor='#286044';
+
+    if(status==='หมดอายุ'||status==='ยกเลิก')statusColor='#a84e45';
+    else if(status==='ยังไม่เริ่ม')statusColor='#9a7842';
+    else if(status==='รอยืนยัน')statusColor='#b17b25';
+    else if(status==='ใช้แล้ว')statusColor='#78827b';
+
+    const card=document.createElement('div');
+    card.className='coupon-box';
+
+    const imageUrl=String(c.imageUrl||c.imageURL||c.image||c.photoUrl||c.photo||'').trim();
+    if(imageUrl){
+      const imageFrame=document.createElement('div');
+      imageFrame.className='coupon-image-frame';
+      const couponImage=document.createElement('img');
+      couponImage.className='coupon-image';
+      couponImage.alt=name;
+      couponImage.loading='lazy';
+      couponImage.decoding='async';
+      couponImage.referrerPolicy='no-referrer';
+      const imageCandidates=getCouponImageCandidates(imageUrl);
+      let imageCandidateIndex=0;
+      couponImage.onerror=function(){
+        imageCandidateIndex++;
+        if(imageCandidateIndex<imageCandidates.length){
+          couponImage.src=imageCandidates[imageCandidateIndex];
+        }else{
+          imageFrame.remove();
+        }
+      };
+      imageFrame.appendChild(couponImage);
+      couponImage.src=imageCandidates[0]||imageUrl;
+      card.appendChild(imageFrame);
+    }
+
+    const tag=document.createElement('div');
+    tag.className='coupon-tag';
+    tag.textContent='NICHA MEMBER COUPON';
+
+    const title=document.createElement('h3');
+    title.textContent=name;
+
+    const discountText=document.createElement('div');
+    discountText.className='coupon-discount';
+    discountText.textContent=discount;
+
+    const minimumText=document.createElement('div');
+    minimumText.className='notice';
+    minimumText.textContent='ยอดซื้อขั้นต่ำ '+money(minimum)+' บาท';
+
+    const startText=document.createElement('div');
+    startText.className='notice';
+    startText.textContent='เริ่มใช้: '+formatDate(start);
+
+    const expiryText=document.createElement('div');
+    expiryText.className='notice';
+    expiryText.textContent='หมดอายุ: '+formatDate(expiry);
+
+    const conditionText=document.createElement('div');
+    conditionText.className='notice';
+    conditionText.style.marginTop='8px';
+    conditionText.textContent='เงื่อนไข: '+condition;
+
+    const statusTextEl=document.createElement('div');
+    statusTextEl.className='coupon-status';
+    statusTextEl.style.color=statusColor;
+    statusTextEl.textContent='สถานะ: '+status;
+
+    card.append(
+      tag,title,discountText,minimumText,
+      startText,expiryText,conditionText,statusTextEl
+    );
+
+    if(status==='ใช้งาน'){
+      const requestBtn=document.createElement('button');
+      requestBtn.className='btn full';
+      requestBtn.style.marginTop='14px';
+      requestBtn.textContent='ขอใช้คูปอง';
+      requestBtn.disabled=!couponId;
+
+      requestBtn.addEventListener('click',()=>{
+        requestCoupon(couponId,requestBtn);
+      });
+
+      card.appendChild(requestBtn);
+
+    }else if(status==='รอยืนยัน'){
+      const waiting=document.createElement('div');
+      waiting.className='notice';
+      waiting.style.marginTop='12px';
+      waiting.style.padding='11px';
+      waiting.style.borderRadius='10px';
+      waiting.style.background='#fff5df';
+      waiting.style.color='#9a6b1d';
+      waiting.style.textAlign='center';
+      waiting.textContent='⏳ รอพนักงานยืนยันการใช้คูปอง';
+      card.appendChild(waiting);
+
+    }else if(status==='ใช้แล้ว'){
+      const used=document.createElement('div');
+      used.className='notice';
+      used.style.marginTop='12px';
+      used.style.padding='11px';
+      used.style.borderRadius='10px';
+      used.style.background='#edf1ed';
+      used.style.color='#52635a';
+      used.style.textAlign='center';
+      used.textContent='✓ พนักงานยืนยันการใช้คูปองแล้ว';
+      card.appendChild(used);
+    }
+
+    box.appendChild(card);
+  });
+}
+
+async function loadCoupons(forceRefresh=false){
+  if(!checkMemberActive())return;
+
+  const box=document.getElementById('couponsList');
+
+  if(!lineUserId){
+    box.innerHTML='<div class="empty">กรุณาเข้าสู่ระบบสมาชิกก่อน</div>';
+    return;
+  }
+
+  box.innerHTML='<div class="loader">กำลังโหลดคูปองของคุณ...</div>';
+
+  try{
+    const list=await getCouponsData(forceRefresh);
+
+    renderCouponCards(
+      list.filter(c=>String(c.status||'ใช้งาน').trim()!=='ใช้แล้ว'),
+      box,
+      'ยังไม่มีคูปองสำหรับคุณ'
+    );
+
+  }catch(e){
+    couponsLoaded=false;
+    box.innerHTML='';
+
+    const message=document.createElement('div');
+    message.className='empty';
+    message.textContent=e.message;
+
+    const retry=document.createElement('button');
+    retry.className='btn full';
+    retry.textContent='ลองโหลดอีกครั้ง';
+    retry.style.marginTop='12px';
+    retry.onclick=()=>loadCoupons(true);
+
+    box.append(message,retry);
+  }
+}
+
+async function loadUsedCoupons(forceRefresh=false){
+  if(!checkMemberActive())return;
+
+  const box=document.getElementById('usedCouponsList');
+
+  if(!lineUserId){
+    box.innerHTML='<div class="empty">กรุณาเข้าสู่ระบบสมาชิกก่อน</div>';
+    return;
+  }
+
+  box.innerHTML='<div class="loader">กำลังโหลดคูปองที่ใช้แล้ว...</div>';
+
+  try{
+    const list=await getCouponsData(forceRefresh);
+
+    renderCouponCards(
+      list.filter(c=>String(c.status||'').trim()==='ใช้แล้ว'),
+      box,
+      'ยังไม่มีคูปองที่ใช้แล้ว'
+    );
+
+  }catch(e){
+    couponsLoaded=false;
+    box.innerHTML='';
+
+    const message=document.createElement('div');
+    message.className='empty';
+    message.textContent=e.message;
+
+    const retry=document.createElement('button');
+    retry.className='btn full';
+    retry.textContent='ลองโหลดอีกครั้ง';
+    retry.style.marginTop='12px';
+    retry.onclick=()=>loadUsedCoupons(true);
+
+    box.append(message,retry);
+  }
+}
+
+async function requestCoupon(couponId,btn){
+  if(!checkMemberActive())return;
+
+  if(!couponId){
+    showToast('ไม่พบรหัสคูปอง กรุณาติดต่อพนักงาน');
+    return;
+  }
+
+  if(!confirm('ยืนยันขอใช้คูปองนี้ใช่หรือไม่?'))return;
+
+  btn.disabled=true;
+  btn.textContent='กำลังส่งคำขอ...';
+
+  try{
+    const data=await jsonp('requestCouponUse',{lineUserId,couponId});
+
+    if(!data||!data.success){
+      throw new Error(data?.message||'ส่งคำขอใช้คูปองไม่สำเร็จ');
+    }
+
+    showToast('ส่งคำขอแล้ว กรุณารอพนักงานยืนยัน');
+
+    couponsLoaded=false;
+    couponsData=[];
+
+    await loadCoupons(true);
+
+  }catch(e){
+    showToast(e.message);
+    btn.disabled=false;
+    btn.textContent='ขอใช้คูปอง';
+  }
+}
+
+/* COUPON HISTORY */
+async function loadMemberCouponHistory(){
+  if(!checkMemberActive())return;
+
+  const box=document.getElementById('memberCouponHistoryList');
+
+  if(!lineUserId){
+    box.innerHTML='<div class="empty">กรุณาเข้าสู่ระบบสมาชิกก่อน</div>';
+    return;
+  }
+
+  box.innerHTML='<div class="loader">กำลังโหลดประวัติการใช้คูปอง...</div>';
+
+  try{
+    const data=await jsonp('getMemberCouponHistory',{lineUserId});
+
+    if(!data||!data.success){
+      throw new Error(data?.message||'ไม่สามารถโหลดประวัติได้');
+    }
+
+    const list=data.history||[];
+    box.innerHTML='';
+
+    if(!list.length){
+      const empty=document.createElement('div');
+      empty.className='coupon-box';
+
+      const tag=document.createElement('div');
+      tag.className='coupon-tag';
+      tag.textContent='NICHA MEMBER';
+
+      const title=document.createElement('h3');
+      title.textContent='ยังไม่มีประวัติการใช้คูปอง';
+
+      const note=document.createElement('div');
+      note.className='notice';
+      note.textContent='เมื่อพนักงานยืนยันการใช้คูปองแล้ว ประวัติจะแสดงที่หน้านี้';
+
+      empty.append(tag,title,note);
+      box.appendChild(empty);
+      return;
+    }
+
+    list.forEach(item=>{
+      const card=document.createElement('div');
+      card.className='coupon-box';
+
+      const tag=document.createElement('div');
+      tag.className='coupon-tag';
+      tag.textContent='NICHA COUPON HISTORY';
+
+      const title=document.createElement('h3');
+      title.textContent=item.couponName||'คูปองส่วนลด';
+
+      const discount=document.createElement('div');
+      discount.className='coupon-discount';
+
+      const type=String(item.discountType||'บาท').trim();
+      const value=Number(item.discountValue||0);
+
+      discount.textContent=type==='%'?'ส่วนลด '+money(value)+'%':'ส่วนลด '+money(value)+' บาท';
+
+      const minimum=document.createElement('div');
+      minimum.className='notice';
+      minimum.textContent='ยอดซื้อขั้นต่ำ '+money(item.minimumSpend||0)+' บาท';
+
+      const date=document.createElement('div');
+      date.className='notice';
+      date.style.marginTop='10px';
+      date.textContent='วันที่ใช้: '+formatDateTime(item.date);
+
+      const status=document.createElement('div');
+      status.className='coupon-status';
+      status.style.color='#286044';
+      status.textContent='✓ '+(item.status||'ใช้แล้ว');
+
+      card.append(tag,title,discount,minimum,date,status);
+      box.appendChild(card);
+    });
+
+  }catch(e){
+    box.innerHTML='';
+
+    const message=document.createElement('div');
+    message.className='empty';
+    message.textContent=e.message;
+
+    const retry=document.createElement('button');
+    retry.className='btn full';
+    retry.style.marginTop='12px';
+    retry.textContent='ลองโหลดอีกครั้ง';
+    retry.onclick=loadMemberCouponHistory;
+
+    box.append(message,retry);
+  }
+}
+
+function formatDateTime(value){
+  if(!value)return 'ไม่ระบุวันที่';
+
+  const d=new Date(value);
+
+  if(isNaN(d.getTime()))return String(value);
+
+  return d.toLocaleString('th-TH',{
+    timeZone:'Asia/Bangkok',
+    day:'numeric',
+    month:'long',
+    year:'numeric',
+    hour:'2-digit',
+    minute:'2-digit'
+  })+' น.';
+}
+
+/* MEMBER COURSES & PERSONALIZED PROMOTIONS — separate read-only member display */
+function offerText(value){return String(value||'').trim();}
+function getMemberOfferImageCandidates(rawUrl){
+  const raw=String(rawUrl||'').trim();
+  if(!raw)return [];
+  if(/^data:image\//i.test(raw))return [raw];
+  let fileId='';
+  try{
+    const parsed=new URL(raw,window.location.href);
+    fileId=parsed.searchParams.get('id')||'';
+    if(!fileId){
+      const match=parsed.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/)||
+                 parsed.pathname.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if(match)fileId=match[1];
+    }
+  }catch(e){}
+  if(!fileId){
+    const match=raw.match(/[?&]id=([a-zA-Z0-9_-]+)/)||raw.match(/\/d\/([a-zA-Z0-9_-]+)/);
+    if(match)fileId=match[1];
+  }
+  if(fileId){
+    const id=encodeURIComponent(fileId);
+    return [
+      'https://drive.google.com/thumbnail?id='+id+'&sz=w1200',
+      'https://drive.google.com/uc?export=view&id='+id,
+      'https://drive.google.com/uc?export=download&id='+id
+    ];
+  }
+  return [raw];
+}
+function renderMemberOfferCards(items,box,emptyText,type){
+  box.innerHTML='';
+  if(!items.length){box.innerHTML='<div class="empty">'+emptyText+'</div>';return;}
+  items.forEach(item=>{
+    const card=document.createElement('div');card.className='panel offer-card';
+    card.style.marginBottom='12px';
+    const offerImage=String(item.image||item.imageUrl||item.imageURL||item.photoUrl||item.photo||'').trim();
+    if(offerImage){
+      const frame=document.createElement('div');frame.className='member-offer-image-frame';
+      frame.style.width='100%';frame.style.aspectRatio='16 / 9';frame.style.maxHeight='220px';
+      frame.style.display='flex';frame.style.alignItems='center';frame.style.justifyContent='center';
+      frame.style.overflow='hidden';frame.style.padding='0';frame.style.background='#fff';frame.style.borderRadius='0';frame.style.marginBottom='12px';
+      const img=document.createElement('img');img.className='member-offer-image';img.alt=item.title||'';img.loading='lazy';img.referrerPolicy='no-referrer';
+      img.style.width='100%';img.style.height='100%';img.style.objectFit='cover';img.style.objectPosition='center';img.style.display='block';
+      const candidates=getMemberOfferImageCandidates(offerImage);
+      let candidateIndex=0;
+      img.onerror=function(){
+        candidateIndex++;
+        if(candidateIndex<candidates.length){img.src=candidates[candidateIndex];return;}
+        frame.remove();
+      };
+      frame.appendChild(img);card.appendChild(frame);img.src=candidates[0]||offerImage;
+    }
+    const title=document.createElement('div');title.className='panel-title';title.textContent=item.title||'NICHA';card.appendChild(title);
+    if(item.description){const d=document.createElement('p');d.className='notice';d.textContent=item.description;card.appendChild(d);}
+    const details=[];
+    if(type==='course'&&item.duration)details.push('ระยะเวลา '+item.duration);
+    if(item.price!==''&&item.price!==null&&item.price!==undefined)details.push('ราคา '+money(item.price)+' บาท');
+    if(item.endDate)details.push('ถึง '+formatDate(item.endDate));
+    if(details.length){const meta=document.createElement('div');meta.className='notice';meta.style.marginTop='8px';meta.textContent=details.join(' · ');card.appendChild(meta);}
+    box.appendChild(card);
+  });
+}
+async function loadMemberOffers(forceRefresh=false){
+  const coursesBox=document.getElementById('memberCoursesList');
+  const promotionsBox=document.getElementById('memberPromotionsList');
+  if(!coursesBox||!promotionsBox)return;
+  if(memberOffersLoaded&&!forceRefresh){
+    renderMemberOfferCards(memberOffersCache.courses,coursesBox,'ยังไม่มีคอร์สพิเศษสำหรับสมาชิก','course');
+    renderMemberOfferCards(memberOffersCache.promotions,promotionsBox,'ยังไม่มีโปรโมชั่นสำหรับคุณ','promotion');
+    renderHomeOfferPreviews();
+    return;
+  }
+  coursesBox.innerHTML='<div class="loader">กำลังโหลดคอร์สสมาชิก...</div>';
+  promotionsBox.innerHTML='<div class="loader">กำลังโหลดโปรโมชั่น...</div>';
+  try{
+    const data=await jsonp('getMemberOffers');
+    if(!data||!data.success)throw new Error(data?.message||'โหลดคอร์สและโปรโมชั่นไม่สำเร็จ');
+    memberOffersCache={courses:Array.isArray(data.courses)?data.courses:[],promotions:Array.isArray(data.promotions)?data.promotions:[]};
+    memberOffersLoaded=true;
+    renderMemberOfferCards(memberOffersCache.courses,coursesBox,'ยังไม่มีคอร์สพิเศษสำหรับสมาชิก','course');
+    renderMemberOfferCards(memberOffersCache.promotions,promotionsBox,'ยังไม่มีโปรโมชั่นสำหรับคุณ','promotion');
+    renderHomeOfferPreviews();
+  }catch(e){
+    memberOffersLoaded=false;
+    coursesBox.innerHTML='<div class="empty">'+(e.message||'โหลดคอร์สไม่สำเร็จ')+'</div>';
+    promotionsBox.innerHTML='<div class="empty">'+(e.message||'โหลดโปรโมชั่นไม่สำเร็จ')+'</div>';
+  }
+}
+
+/* MEMBER PRIVILEGES */
+async function loadMemberPrivileges(){
+  if(!checkMemberActive())return;
+
+  const box=document.getElementById('memberPrivilegesList');
+  const tierElement=document.getElementById('privilegeTier');
+
+  if(!lineUserId){
+    box.innerHTML='<div class="empty">กรุณาเข้าสู่ระบบสมาชิกก่อน</div>';
+    return;
+  }
+
+  if(!member){
+    box.innerHTML='<div class="empty">ไม่พบข้อมูลสมาชิก</div>';
+    return;
+  }
+
+  box.innerHTML='<div class="loader">กำลังโหลดสิทธิพิเศษ...</div>';
+
+  const info=tierInfo();
+  tierElement.textContent=info.verified?info.tier.name:'รอตรวจสอบยอด';
+
+  try{
+    const data=await jsonp('getMemberPrivileges',{lineUserId});
+
+    if(!data||!data.success){
+      throw new Error(data?.message||'ไม่สามารถโหลดสิทธิพิเศษได้');
+    }
+
+    const list=Array.isArray(data.privileges)?data.privileges:[];
+    box.innerHTML='';
+
+    if(!list.length){
+      box.innerHTML='<div class="empty">ยังไม่มีสิทธิพิเศษสำหรับระดับสมาชิกของคุณในขณะนี้</div>';
+      privilegesLoaded=true;
+      return;
+    }
+
+    list.forEach(p=>{
+      const name=p.name||p.privilegeName||p['ชื่อสิทธิพิเศษ']||'สิทธิพิเศษสมาชิก';
+      const description=p.description||p['รายละเอียด']||'สิทธิพิเศษจาก NICHA';
+      const type=p.type||p.privilegeType||p['ประเภทสิทธิ์']||'';
+      const value=p.value||p.conditionValue||p['มูลค่า/เงื่อนไข']||'';
+
+      const card=document.createElement('div');
+      card.className='privilege';
+
+      const icon=document.createElement('div');
+      icon.className='privilege-icon';
+      icon.textContent='✨';
+
+      const content=document.createElement('div');
+      content.style.flex='1';
+
+      const title=document.createElement('div');
+      title.className='privilege-name';
+      title.textContent=name;
+
+      const detail=document.createElement('div');
+      detail.className='privilege-detail';
+      detail.textContent=description;
+
+      content.append(title,detail);
+
+      if(type||value){
+        const condition=document.createElement('div');
+        condition.className='privilege-condition';
+        condition.textContent=[type,value].filter(Boolean).join(' · ');
+        content.appendChild(condition);
+      }
+
+      card.append(icon,content);
+      box.appendChild(card);
+    });
+
+    privilegesLoaded=true;
+
+  }catch(e){
+    privilegesLoaded=false;
+    box.innerHTML='';
+
+    const message=document.createElement('div');
+    message.className='empty';
+    message.textContent=e.message;
+
+    const retry=document.createElement('button');
+    retry.className='btn full';
+    retry.style.marginTop='12px';
+    retry.textContent='ลองโหลดอีกครั้ง';
+    retry.onclick=loadMemberPrivileges;
+
+    box.append(message,retry);
+  }
+}
+
+/* DATE */
+function formatDate(value){
+  if(!value)return 'ไม่ระบุวันที่';
+
+  const d=new Date(value);
+
+  return isNaN(d)
+    ?String(value)
+    :d.toLocaleDateString('th-TH',{
+      day:'numeric',
+      month:'short',
+      year:'numeric'
+    });
+}
+
+/* START */
+startApp();
+</script>
+
+
+<script>
+/* NICHA CAM visual-only helpers; existing CRM API and member functions remain unchanged. */
+function toggleMemberMenu(force){
+  const menu=document.getElementById('memberMenu');
+  if(!menu)return;
+  const open=typeof force==='boolean'?force:!menu.classList.contains('open');
+  menu.classList.toggle('open',open);
+}
+document.addEventListener('click',function(e){
+  const menu=document.getElementById('memberMenu');
+  if(menu&&!e.target.closest('.member-menu')&&!e.target.closest('.menu-trigger'))menu.classList.remove('open');
+});
+function renderHomeOfferPreviews(){
+  const courseBox=document.getElementById('homeCoursesPreview');
+  const promoBox=document.getElementById('homePromotionsPreview');
+  if(courseBox)renderMemberOfferCards(memberOffersCache.courses,courseBox,'ยังไม่มีคอร์สพิเศษสำหรับสมาชิก','course');
+  if(promoBox)renderMemberOfferCards(memberOffersCache.promotions,promoBox,'ยังไม่มีโปรโมชั่นสำหรับคุณ','promotion');
+}
+</script>
+
+
+<div class="nicha-notification-overlay" id="nichaNotificationOverlay" role="dialog" aria-modal="true" aria-label="การแจ้งเตือนสมาชิก" onclick="if(event.target===this)nichaCloseNotifications()">
+  <section class="nicha-notification-panel">
+    <div class="nicha-notification-head">
+      <div><div class="nicha-notification-heading">การแจ้งเตือน</div><div class="nicha-notification-sub">ข่าวสารและสิทธิพิเศษจาก NICHA</div></div>
+      <button class="nicha-notification-close" type="button" aria-label="ปิด" onclick="nichaCloseNotifications()">×</button>
+    </div>
+    <div class="nicha-notification-list" id="nichaNotificationList"><div class="nicha-notification-loading">กำลังโหลดการแจ้งเตือน…</div></div>
+  </section>
+</div>
+<script>
+/* NICHA MEMBER NOTIFICATIONS — only uses the separate MemberNotifications API */
+let nichaNotificationsCache=[];
+let nichaNotificationBusy=false;
+function nichaNotificationToken_(){
+  try{return window.liff&&typeof liff.getAccessToken==='function'?liff.getAccessToken():'';}catch(_){return '';}
+}
+function nichaNotificationEscape_(value){
+  const el=document.createElement('div');el.textContent=String(value==null?'':value);return el.innerHTML;
+}
+function nichaNotificationDate_(value){
+  if(!value)return '';const d=new Date(value);if(Number.isNaN(d.getTime()))return '';
+  return d.toLocaleString('th-TH',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function nichaNotificationSetDot_(count){
+  const dot=document.getElementById('nichaNotificationDot');if(!dot)return;
+  const n=Math.max(0,Number(count)||0);dot.textContent=n>99?'99+':String(n);dot.style.display=n?'block':'none';
+}
+async function nichaLoadNotifications_(showLoading){
+  const list=document.getElementById('nichaNotificationList');
+  if(showLoading&&list)list.innerHTML='<div class="nicha-notification-loading">กำลังโหลดการแจ้งเตือน…</div>';
+  const token=nichaNotificationToken_();
+  if(!token){nichaNotificationSetDot_(0);if(list)list.innerHTML='<div class="nicha-notification-empty">กรุณาเปิดหน้านี้ผ่าน LINE เพื่อดูการแจ้งเตือน</div>';return;}
+  try{
+    const data=await jsonp('getMemberNotifications',{accessToken:token},{timeout:12000,attempts:1});
+    if(!data||!data.success)throw new Error(data&&data.message?data.message:'โหลดการแจ้งเตือนไม่สำเร็จ');
+    nichaNotificationsCache=Array.isArray(data.notifications)?data.notifications:[];
+    nichaNotificationSetDot_(data.unreadCount||0);
+    nichaRenderNotifications_();
+  }catch(err){
+    if(list)list.innerHTML=
+      '<div class="nicha-notification-empty">' +
+      'โหลดการแจ้งเตือนไม่สำเร็จ<br>' +
+      nichaNotificationEscape_(err && err.message ? err.message : 'ไม่ทราบสาเหตุ') +
+      '</div>';
+    console.warn('NICHA notifications:',err);
+  }
+}
+function nichaRenderNotifications_(){
+  const list=document.getElementById('nichaNotificationList');if(!list)return;
+  if(!nichaNotificationsCache.length){list.innerHTML='<div class="nicha-notification-empty">ยังไม่มีการแจ้งเตือน</div>';nichaNotificationSetDot_(0);return;}
+  const unread=nichaNotificationsCache.filter(n=>!n.isRead).length;nichaNotificationSetDot_(unread);
+  list.innerHTML=nichaNotificationsCache.map(n=>{
+    const id=nichaNotificationEscape_(n.id);const title=nichaNotificationEscape_(n.title||'แจ้งเตือนจาก NICHA');
+    const message=nichaNotificationEscape_(n.message||'');const date=nichaNotificationEscape_(nichaNotificationDate_(n.createdAt));
+    return '<button type="button" class="nicha-notification-item '+(n.isRead?'':'unread')+'" data-notification-id="'+id+'" onclick="nichaReadNotification(\''+id.replace(/\\/g,'\\\\').replace(/'/g,"\\'")+'\')">'+
+      '<div class="nicha-notification-item-title">'+(n.isRead?'':'<span class="nicha-notification-unread"></span>')+title+'</div>'+
+      '<div class="nicha-notification-message">'+message+'</div><div class="nicha-notification-date">'+date+'</div></button>';
+  }).join('');
+}
+async function nichaOpenNotifications(){
+  const overlay=document.getElementById('nichaNotificationOverlay');if(!overlay)return;
+  overlay.classList.add('open');document.body.style.overflow='hidden';
+  await nichaLoadNotifications_(true);
+}
+function nichaCloseNotifications(){
+  const overlay=document.getElementById('nichaNotificationOverlay');if(overlay)overlay.classList.remove('open');document.body.style.overflow='';
+}
+async function nichaReadNotification(notificationId){
+  if(nichaNotificationBusy)return;nichaNotificationBusy=true;
+  try{
+    const token=nichaNotificationToken_();if(!token)throw new Error('ไม่พบการเชื่อมต่อ LINE');
+    const data=await jsonp('markMemberNotificationRead',{accessToken:token,notificationId:notificationId},{timeout:12000,attempts:1});
+    if(!data||!data.success)throw new Error(data&&data.message?data.message:'ทำเครื่องหมายอ่านแล้วไม่สำเร็จ');
+    const item=nichaNotificationsCache.find(n=>String(n.id)===String(notificationId));if(item)item.isRead=true;
+    nichaRenderNotifications_();
+  }catch(err){showToast(err.message||'ทำเครื่องหมายอ่านแล้วไม่สำเร็จ');}
+  finally{nichaNotificationBusy=false;}
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')nichaCloseNotifications();});
+</script>
+
+</body>
+</html>
