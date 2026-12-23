@@ -1,0 +1,924 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d32">
+<title>NICHA CRM | Staff</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#f1f7f2;
+  color:#244333;
+  font-family:Arial,sans-serif;
+}
+.container{
+  width:100%;
+  max-width:650px;
+  margin:auto;
+  padding:18px;
+}
+.header{
+  background:#123d32;
+  color:white;
+  padding:24px 20px;
+  border-radius:18px;
+  text-align:center;
+  margin-bottom:18px;
+}
+.header h1{
+  margin:0 0 7px;
+  font-size:25px;
+  letter-spacing:1px;
+}
+.header p{
+  margin:0;
+  font-size:13px;
+  opacity:.85;
+}
+.card{
+  background:white;
+  border-radius:16px;
+  padding:20px;
+  margin-bottom:16px;
+  box-shadow:0 3px 12px rgba(0,0,0,.06);
+}
+h2{
+  margin:0 0 16px;
+  font-size:18px;
+  color:#123d32;
+}
+label{
+  display:block;
+  margin:13px 0 7px;
+  font-size:14px;
+  font-weight:bold;
+}
+input,select{
+  width:100%;
+  padding:13px;
+  border:1px solid #d6e2d9;
+  border-radius:10px;
+  font-size:16px;
+  background:white;
+  color:#244333;
+  outline:none;
+}
+input:focus,select:focus{
+  border-color:#26735a;
+}
+button{
+  border:0;
+  border-radius:10px;
+  padding:13px 16px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+.primary{
+  width:100%;
+  background:#123d32;
+  color:white;
+  margin-top:15px;
+}
+.secondary{
+  background:#e8f1eb;
+  color:#123d32;
+}
+.danger{
+  background:#a83232;
+  color:white;
+}
+.search-row{
+  display:flex;
+  gap:8px;
+  align-items:stretch;
+}
+.search-row input{
+  min-width:0;
+  flex:1;
+}
+.search-row button{
+  white-space:nowrap;
+  background:#123d32;
+  color:white;
+}
+.member-box{
+  background:#f3f8f4;
+  border:1px solid #dce9df;
+  border-radius:13px;
+  padding:16px;
+}
+.member-name{
+  font-size:20px;
+  font-weight:bold;
+  color:#123d32;
+  margin-bottom:10px;
+}
+.member-info{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.info-item{
+  background:white;
+  border-radius:10px;
+  padding:12px;
+}
+.info-label{
+  font-size:12px;
+  color:#718078;
+  margin-bottom:5px;
+}
+.info-value{
+  font-size:19px;
+  font-weight:bold;
+  color:#123d32;
+  overflow-wrap:anywhere;
+}
+.hidden{display:none!important}
+.message{
+  padding:12px;
+  border-radius:10px;
+  margin-top:12px;
+  font-size:14px;
+  line-height:1.5;
+  white-space:pre-line;
+}
+.success{
+  background:#e5f5e9;
+  color:#176335;
+}
+.error{
+  background:#fff0ef;
+  color:#a83232;
+}
+.notice{
+  background:#fff8e7;
+  color:#785b12;
+  padding:12px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.5;
+  margin-top:12px;
+}
+.small{
+  font-size:12px;
+  color:#78877e;
+  line-height:1.5;
+}
+.top-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.back{
+  font-size:13px;
+  padding:9px 12px;
+}
+hr{
+  border:0;
+  border-top:1px solid #e5ece7;
+  margin:18px 0;
+}
+.footer{
+  text-align:center;
+  color:#849188;
+  font-size:12px;
+  padding:10px;
+}
+@media(max-width:420px){
+  .container{padding:12px}
+  .card{padding:16px}
+  .search-row{flex-direction:column}
+  .search-row button{width:100%}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>NICHA CRM</h1>
+    <p>STAFF MANAGEMENT SYSTEM</p>
+  </div>
+
+  <!-- STAFF APP -->
+  <main id="staffSection">
+
+    <div class="card">
+      <div class="top-row">
+        <h2 style="margin:0">ระบบจัดการสมาชิก</h2>
+        <button class="secondary back" onclick="backToCenter()">
+          ← กลับหน้ารวม
+        </button>
+      </div>
+      <p class="small">
+        ค้นหาสมาชิกก่อนบันทึกการใช้บริการหรือปรับแต้ม
+      </p>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="card">
+      <h2>ค้นหาสมาชิก</h2>
+
+      <label for="searchInput">เบอร์โทรศัพท์หรือชื่อสมาชิก</label>
+      <div class="search-row">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="กรอกเบอร์โทรหรือชื่อ"
+          autocomplete="off"
+        >
+        <button id="searchBtn" onclick="searchMember()">
+          ค้นหา
+        </button>
+      </div>
+
+      <div id="searchMessage"></div>
+    </div>
+
+    <!-- MEMBER -->
+    <section id="memberSection" class="card hidden">
+      <h2>ข้อมูลสมาชิก</h2>
+
+      <div class="member-box">
+        <div id="memberName" class="member-name">-</div>
+
+        <div class="member-info">
+          <div class="info-item">
+            <div class="info-label">แต้มสะสม</div>
+            <div id="memberPoints" class="info-value">0</div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">ระดับสมาชิก</div>
+            <div id="memberLevel" class="info-value">-</div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">จำนวนครั้งสะสม</div>
+            <div id="memberVisits" class="info-value">0</div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">เบอร์โทรศัพท์</div>
+            <div id="memberPhone" class="info-value" style="font-size:15px">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="memberMessage"></div>
+
+      <hr>
+
+      <!-- ADD POINTS -->
+      <h2>บันทึกการใช้บริการ / เพิ่มแต้ม</h2>
+
+      <label for="serviceInput">รายละเอียดบริการ</label>
+      <input
+        id="serviceInput"
+        type="text"
+        placeholder="เช่น นวดไทย 60 นาที"
+        maxlength="150"
+      >
+
+      <label for="amountInput">ยอดใช้บริการ (บาท)</label>
+      <input
+        id="amountInput"
+        type="number"
+        min="1"
+        step="1"
+        inputmode="numeric"
+        placeholder="กรอกยอดใช้บริการ"
+      >
+
+      <div class="notice">
+        ระบบคำนวณแต้มอัตโนมัติ 100 บาท = 1 แต้ม
+        และเพิ่มจำนวนครั้งสะสม 1 ครั้ง เมื่อบันทึกสำเร็จ
+      </div>
+
+      <div id="previewMessage" class="small" style="margin-top:10px">
+        กรุณากรอกยอดใช้บริการ
+      </div>
+
+      <button id="addBtn" class="primary" onclick="addPoints()">
+        บันทึกบริการและเพิ่มแต้ม
+      </button>
+
+      <div id="addMessage"></div>
+
+      <hr>
+
+      <!-- DEDUCT POINTS -->
+      <h2>หักแต้มสมาชิก</h2>
+
+      <label for="deductInput">จำนวนแต้มที่ต้องการหัก</label>
+      <input
+        id="deductInput"
+        type="number"
+        min="1"
+        step="1"
+        inputmode="numeric"
+        placeholder="กรอกจำนวนแต้ม"
+      >
+
+      <label for="deductReason">รายละเอียดการหักแต้ม</label>
+      <input
+        id="deductReason"
+        type="text"
+        maxlength="150"
+        placeholder="เช่น ใช้แลกรางวัล"
+      >
+
+      <button id="deductBtn" class="primary danger" onclick="deductPoints()">
+        ยืนยันหักแต้ม
+      </button>
+
+      <div id="deductMessage"></div>
+
+    </section>
+
+  </main>
+
+  <div class="footer">
+    NICHA CRM | Member & Loyalty Management
+  </div>
+
+</div>
+
+<script>
+/**************************************************
+ * NICHA CRM STAFF
+ * ใช้ PIN จาก STAFF CENTER จุดเดียว
+ * ค้นหาสมาชิก
+ * เพิ่มแต้ม 100 บาท = 1 แต้ม
+ * บันทึกบริการและเพิ่มจำนวนครั้ง 1 ครั้ง
+ * หักแต้มสมาชิก
+ **************************************************/
+
+const API_URL =
+'https://script.google.com/macros/s/AKfycbyTicniXNgmKtRavQPXdaJa8FWU05-_alup6V4A6Ikm5B1rxMDs8Bv4cj5G6ywPt0Pu0Q/exec';
+
+const POINT_RATE = 100;
+const SESSION_KEY = 'NICHA_STAFF_PIN';
+
+let staffPIN = '';
+let currentMember = null;
+let saving = false;
+
+/* -----------------------------------------------
+   CHECK CENTRAL LOGIN
+------------------------------------------------ */
+
+function initializeStaffPage() {
+  staffPIN = sessionStorage.getItem(SESSION_KEY) || '';
+
+  if (!/^\d{6}$/.test(staffPIN)) {
+    window.top.location.href = 'staff-center.html';
+    return;
+  }
+
+  document.getElementById('staffSection').classList.remove('hidden');
+}
+
+function backToCenter() {
+  if (
+    window.parent &&
+    window.parent !== window &&
+    typeof window.parent.backToMenu === 'function'
+  ) {
+    window.parent.backToMenu();
+  } else {
+    window.location.href = 'staff-center.html';
+  }
+}
+
+/* -----------------------------------------------
+   API
+------------------------------------------------ */
+
+async function api(action, params = {}) {
+  if (!staffPIN) {
+    throw new Error('ไม่พบข้อมูลเข้าสู่ระบบ กรุณากลับไปหน้ารวม');
+  }
+
+  const response = await fetch(API_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'text/plain;charset=utf-8'
+    },
+    body: JSON.stringify({
+      action: action,
+      ...params
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ');
+  }
+
+  const result = await response.json();
+
+  if (result && result.success === false) {
+    throw new Error(result.message || 'เกิดข้อผิดพลาด');
+  }
+
+  return result;
+}
+
+/* -----------------------------------------------
+   MESSAGE
+------------------------------------------------ */
+
+function showMessage(id, message, type) {
+  const el = document.getElementById(id);
+
+  if (!el) return;
+
+  if (!message) {
+    el.innerHTML = '';
+    return;
+  }
+
+  const div = document.createElement('div');
+  div.className = 'message ' + (type || 'error');
+  div.textContent = message;
+
+  el.innerHTML = '';
+  el.appendChild(div);
+}
+
+function setLoading(buttonId, loading, loadingText) {
+  const btn = document.getElementById(buttonId);
+
+  if (!btn) return;
+
+  if (loading) {
+    btn.dataset.originalText = btn.textContent;
+    btn.textContent = loadingText || 'กำลังดำเนินการ...';
+    btn.disabled = true;
+  } else {
+    btn.textContent =
+      btn.dataset.originalText || btn.textContent;
+    btn.disabled = false;
+  }
+}
+
+/* -----------------------------------------------
+   MEMBER DATA HELPERS
+------------------------------------------------ */
+
+function getMemberObject(result) {
+  if (!result) return null;
+
+  if (result.member) return result.member;
+  if (result.data && result.data.member) return result.data.member;
+
+  if (Array.isArray(result.members)) {
+    return result.members[0] || null;
+  }
+
+  if (Array.isArray(result.data)) {
+    return result.data[0] || null;
+  }
+
+  if (result.data && typeof result.data === 'object') {
+    return result.data;
+  }
+
+  return result;
+}
+
+function getValue(obj, keys, fallback = '') {
+  if (!obj) return fallback;
+
+  for (const key of keys) {
+    if (
+      obj[key] !== undefined &&
+      obj[key] !== null &&
+      obj[key] !== ''
+    ) {
+      return obj[key];
+    }
+  }
+
+  return fallback;
+}
+
+/* -----------------------------------------------
+   SEARCH MEMBER
+------------------------------------------------ */
+
+async function searchMember() {
+  if (saving) return;
+
+  const keyword =
+    document.getElementById('searchInput').value.trim();
+
+  if (!keyword) {
+    showMessage(
+      'searchMessage',
+      'กรุณากรอกเบอร์โทรศัพท์หรือชื่อสมาชิก',
+      'error'
+    );
+    return;
+  }
+
+  saving = true;
+  setLoading('searchBtn', true, 'กำลังค้นหา...');
+
+  showMessage('searchMessage', '', '');
+  document.getElementById('memberSection').classList.add('hidden');
+
+  try {
+    const result = await api('searchMember', {
+      pin: staffPIN,
+      keyword: keyword,
+      phone: keyword,
+      search: keyword
+    });
+
+    if (result.success === false) {
+      throw new Error(result.message || 'ค้นหาสมาชิกไม่สำเร็จ');
+    }
+
+    const member = getMemberObject(result);
+
+    if (!member || !getValue(member, ['lineUserId', 'LINE User ID', 'line_user_id'])) {
+      throw new Error('ไม่พบสมาชิก กรุณาตรวจสอบข้อมูลอีกครั้ง');
+    }
+
+    currentMember = member;
+    renderMember(member);
+
+    document.getElementById('memberSection').classList.remove('hidden');
+
+    showMessage('searchMessage', 'ค้นหาสมาชิกสำเร็จ', 'success');
+
+  } catch (error) {
+    currentMember = null;
+
+    showMessage(
+      'searchMessage',
+      error.message || 'เกิดข้อผิดพลาดในการค้นหา',
+      'error'
+    );
+  } finally {
+    saving = false;
+    setLoading('searchBtn', false);
+  }
+}
+
+/* -----------------------------------------------
+   DISPLAY MEMBER
+------------------------------------------------ */
+
+function renderMember(member) {
+  const name = getValue(
+    member,
+    ['ชื่อสมาชิก', 'name', 'displayName', 'memberName'],
+    'สมาชิก NICHA'
+  );
+
+  const points = Number(getValue(
+    member,
+    ['แต้มสะสม', 'points', 'totalPoints'],
+    0
+  )) || 0;
+
+  const level = getValue(
+    member,
+    ['ระดับสมาชิก', 'level', 'memberLevel'],
+    '-'
+  );
+
+  const visits = Number(getValue(
+    member,
+    ['จำนวนครั้งสะสม', 'visits', 'totalVisits'],
+    0
+  )) || 0;
+
+  const phone = getValue(
+    member,
+    ['เบอร์โทรศัพท์', 'phone', 'telephone', 'เบอร์'],
+    '-'
+  );
+
+  document.getElementById('memberName').textContent = name;
+  document.getElementById('memberPoints').textContent =
+    points.toLocaleString('th-TH');
+
+  document.getElementById('memberLevel').textContent = level;
+
+  document.getElementById('memberVisits').textContent =
+    visits.toLocaleString('th-TH');
+
+  document.getElementById('memberPhone').textContent = phone;
+}
+
+/* -----------------------------------------------
+   REFRESH MEMBER
+------------------------------------------------ */
+
+async function refreshMember() {
+  if (!currentMember) return;
+
+  const lineUserId = getValue(
+    currentMember,
+    ['lineUserId', 'LINE User ID', 'line_user_id']
+  );
+
+  if (!lineUserId) return;
+
+  const result = await api('getMember', {
+    pin: staffPIN,
+    lineUserId: lineUserId
+  });
+
+  const member = getMemberObject(result);
+
+  if (member) {
+    currentMember = member;
+    renderMember(member);
+  }
+}
+
+/* -----------------------------------------------
+   PREVIEW POINTS
+------------------------------------------------ */
+
+document.getElementById('amountInput').addEventListener('input', function() {
+  const amount = Number(this.value);
+
+  const preview = document.getElementById('previewMessage');
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    preview.textContent = 'กรุณากรอกยอดใช้บริการ';
+    return;
+  }
+
+  const points = Math.floor(amount / POINT_RATE);
+
+  preview.textContent =
+    'ยอด ' + amount.toLocaleString('th-TH') +
+    ' บาท จะได้รับ ' + points.toLocaleString('th-TH') +
+    ' แต้ม และเพิ่มจำนวนครั้งสะสม 1 ครั้ง';
+});
+
+/* -----------------------------------------------
+   ADD POINTS + RECORD SERVICE
+------------------------------------------------ */
+
+async function addPoints() {
+  if (saving) return;
+
+  if (!currentMember) {
+    showMessage('addMessage', 'กรุณาค้นหาสมาชิกก่อน', 'error');
+    return;
+  }
+
+  const lineUserId = getValue(
+    currentMember,
+    ['lineUserId', 'LINE User ID', 'line_user_id']
+  );
+
+  const amount = Number(
+    document.getElementById('amountInput').value
+  );
+
+  const item =
+    document.getElementById('serviceInput').value.trim();
+
+  if (!lineUserId) {
+    showMessage('addMessage', 'ไม่พบ LINE User ID ของสมาชิก', 'error');
+    return;
+  }
+
+  if (!item) {
+    showMessage('addMessage', 'กรุณากรอกรายละเอียดบริการ', 'error');
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    showMessage('addMessage', 'กรุณากรอกยอดใช้บริการให้ถูกต้อง', 'error');
+    return;
+  }
+
+  const earned = Math.floor(amount / POINT_RATE);
+
+  if (earned < 1) {
+    showMessage(
+      'addMessage',
+      'ยอดใช้บริการต้องไม่น้อยกว่า 100 บาท จึงจะได้รับแต้ม',
+      'error'
+    );
+    return;
+  }
+
+  const confirmed = confirm(
+    'ยืนยันบันทึกบริการหรือไม่?\n\n' +
+    'สมาชิก: ' + getValue(currentMember, ['ชื่อสมาชิก', 'name'], '-') + '\n' +
+    'บริการ: ' + item + '\n' +
+    'ยอดใช้บริการ: ' + amount.toLocaleString('th-TH') + ' บาท\n' +
+    'แต้มที่จะได้รับ: ' + earned + ' แต้ม\n' +
+    'จำนวนครั้งสะสม: เพิ่ม 1 ครั้ง'
+  );
+
+  if (!confirmed) return;
+
+  saving = true;
+  setLoading('addBtn', true, 'กำลังบันทึกบริการ...');
+
+  try {
+    const result = await api('addPoints', {
+      pin: staffPIN,
+      lineUserId: lineUserId,
+      amount: String(amount),
+      item: item
+    });
+
+    if (result.success === false) {
+      throw new Error(result.message || 'บันทึกบริการไม่สำเร็จ');
+    }
+
+    const totalPoints = getValue(
+      result,
+      ['totalPoints', 'points', 'แต้มสะสม'],
+      ''
+    );
+
+    const totalVisits = getValue(
+      result,
+      ['totalVisits', 'visits', 'จำนวนครั้งสะสม'],
+      ''
+    );
+
+    let message =
+      'บันทึกบริการสำเร็จ\n' +
+      'บริการ: ' + item + '\n' +
+      'ยอดใช้บริการ: ' + amount.toLocaleString('th-TH') + ' บาท\n' +
+      'ได้รับแต้ม: ' + earned + ' แต้ม\n' +
+      'สะสมจำนวนครั้ง: +1 ครั้ง';
+
+    if (totalPoints !== '') {
+      message += '\nแต้มคงเหลือ: ' +
+        Number(totalPoints).toLocaleString('th-TH');
+    }
+
+    if (totalVisits !== '') {
+      message += '\nจำนวนครั้งสะสม: ' +
+        Number(totalVisits).toLocaleString('th-TH') + ' ครั้ง';
+    }
+
+    showMessage('addMessage', message, 'success');
+
+    document.getElementById('serviceInput').value = '';
+    document.getElementById('amountInput').value = '';
+    document.getElementById('previewMessage').textContent =
+      'กรุณากรอกยอดใช้บริการ';
+
+    await refreshMember();
+
+  } catch (error) {
+    showMessage(
+      'addMessage',
+      (error.message || 'บันทึกไม่สำเร็จ') +
+      '\nโปรดตรวจสอบประวัติรายการก่อนกดบันทึกซ้ำ',
+      'error'
+    );
+  } finally {
+    saving = false;
+    setLoading('addBtn', false);
+  }
+}
+
+/* -----------------------------------------------
+   DEDUCT POINTS
+------------------------------------------------ */
+
+async function deductPoints() {
+  if (saving) return;
+
+  if (!currentMember) {
+    showMessage('deductMessage', 'กรุณาค้นหาสมาชิกก่อน', 'error');
+    return;
+  }
+
+  const lineUserId = getValue(
+    currentMember,
+    ['lineUserId', 'LINE User ID', 'line_user_id']
+  );
+
+  const points = Number(
+    document.getElementById('deductInput').value
+  );
+
+  const reason =
+    document.getElementById('deductReason').value.trim();
+
+  if (!Number.isInteger(points) || points <= 0) {
+    showMessage('deductMessage', 'กรุณากรอกจำนวนแต้มให้ถูกต้อง', 'error');
+    return;
+  }
+
+  if (!reason) {
+    showMessage('deductMessage', 'กรุณากรอกรายละเอียดการหักแต้ม', 'error');
+    return;
+  }
+
+  const currentPoints = Number(getValue(
+    currentMember,
+    ['แต้มสะสม', 'points', 'totalPoints'],
+    0
+  )) || 0;
+
+  if (points > currentPoints) {
+    showMessage(
+      'deductMessage',
+      'แต้มของสมาชิกไม่เพียงพอ',
+      'error'
+    );
+    return;
+  }
+
+  const confirmed = confirm(
+    'ยืนยันหักแต้มสมาชิกหรือไม่?\n\n' +
+    'จำนวนแต้ม: ' + points + '\n' +
+    'รายละเอียด: ' + reason
+  );
+
+  if (!confirmed) return;
+
+  saving = true;
+  setLoading('deductBtn', true, 'กำลังหักแต้ม...');
+
+  try {
+    const result = await api('deductPoints', {
+      pin: staffPIN,
+      lineUserId: lineUserId,
+      points: points,
+      description: reason,
+      item: reason
+    });
+
+    if (result.success === false) {
+      throw new Error(result.message || 'หักแต้มไม่สำเร็จ');
+    }
+
+    showMessage(
+      'deductMessage',
+      'หักแต้มสำเร็จ จำนวน ' + points + ' แต้ม',
+      'success'
+    );
+
+    document.getElementById('deductInput').value = '';
+    document.getElementById('deductReason').value = '';
+
+    await refreshMember();
+
+  } catch (error) {
+    showMessage(
+      'deductMessage',
+      error.message || 'หักแต้มไม่สำเร็จ',
+      'error'
+    );
+  } finally {
+    saving = false;
+    setLoading('deductBtn', false);
+  }
+}
+
+/* -----------------------------------------------
+   ENTER KEY
+------------------------------------------------ */
+
+document.getElementById('searchInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') searchMember();
+});
+
+document.getElementById('amountInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') addPoints();
+});
+
+/* -----------------------------------------------
+   START
+------------------------------------------------ */
+
+initializeStaffPage();
+
+console.log('NICHA CRM STAFF READY');
+
+</script>
+</body>
+</html>
