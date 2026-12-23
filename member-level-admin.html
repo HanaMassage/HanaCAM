@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d32">
+<title>NICHA CRM | กำหนดระดับสมาชิก</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+  --green:#123d32;
+  --green2:#1d5143;
+  --gold:#c9a45c;
+  --bg:#f5f3ed;
+  --text:#26352e;
+  --muted:#78847d;
+}
+
+body{
+  margin:0;
+  padding:16px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,"Tahoma",sans-serif;
+}
+
+.container{
+  max-width:700px;
+  margin:20px auto;
+}
+
+.header{
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  color:white;
+  padding:25px 20px;
+  border-radius:18px;
+  margin-bottom:18px;
+}
+
+.header h1{
+  margin:0 0 8px;
+  font-size:24px;
+}
+
+.header p{
+  margin:0;
+  color:#e0e9e2;
+  font-size:14px;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:16px;
+  margin-bottom:16px;
+  box-shadow:0 4px 15px #0000000c;
+}
+
+.card h2{
+  margin:0 0 18px;
+  color:var(--green);
+  font-size:19px;
+}
+
+.level{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:16px 0;
+  border-bottom:1px solid #edf0eb;
+}
+
+.level:last-child{border-bottom:0}
+
+.level-info{
+  width:125px;
+  flex-shrink:0;
+}
+
+.level-name{
+  font-weight:bold;
+  font-size:16px;
+}
+
+.level-desc{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+}
+
+.level-input{flex:1}
+
+.level-input input{
+  width:100%;
+  padding:13px;
+  border:1px solid #dce3dc;
+  border-radius:10px;
+  font-size:17px;
+  outline:none;
+}
+
+.level-input input:focus{
+  border-color:var(--gold);
+}
+
+.unit{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+}
+
+.bronze{color:#a87843}
+.silver{color:#78838b}
+.gold{color:#b58a28}
+.platinum{color:#9272a7}
+
+.note{
+  background:#f5f7f2;
+  border-radius:10px;
+  padding:13px;
+  font-size:13px;
+  line-height:1.8;
+  color:#65736a;
+  margin-top:15px;
+}
+
+button{
+  border:0;
+  border-radius:11px;
+  padding:14px 18px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.save-btn{
+  width:100%;
+  background:var(--green);
+  color:white;
+}
+
+.secondary{
+  background:#e8eee9;
+  color:var(--green);
+}
+
+.top-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:16px;
+}
+
+.message{
+  display:none;
+  padding:13px;
+  border-radius:10px;
+  margin-top:14px;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.success{
+  display:block;
+  background:#e6f5e9;
+  color:#216b3b;
+}
+
+.error{
+  display:block;
+  background:#ffeded;
+  color:#a52c2c;
+}
+
+.loading{
+  text-align:center;
+  padding:22px 10px;
+  color:var(--muted);
+}
+
+.hidden{display:none!important}
+
+@media(max-width:480px){
+  body{padding:10px}
+  .container{margin:10px auto}
+  .card{padding:16px}
+  .level-info{width:100px}
+  .level-name{font-size:14px}
+  .level{gap:8px}
+  .top-row button{font-size:13px;padding:10px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>NICHA CRM</h1>
+    <p>ระบบกำหนดระดับสมาชิกตามยอดใช้จ่ายสะสม</p>
+  </div>
+
+  <div id="adminPanel" class="hidden">
+
+    <div class="card">
+
+      <div class="top-row">
+        <h2 style="margin:0">กำหนดระดับสมาชิก</h2>
+        <button class="secondary" onclick="backToCenter()">
+          ← กลับหน้ารวม
+        </button>
+      </div>
+
+      <div id="levelList" class="loading">
+        กำลังโหลดข้อมูลระดับสมาชิก...
+      </div>
+
+      <div class="note">
+        <strong>หลักการกำหนดระดับสมาชิก</strong><br>
+        ระบบจะคำนวณระดับสมาชิกจากยอดใช้จ่ายสะสมทั้งหมด
+        ของสมาชิก ไม่ใช่แต้มคงเหลือหรือแต้มสะสมตลอดชีพ<br>
+        Bronze เริ่มต้นที่ 0 บาท<br>
+        Silver เริ่มต้นที่ 3,000 บาท<br>
+        Gold เริ่มต้นที่ 6,000 บาท<br>
+        Platinum VIP เริ่มต้นที่ 10,000 บาท
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <h2>บันทึกการตั้งค่า</h2>
+
+      <button
+        id="saveBtn"
+        class="save-btn"
+        onclick="saveLevels()">
+        บันทึกระดับสมาชิก
+      </button>
+
+      <button
+        class="secondary"
+        style="width:100%;margin-top:10px"
+        onclick="loadLevels()">
+        รีเฟรชข้อมูล
+      </button>
+
+      <div id="message" class="message"></div>
+
+    </div>
+
+  </div>
+
+  <div id="loginError" class="card hidden">
+    <h3>ไม่พบข้อมูลเข้าสู่ระบบ</h3>
+    <p>กรุณาเข้าสู่ระบบพนักงานก่อนใช้งาน</p>
+    <button class="save-btn" onclick="backToCenter()">
+      กลับหน้ารวมพนักงาน
+    </button>
+  </div>
+
+</div>
+
+<script>
+
+const API_URL =
+'https://script.google.com/macros/s/AKfycbyTicniXNgmKtRavQPXdaJa8FWU05-_alup6V4A6Ikm5B1rxMDs8Bv4cj5G6ywPt0Pu0Q/exec';
+
+const SESSION_KEY = 'NICHA_STAFF_PIN';
+
+let staffPin = '';
+let levels = [];
+
+function initializePage(){
+
+  staffPin = sessionStorage.getItem(SESSION_KEY) || '';
+
+  if(!/^\d{6}$/.test(staffPin)){
+    document.getElementById('loginError')
+      .classList.remove('hidden');
+    return;
+  }
+
+  document.getElementById('adminPanel')
+    .classList.remove('hidden');
+
+  loadLevels();
+}
+
+function backToCenter(){
+
+  if(
+    window.parent &&
+    window.parent !== window &&
+    typeof window.parent.backToMenu === 'function'
+  ){
+    window.parent.backToMenu();
+  }else{
+    window.location.href = 'staff-center.html';
+  }
+
+}
+
+async function api(action,data={}){
+
+  if(!staffPin){
+    throw new Error(
+      'ไม่พบข้อมูลเข้าสู่ระบบ กรุณากลับไปหน้ารวม'
+    );
+  }
+
+  const response = await fetch(API_URL,{
+    method:'POST',
+    headers:{
+      'Content-Type':'text/plain;charset=utf-8'
+    },
+    body:JSON.stringify({
+      ...data,
+      action:action
+    })
+  });
+
+  if(!response.ok){
+    throw new Error(
+      'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ HTTP ' +
+      response.status
+    );
+  }
+
+  const raw = await response.text();
+
+  try{
+    return JSON.parse(raw);
+  }catch(error){
+    console.error('API RESPONSE:',raw);
+    throw new Error(
+      'เซิร์ฟเวอร์ส่งข้อมูลไม่ถูกต้อง กรุณาตรวจสอบ URL และ Apps Script'
+    );
+  }
+
+}
+
+function showMessage(message,isError=false){
+
+  const box = document.getElementById('message');
+
+  box.textContent = message;
+  box.className =
+    'message ' + (isError ? 'error' : 'success');
+
+  box.style.display = 'block';
+
+}
+
+async function loadLevels(){
+
+  const list = document.getElementById('levelList');
+
+  list.textContent = 'กำลังโหลดข้อมูลระดับสมาชิก...';
+  list.className = 'loading';
+
+  document.getElementById('message').style.display='none';
+
+  try{
+
+    const result = await api(
+      'getLevelSettings',
+      {pin:staffPin}
+    );
+
+    if(!result.success){
+      throw new Error(
+        result.message || 'โหลดข้อมูลไม่สำเร็จ'
+      );
+    }
+
+    levels = result.levels || [];
+
+    if(levels.length !== 4){
+      throw new Error(
+        'ข้อมูลระดับสมาชิกไม่ครบ 4 ระดับ'
+      );
+    }
+
+    renderLevels();
+
+  }catch(error){
+
+    list.textContent =
+      'โหลดข้อมูลไม่สำเร็จ: ' + error.message;
+
+    showMessage(error.message,true);
+
+  }
+
+}
+
+function renderLevels(){
+
+  const list = document.getElementById('levelList');
+
+  list.innerHTML = '';
+  list.className = '';
+
+  const styles = [
+    'bronze',
+    'silver',
+    'gold',
+    'platinum'
+  ];
+
+  levels.forEach((level,index)=>{
+
+    const row = document.createElement('div');
+    row.className = 'level';
+
+    const info = document.createElement('div');
+    info.className = 'level-info';
+
+    const name = document.createElement('div');
+    name.className =
+      'level-name ' + styles[index];
+
+    name.textContent = level.name;
+
+    const desc = document.createElement('div');
+    desc.className = 'level-desc';
+
+    desc.textContent =
+      index === 0 ? 'ระดับเริ่มต้น' : 'ยอดใช้จ่ายขั้นต่ำ';
+
+    info.append(name,desc);
+
+    const inputWrap = document.createElement('div');
+    inputWrap.className = 'level-input';
+
+    const input = document.createElement('input');
+
+    input.type = 'number';
+    input.min = '0';
+    input.step = '1';
+    input.id = 'level-' + index;
+    input.value = level.min;
+
+    if(index===0){
+      input.readOnly = true;
+      input.style.background = '#f1f3ef';
+    }
+
+    const unit = document.createElement('div');
+    unit.className = 'unit';
+    unit.textContent = 'ยอดใช้จ่ายสะสม (บาท)';
+
+    inputWrap.append(input,unit);
+    row.append(info,inputWrap);
+
+    list.appendChild(row);
+
+  });
+
+}
+
+function collectLevels(){
+
+  const updated = levels.map((level,index)=>{
+
+    const input = document.getElementById('level-'+index);
+
+    return {
+      name:level.name,
+      min:Number(input.value)
+    };
+
+  });
+
+  if(updated[0].min !== 0){
+    throw new Error(
+      'ระดับ Bronze ต้องเริ่มต้นที่ 0 บาท'
+    );
+  }
+
+  for(let i=0;i<updated.length;i++){
+
+    if(
+      !Number.isSafeInteger(updated[i].min) ||
+      updated[i].min < 0
+    ){
+      throw new Error(
+        'กรุณากรอกยอดใช้จ่ายเป็นจำนวนเต็มตั้งแต่ 0 บาทขึ้นไป'
+      );
+    }
+
+    if(i>0 && updated[i].min <= updated[i-1].min){
+      throw new Error(
+        'ยอดใช้จ่ายแต่ละระดับต้องเรียงจากน้อยไปมาก'
+      );
+    }
+
+  }
+
+  return updated;
+
+}
+
+async function saveLevels(){
+
+  const button = document.getElementById('saveBtn');
+
+  let updatedLevels;
+
+  try{
+    updatedLevels = collectLevels();
+  }catch(error){
+    showMessage(error.message,true);
+    return;
+  }
+
+  if(!confirm(
+    'ยืนยันบันทึกเกณฑ์ยอดใช้จ่ายสะสมเพื่อเลื่อนระดับสมาชิกหรือไม่?'
+  )){
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'กำลังบันทึก...';
+
+  try{
+
+    const result = await api(
+      'saveLevelSettings',
+      {
+        pin:staffPin,
+
+        // ส่งค่าให้ตรงกับ Code.gs
+        silver:updatedLevels[1].min,
+        gold:updatedLevels[2].min,
+        platinum:updatedLevels[3].min
+      }
+    );
+
+    if(!result.success){
+      throw new Error(
+        result.message || 'บันทึกไม่สำเร็จ'
+      );
+    }
+
+    levels = result.levels || updatedLevels;
+
+    renderLevels();
+
+    showMessage(
+      result.message || 'บันทึกเกณฑ์ระดับสมาชิกเรียบร้อยแล้ว'
+    );
+
+  }catch(error){
+
+    showMessage(error.message,true);
+
+  }finally{
+
+    button.disabled = false;
+    button.textContent = 'บันทึกระดับสมาชิก';
+
+  }
+
+}
+
+initializePage();
+
+</script>
+
+</body>
+</html>
