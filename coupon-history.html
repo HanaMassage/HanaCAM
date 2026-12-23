@@ -1,11 +1,11 @@
-
+```html
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#123d32">
-<title>NICHA CRM | ประวัติการใช้คูปอง</title>
+<meta name="theme-color" content="#414936">
+<title>HANA CAM | ประวัติการใช้คูปอง</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
@@ -13,15 +13,14 @@
 <style>
 *{box-sizing:border-box}
 :root{
-  --green:#123d32;
-  --green2:#1d5948;
-  --gold:#c8a45d;
-  --gold2:#ead5a0;
-  --bg:#f5f7f3;
-  --text:#263b32;
-  --muted:#829087;
-  --white:#fff;
-  --border:#e8ece7;
+  --green:#414936;
+  --green2:#59634a;
+  --gold:#c6a36b;
+  --gold2:#ead5b0;
+  --bg:#f5f3eb;
+  --text:#303829;
+  --muted:#858b7d;
+  --border:#e8e5dc;
 }
 body{
   margin:0;
@@ -30,11 +29,11 @@ body{
   color:var(--text);
 }
 .header{
-  background:linear-gradient(135deg,#0e3028,#1d5948);
+  background:linear-gradient(135deg,#303829,#59634a);
   color:white;
   padding:28px 20px 36px;
   border-radius:0 0 28px 28px;
-  box-shadow:0 8px 25px rgba(18,61,50,.15);
+  box-shadow:0 8px 25px rgba(48,56,41,.15);
 }
 .header-inner{max-width:1100px;margin:auto}
 .brand{
@@ -44,72 +43,107 @@ body{
   letter-spacing:3px;
 }
 .header h1{font-size:25px;font-weight:500;margin:8px 0 4px}
-.header p{margin:0;color:#d4e1d9;font-size:13px;font-weight:300}
+.header p{margin:0;color:#e0e4d9;font-size:13px;font-weight:300}
 .container{max-width:1100px;margin:-18px auto 40px;padding:0 16px}
 .card{
-  background:white;border-radius:20px;padding:22px;
-  box-shadow:0 8px 30px rgba(20,55,40,.06);
-  border:1px solid rgba(200,164,93,.15);
+  background:white;
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 8px 30px rgba(48,56,41,.06);
+  border:1px solid rgba(198,163,107,.2);
 }
 .toolbar{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;flex-wrap:wrap;margin-bottom:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
 }
 .toolbar h2{font-size:18px;font-weight:500;margin:0}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 button{
-  border:0;border-radius:12px;padding:10px 16px;
-  font-family:'Kanit',sans-serif;font-size:13px;
-  cursor:pointer;transition:.2s;
+  border:0;
+  border-radius:12px;
+  padding:10px 16px;
+  font-family:'Kanit',sans-serif;
+  font-size:13px;
+  cursor:pointer;
+  transition:.2s;
 }
 button:disabled{opacity:.6;cursor:not-allowed}
-.btn-back{background:#edf2ee;color:var(--green)}
+.btn-back{background:#efefe8;color:var(--green)}
 .btn-refresh{background:var(--green);color:white}
 button:hover:not(:disabled){transform:translateY(-1px);opacity:.9}
 .summary{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;margin-bottom:20px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:20px;
 }
 .summary-box{
   background:linear-gradient(135deg,#f8f5eb,#fffdf8);
-  border:1px solid #eee4ca;padding:16px;border-radius:16px;
+  border:1px solid #eee4ca;
+  padding:16px;
+  border-radius:16px;
 }
 .summary-label{color:#8d8064;font-size:12px}
 .summary-value{color:var(--green);font-size:25px;font-weight:600;margin-top:3px}
 .search-wrap{margin-bottom:16px}
 .search-wrap input{
-  width:100%;border:1px solid var(--border);border-radius:12px;
-  padding:13px 15px;font-family:'Kanit',sans-serif;
-  font-size:14px;outline:none;background:#fcfdfb;
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px 15px;
+  font-family:'Kanit',sans-serif;
+  font-size:14px;
+  outline:none;
+  background:#fcfcf9;
 }
 .search-wrap input:focus{
   border-color:var(--gold);
-  box-shadow:0 0 0 3px rgba(200,164,93,.12);
+  box-shadow:0 0 0 3px rgba(198,163,107,.12);
 }
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px}
 table{width:100%;border-collapse:collapse;min-width:850px}
 th{
-  background:#f4f7f3;color:var(--green);font-size:12px;
-  font-weight:500;padding:14px 12px;text-align:left;white-space:nowrap;
+  background:#f4f5ef;
+  color:var(--green);
+  font-size:12px;
+  font-weight:500;
+  padding:14px 12px;
+  text-align:left;
+  white-space:nowrap;
 }
 td{
-  padding:14px 12px;border-top:1px solid #edf0ec;
-  font-size:13px;vertical-align:middle;
+  padding:14px 12px;
+  border-top:1px solid #edf0ec;
+  font-size:13px;
+  vertical-align:middle;
 }
-tbody tr:hover{background:#fcfdfb}
+tbody tr:hover{background:#fcfcf9}
 .sub{
-  display:block;color:var(--muted);font-size:11px;
-  margin-top:3px;word-break:break-all;
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:3px;
+  word-break:break-all;
 }
 .status{
-  display:inline-block;border-radius:30px;padding:5px 11px;
-  font-size:11px;white-space:nowrap;
+  display:inline-block;
+  border-radius:30px;
+  padding:5px 11px;
+  font-size:11px;
+  white-space:nowrap;
 }
 .status-pending{background:#fff4d9;color:#9a6a13}
 .status-used{background:#e4f3e9;color:#237345}
 .status-other{background:#eef0f2;color:#59636b}
 .loading,.empty,.error{
-  padding:35px 15px;text-align:center;color:var(--muted);font-size:14px;
+  padding:35px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
 }
 .error{color:#b63c3c}
 .footer{text-align:center;color:#9aa49d;font-size:11px;padding:20px}
@@ -130,9 +164,9 @@ tbody tr:hover{background:#fcfdfb}
 
 <header class="header">
   <div class="header-inner">
-    <div class="brand">NICHA CRM</div>
+    <div class="brand">HANA CAM</div>
     <h1>ประวัติการใช้คูปอง</h1>
-    <p>Coupon Usage History · ระบบจัดการสมาชิก ณิชานวดเพื่อสุขภาพ</p>
+    <p>Coupon Usage History · ระบบจัดการสมาชิก HANA CAM</p>
   </div>
 </header>
 
@@ -200,28 +234,40 @@ tbody tr:hover{background:#fcfdfb}
 </main>
 
 <div class="footer">
-  NICHA CRM · Premium Member Management
+  HANA CAM · Member Management
 </div>
 
 <script>
-const API_URL =
-'https://script.google.com/macros/s/AKfycbyTicniXNgmKtRavQPXdaJa8FWU05-_alup6V4A6Ikm5B1rxMDs8Bv4cj5G6ywPt0Pu0Q/exec';
+/* =====================================
+   HANA CAM DATABASE CONNECTION
+===================================== */
 
+const API_URL =
+'https://script.google.com/macros/s/AKfycbyFcAVgLlGGvEdU_skfvqCDoBoPt-U8Je0cAl11HIYMhpXtpqnyKvVyMeFlfsxCfiQg/exec';
+
+/*
+  คงชื่อ Session เดิมเพื่อให้เชื่อมกับ
+  Staff Center ที่ใช้งานอยู่
+*/
 const SESSION_KEY = 'NICHA_STAFF_PIN';
 
 let historyData = [];
 let staffPin = '';
+let requestTimer = null;
 
 function goBack(){
-  if(
-    window.parent &&
-    window.parent !== window &&
-    typeof window.parent.backToMenu === 'function'
-  ){
-    window.parent.backToMenu();
-  }else{
-    window.location.href = 'staff-center.html';
-  }
+  try{
+    if(
+      window.parent &&
+      window.parent !== window &&
+      typeof window.parent.backToMenu === 'function'
+    ){
+      window.parent.backToMenu();
+      return;
+    }
+  }catch(error){}
+
+  window.location.href = 'staff-center.html';
 }
 
 function escapeHTML(value){
@@ -264,16 +310,77 @@ function getStatusClass(status){
 function statusHTML(status){
   const value = status || '-';
 
-  return `<span class="status ${getStatusClass(value)}">
-    ${escapeHTML(value)}
-  </span>`;
+  return `
+    <span class="status ${getStatusClass(value)}">
+      ${escapeHTML(value)}
+    </span>
+  `;
 }
+
+/* =====================================
+   JSONP REQUEST
+   ใช้ doGet ของ HANA CAM Apps Script
+===================================== */
+
+function callHanaAPI(params){
+  return new Promise((resolve,reject)=>{
+    const callbackName =
+      'hanaCouponCallback_' + Date.now() + '_' +
+      Math.floor(Math.random()*100000);
+
+    const script = document.createElement('script');
+    const query = new URLSearchParams({
+      ...params,
+      callback:callbackName
+    });
+
+    let finished = false;
+
+    function cleanup(){
+      if(finished) return;
+      finished = true;
+
+      clearTimeout(requestTimer);
+
+      try{
+        delete window[callbackName];
+      }catch(error){
+        window[callbackName] = undefined;
+      }
+
+      if(script.parentNode){
+        script.parentNode.removeChild(script);
+      }
+    }
+
+    window[callbackName] = function(data){
+      cleanup();
+      resolve(data);
+    };
+
+    script.onerror = function(){
+      cleanup();
+      reject(new Error('เชื่อมต่อ HANA CAM DATABASE ไม่สำเร็จ'));
+    };
+
+    requestTimer = setTimeout(()=>{
+      cleanup();
+      reject(new Error('หมดเวลารอข้อมูลจากฐานข้อมูล กรุณาลองอีกครั้ง'));
+    },30000);
+
+    script.src = API_URL + '?' + query.toString();
+    document.body.appendChild(script);
+  });
+}
+
+/* =====================================
+   LOAD COUPON HISTORY
+===================================== */
 
 async function loadHistory(){
   const body = document.getElementById('historyBody');
   const button = document.getElementById('refreshBtn');
 
-  // ตรวจสอบ PIN ก่อนเรียก API ทุกครั้ง
   staffPin = sessionStorage.getItem(SESSION_KEY) || '';
 
   if(!staffPin){
@@ -282,40 +389,34 @@ async function loadHistory(){
         <td colspan="7" class="error">
           ไม่พบข้อมูลการเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่
         </td>
-      </tr>`;
+      </tr>
+    `;
 
-    setTimeout(goBack, 1000);
+    setTimeout(goBack,1500);
     return;
   }
 
   body.innerHTML = `
     <tr>
       <td colspan="7" class="loading">กำลังโหลดประวัติ...</td>
-    </tr>`;
+    </tr>
+  `;
 
   button.disabled = true;
   button.textContent = 'กำลังโหลด...';
 
   try{
-    const response = await fetch(API_URL,{
-      method:'POST',
-      headers:{
-        'Content-Type':'text/plain;charset=utf-8'
-      },
-      body:JSON.stringify({
-        action:'getCouponHistory',
-        pin:staffPin
-      })
+    const data = await callHanaAPI({
+      action:'getCouponHistory',
+      pin:staffPin
     });
 
-    if(!response.ok){
-      throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ');
-    }
-
-    const data = await response.json();
-
-    if(!data.success){
-      throw new Error(data.message || 'ไม่สามารถโหลดประวัติได้');
+    if(!data || !data.success){
+      throw new Error(
+        data && data.message
+          ? data.message
+          : 'ไม่สามารถโหลดประวัติได้'
+      );
     }
 
     historyData = Array.isArray(data.history)
@@ -340,15 +441,21 @@ async function loadHistory(){
           <br><br>
           กรุณากดปุ่มรีเฟรชเพื่อลองอีกครั้ง
         </td>
-      </tr>`;
+      </tr>
+    `;
   }finally{
     button.disabled = false;
     button.textContent = '↻ รีเฟรชรายการ';
   }
 }
 
+/* =====================================
+   RENDER HISTORY
+===================================== */
+
 function renderHistory(){
   const body = document.getElementById('historyBody');
+
   const keyword = document.getElementById('searchInput')
     .value.trim().toLowerCase();
 
@@ -373,7 +480,8 @@ function renderHistory(){
         <td colspan="7" class="empty">
           ไม่พบประวัติการใช้คูปอง
         </td>
-      </tr>`;
+      </tr>
+    `;
     return;
   }
 
@@ -402,7 +510,10 @@ function renderHistory(){
   `).join('');
 }
 
-/* เริ่มต้นหน้าโดยใช้ Session จาก staff-center */
+/* =====================================
+   INITIALIZE
+===================================== */
+
 function initializeHistoryPage(){
   staffPin = sessionStorage.getItem(SESSION_KEY) || '';
 
@@ -419,3 +530,4 @@ initializeHistoryPage();
 
 </body>
 </html>
+```
