@@ -4,18 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123d32">
-<title>NICHA CRM | กำหนดระดับสมาชิก</title>
+<meta name="theme-color" content="#173f35">
+<title>HANA CAM | กำหนดระดับสมาชิก</title>
 
 <style>
 *{box-sizing:border-box}
 
 :root{
-  --green:#123d32;
-  --green2:#1d5143;
-  --gold:#c9a45c;
-  --bg:#f5f3ed;
-  --text:#26352e;
+  --green:#173f35;
+  --green2:#285849;
+  --gold:#c9ad78;
+  --bg:#f5f1e8;
+  --text:#35483b;
   --muted:#78847d;
 }
 
@@ -118,7 +118,7 @@ body{
 .platinum{color:#9272a7}
 
 .note{
-  background:#f5f7f2;
+  background:#f5f3ec;
   border-radius:10px;
   padding:13px;
   font-size:13px;
@@ -148,7 +148,7 @@ button:disabled{
 }
 
 .secondary{
-  background:#e8eee9;
+  background:#eee9dc;
   color:var(--green);
 }
 
@@ -206,7 +206,7 @@ button:disabled{
 <div class="container">
 
   <div class="header">
-    <h1>NICHA CRM</h1>
+    <h1>HANA CAM</h1>
     <p>ระบบกำหนดระดับสมาชิกตามยอดใช้จ่ายสะสม</p>
   </div>
 
@@ -216,6 +216,7 @@ button:disabled{
 
       <div class="top-row">
         <h2 style="margin:0">กำหนดระดับสมาชิก</h2>
+
         <button class="secondary" onclick="backToCenter()">
           ← กลับหน้ารวม
         </button>
@@ -225,14 +226,10 @@ button:disabled{
         กำลังโหลดข้อมูลระดับสมาชิก...
       </div>
 
-      <div class="note">
+      <div id="levelNote" class="note">
         <strong>หลักการกำหนดระดับสมาชิก</strong><br>
         ระบบจะคำนวณระดับสมาชิกจากยอดใช้จ่ายสะสมทั้งหมด
-        ของสมาชิก ไม่ใช่แต้มคงเหลือหรือแต้มสะสมตลอดชีพ<br>
-        Bronze เริ่มต้นที่ 0 บาท<br>
-        Silver เริ่มต้นที่ 3,000 บาท<br>
-        Gold เริ่มต้นที่ 6,000 บาท<br>
-        Platinum VIP เริ่มต้นที่ 10,000 บาท
+        ของสมาชิก ไม่ใช่แต้มคงเหลือหรือแต้มสะสมตลอดชีพ
       </div>
 
     </div>
@@ -264,6 +261,7 @@ button:disabled{
   <div id="loginError" class="card hidden">
     <h3>ไม่พบข้อมูลเข้าสู่ระบบ</h3>
     <p>กรุณาเข้าสู่ระบบพนักงานก่อนใช้งาน</p>
+
     <button class="save-btn" onclick="backToCenter()">
       กลับหน้ารวมพนักงาน
     </button>
@@ -273,9 +271,15 @@ button:disabled{
 
 <script>
 
+/* HANA CAM DATABASE API */
 const API_URL =
-'https://script.google.com/macros/s/AKfycbyTicniXNgmKtRavQPXdaJa8FWU05-_alup6V4A6Ikm5B1rxMDs8Bv4cj5G6ywPt0Pu0Q/exec';
+'https://script.google.com/macros/s/AKfycbyFcAVgLlGGvEdU_skfvqCDoBoPt-U8Je0cAl11HIYMhpXtpqnyKvVyMeFlfsxCfiQg/exec';
 
+/* HANA CAM WEBSITE */
+const HANA_BASE_URL =
+'https://hanamassage.github.io/HanaCAM/';
+
+/* ใช้ Session PIN เดิมของ Staff Center */
 const SESSION_KEY = 'NICHA_STAFF_PIN';
 
 let staffPin = '';
@@ -297,6 +301,7 @@ function initializePage(){
   loadLevels();
 }
 
+/* กลับหน้ารวมพนักงาน HANA CAM */
 function backToCenter(){
 
   if(
@@ -306,11 +311,13 @@ function backToCenter(){
   ){
     window.parent.backToMenu();
   }else{
-    window.location.href = 'staff-center.html';
+    window.location.href =
+      HANA_BASE_URL + 'staff-center.html';
   }
 
 }
 
+/* เชื่อมต่อ HANA CAM API */
 async function api(action,data={}){
 
   if(!staffPin){
@@ -326,6 +333,7 @@ async function api(action,data={}){
     },
     body:JSON.stringify({
       ...data,
+      pin:staffPin,
       action:action
     })
   });
@@ -342,7 +350,8 @@ async function api(action,data={}){
   try{
     return JSON.parse(raw);
   }catch(error){
-    console.error('API RESPONSE:',raw);
+    console.error('HANA CAM API RESPONSE:',raw);
+
     throw new Error(
       'เซิร์ฟเวอร์ส่งข้อมูลไม่ถูกต้อง กรุณาตรวจสอบ URL และ Apps Script'
     );
@@ -350,6 +359,7 @@ async function api(action,data={}){
 
 }
 
+/* แสดงข้อความ */
 function showMessage(message,isError=false){
 
   const box = document.getElementById('message');
@@ -362,6 +372,7 @@ function showMessage(message,isError=false){
 
 }
 
+/* โหลดเกณฑ์ระดับสมาชิกจากฐานข้อมูล HANA CAM */
 async function loadLevels(){
 
   const list = document.getElementById('levelList');
@@ -373,14 +384,11 @@ async function loadLevels(){
 
   try{
 
-    const result = await api(
-      'getLevelSettings',
-      {pin:staffPin}
-    );
+    const result = await api('getLevelSettings');
 
-    if(!result.success){
+    if(!result || result.success !== true){
       throw new Error(
-        result.message || 'โหลดข้อมูลไม่สำเร็จ'
+        result?.message || 'โหลดข้อมูลไม่สำเร็จ'
       );
     }
 
@@ -405,6 +413,7 @@ async function loadLevels(){
 
 }
 
+/* แสดงข้อมูลระดับสมาชิก */
 function renderLevels(){
 
   const list = document.getElementById('levelList');
@@ -468,8 +477,36 @@ function renderLevels(){
 
   });
 
+  updateLevelNote();
+
 }
 
+/* อัปเดตข้อความตามเกณฑ์จริง */
+function updateLevelNote(){
+
+  const note = document.getElementById('levelNote');
+
+  note.innerHTML = `
+    <strong>หลักการกำหนดระดับสมาชิก</strong><br>
+    ระบบจะคำนวณระดับสมาชิกจากยอดใช้จ่ายสะสมทั้งหมด
+    ของสมาชิก ไม่ใช่แต้มคงเหลือหรือแต้มสะสมตลอดชีพ<br>
+    ${escapeHTML(levels[0].name)} เริ่มต้นที่
+    ${formatMoney(levels[0].min)} บาท<br>
+    ${escapeHTML(levels[1].name)} เริ่มต้นที่
+    ${formatMoney(levels[1].min)} บาท<br>
+    ${escapeHTML(levels[2].name)} เริ่มต้นที่
+    ${formatMoney(levels[2].min)} บาท<br>
+    ${escapeHTML(levels[3].name)} เริ่มต้นที่
+    ${formatMoney(levels[3].min)} บาท
+  `;
+
+}
+
+function formatMoney(value){
+  return Number(value || 0).toLocaleString('th-TH');
+}
+
+/* ตรวจสอบค่าก่อนบันทึก */
 function collectLevels(){
 
   const updated = levels.map((level,index)=>{
@@ -512,6 +549,7 @@ function collectLevels(){
 
 }
 
+/* บันทึกเกณฑ์ระดับสมาชิกลง HANA CAM DATABASE */
 async function saveLevels(){
 
   const button = document.getElementById('saveBtn');
@@ -539,18 +577,15 @@ async function saveLevels(){
     const result = await api(
       'saveLevelSettings',
       {
-        pin:staffPin,
-
-        // ส่งค่าให้ตรงกับ Code.gs
         silver:updatedLevels[1].min,
         gold:updatedLevels[2].min,
         platinum:updatedLevels[3].min
       }
     );
 
-    if(!result.success){
+    if(!result || result.success !== true){
       throw new Error(
-        result.message || 'บันทึกไม่สำเร็จ'
+        result?.message || 'บันทึกไม่สำเร็จ'
       );
     }
 
@@ -559,7 +594,8 @@ async function saveLevels(){
     renderLevels();
 
     showMessage(
-      result.message || 'บันทึกเกณฑ์ระดับสมาชิกเรียบร้อยแล้ว'
+      result.message ||
+      'บันทึกเกณฑ์ระดับสมาชิก HANA CAM เรียบร้อยแล้ว'
     );
 
   }catch(error){
@@ -572,6 +608,19 @@ async function saveLevels(){
     button.textContent = 'บันทึกระดับสมาชิก';
 
   }
+
+}
+
+/* ป้องกันข้อความจากข้อมูลที่ไม่ใช่ HTML */
+function escapeHTML(value){
+
+  return String(value ?? '').replace(/[&<>"']/g,char=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
 
 }
 
