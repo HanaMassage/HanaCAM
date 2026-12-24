@@ -37,7 +37,7 @@ margin-bottom:16px
 }
 .head h1{
 margin:0 0 7px;
-font: bold 25px Georgia,serif;
+font:bold 25px Georgia,serif;
 letter-spacing:2px;
 color:#746044
 }
@@ -254,9 +254,7 @@ margin-top:10px
 </div>
 </section>
 
-<p class="small">
-HANA CAM MEMBER MANAGEMENT
-</p>
+<p class="small">HANA CAM MEMBER MANAGEMENT</p>
 
 </div>
 
@@ -269,8 +267,8 @@ HANA CAM MEMBER MANAGEMENT
 const API_URL =
 'https://script.google.com/macros/s/AKfycbyFcAVgLlGGvEdU_skfvqCDoBoPt-U8Je0cAl11HIYMhpXtpqnyKvVyMeFlfsxCfiQg/exec';
 
-// ใช้ Session key เดียวกับ Staff Center เดิม
-const STAFF_SESSION_KEY = 'NICHA_STAFF_PIN';
+// ใช้ Session Key เดียวกับ HANA CAM Staff Center
+const STAFF_SESSION_KEY = 'HANA_CAM_STAFF_PIN';
 
 let staffPIN = sessionStorage.getItem(STAFF_SESSION_KEY) || '';
 let currentType = 'course';
@@ -278,10 +276,43 @@ let allItems = [];
 
 
 // ====================================
+// ตรวจสอบ SESSION
+// ====================================
+
+function checkStaffSession(){
+
+staffPIN = sessionStorage.getItem(STAFF_SESSION_KEY) || '';
+
+if(!/^\d{6}$/.test(staffPIN)){
+
+staffPIN = '';
+
+showStatus(
+'ไม่พบ PIN พนักงาน HANA CAM กรุณากลับไปเข้าสู่ระบบผ่าน Staff Center ก่อนเปิดหน้านี้',
+true
+);
+
+document.getElementById('itemsList').innerHTML =
+'<div class="small">กรุณาเข้าสู่ระบบผ่าน HANA CAM Staff Center ก่อนใช้งาน</div>';
+
+return false;
+
+}
+
+return true;
+
+}
+
+
+// ====================================
 // API
 // ====================================
 
 async function api(action,params={}){
+
+if(!checkStaffSession()){
+throw new Error('ไม่พบ PIN พนักงาน กรุณาเข้าสู่ระบบผ่าน HANA CAM Staff Center');
+}
 
 const res = await fetch(API_URL,{
 method:'POST',
@@ -411,6 +442,8 @@ document.getElementById('imageMessage').textContent =
 
 async function loadItems(){
 
+if(!checkStaffSession())return;
+
 document.getElementById('itemsList').innerHTML =
 '<div class="small">กำลังโหลดรายการ...</div>';
 
@@ -433,12 +466,12 @@ showStatus(e.message,true);
 
 }
 
-}
-
 
 // ====================================
 // RENDER
 // ====================================
+
+}
 
 function renderList(){
 
@@ -627,7 +660,7 @@ const file=input.files&&input.files[0];
 
 if(!file)return document.getElementById('image').value;
 
-if(!staffPIN){
+if(!checkStaffSession()){
 
 throw new Error('ไม่พบ PIN พนักงาน กรุณากลับ Staff Center แล้วเข้าสู่ระบบใหม่');
 
@@ -656,197 +689,4 @@ const dataUrl=await new Promise((resolve,reject)=>{
 
 const reader=new FileReader();
 
-reader.onload=()=>resolve(reader.result);
-reader.onerror=()=>reject(new Error('อ่านไฟล์รูปภาพไม่สำเร็จ'));
-
-reader.readAsDataURL(file);
-
-});
-
-const result=await api('uploadMemberOfferImage',{
-dataUrl,
-fileName:file.name
-});
-
-if(!result.success||!result.imageUrl){
-
-throw new Error(result.message||'อัปโหลดรูปไม่สำเร็จ');
-
-}
-
-document.getElementById('image').value=result.imageUrl;
-document.getElementById('imageFile').value='';
-
-const preview=document.getElementById('imagePreview');
-
-preview.src=memberOfferImagePreviewUrl(result.imageUrl);
-preview.classList.remove('hidden');
-
-document.getElementById('imageMessage').textContent =
-'อัปโหลดรูปภาพสำเร็จแล้ว';
-
-return result.imageUrl;
-
-}
-
-
-async function uploadImage(){
-
-const btn=document.getElementById('uploadBtn');
-
-btn.disabled=true;
-btn.textContent='กำลังอัปโหลด...';
-
-try{
-
-const url=await uploadSelectedImage();
-
-if(!url)throw new Error('กรุณาเลือกรูปภาพก่อน');
-
-showStatus('อัปโหลดรูปภาพสำเร็จแล้ว กดบันทึกรายการเพื่อบันทึกลงฐานข้อมูล');
-
-}catch(e){
-
-showStatus(e.message,true);
-
-}finally{
-
-btn.disabled=false;
-btn.textContent='อัปโหลดรูปภาพ';
-
-}
-
-}
-
-
-// ====================================
-// SAVE
-// ====================================
-
-async function saveItem(){
-
-if(!staffPIN){
-
-showStatus('ไม่พบ PIN พนักงาน กรุณากลับ Staff Center แล้วเข้าสู่ระบบใหม่',true);
-
-return;
-
-}
-
-const title=document.getElementById('title').value.trim();
-
-if(!title){
-
-showStatus('กรุณากรอกชื่อรายการ',true);
-
-return;
-
-}
-
-const btn=document.getElementById('saveBtn');
-
-btn.disabled=true;
-
-try{
-
-const imageUrl=await uploadSelectedImage();
-
-const p={
-
-id:document.getElementById('itemId').value,
-type:currentType,
-title,
-
-duration:document.getElementById('duration').value,
-price:document.getElementById('price').value,
-description:document.getElementById('description').value,
-
-image:imageUrl,
-
-startDate:document.getElementById('startDate').value,
-endDate:document.getElementById('endDate').value,
-
-status:document.getElementById('status').value,
-order:document.getElementById('order').value
-
-};
-
-const data=await api('saveMemberOffer',p);
-
-if(!data.success){
-
-throw new Error(data.message||'บันทึกไม่สำเร็จ');
-
-}
-
-showStatus('บันทึกรายการลงฐานข้อมูล HANA CAM สำเร็จ');
-
-resetForm();
-
-await loadItems();
-
-}catch(e){
-
-showStatus(e.message,true);
-
-}finally{
-
-btn.disabled=false;
-
-}
-
-}
-
-
-// ====================================
-// DELETE
-// ====================================
-
-async function deleteItem(id){
-
-if(!confirm('ยืนยันลบรายการนี้?'))return;
-
-try{
-
-const data=await api('deleteMemberOffer',{id});
-
-if(!data.success){
-
-throw new Error(data.message||'ลบไม่สำเร็จ');
-
-}
-
-showStatus('ลบรายการสำเร็จ');
-
-await loadItems();
-
-}catch(e){
-
-showStatus(e.message,true);
-
-}
-
-}
-
-
-// ====================================
-// START
-// ====================================
-
-if(!staffPIN){
-
-showStatus(
-'ไม่พบ PIN พนักงาน กรุณาเข้าสู่ระบบผ่าน HANA CAM Staff Center ก่อนเปิดหน้านี้',
-true
-);
-
-}
-
-loadItems();
-
-console.log('HANA CAM MEMBER OFFERS ADMIN READY');
-
-</script>
-</body>
-</html>
-```
+reader.onload=()=>resolve(reader
