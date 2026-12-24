@@ -4,18 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123d32">
-<title>NICHA CRM | จัดการของรางวัลสะสมครั้ง</title>
+<meta name="theme-color" content="#414936">
+<title>HANA CAM | จัดการของรางวัลสะสมครั้ง</title>
 
 <style>
 :root{
-  --green:#123d32;
-  --green2:#28734b;
-  --gold:#c9a65b;
-  --cream:#f1f7f2;
-  --text:#244333;
-  --muted:#6d7d71;
-  --red:#c64b4b;
+  --green:#414936;
+  --green2:#687054;
+  --gold:#c6a36b;
+  --cream:#f5f1e8;
+  --text:#414936;
+  --muted:#7c8272;
+  --red:#b64d45;
 }
 *{box-sizing:border-box}
 body{
@@ -32,15 +32,21 @@ body{
 .header{
   text-align:center;
   margin-bottom:22px;
+  background:var(--green);
+  color:white;
+  padding:25px 18px;
+  border-radius:18px;
 }
 .header h1{
-  color:var(--green2);
-  margin-bottom:5px;
-  font-size:25px;
+  color:#f4e6c9;
+  margin:0 0 7px;
+  font-size:26px;
+  letter-spacing:1px;
 }
 .header p{
-  color:var(--muted);
+  color:#e8dfce;
   font-size:14px;
+  margin:0;
 }
 .card{
   background:white;
@@ -57,11 +63,13 @@ h2{
 input,select,textarea{
   width:100%;
   padding:13px;
-  border:1px solid #cbdccf;
+  border:1px solid #d9d8c9;
   border-radius:9px;
   margin:7px 0 14px;
   font-size:16px;
   font-family:inherit;
+  background:white;
+  color:var(--text);
 }
 textarea{
   min-height:85px;
@@ -76,17 +84,17 @@ button{
   border:0;
   border-radius:9px;
   padding:12px 16px;
-  background:var(--green2);
+  background:var(--green);
   color:white;
   font-size:14px;
   font-weight:bold;
   cursor:pointer;
   margin:4px;
 }
-button.secondary{background:#64766a}
+button.secondary{background:#777d68}
 button.danger{background:var(--red)}
-button.light{background:#e6f2e9;color:#24613d}
-button.gold{background:var(--gold);color:white}
+button.light{background:#eeefe7;color:var(--green)}
+button.gold{background:var(--gold);color:#fff}
 button:disabled{
   opacity:.5;
   cursor:not-allowed;
@@ -101,23 +109,25 @@ button:disabled{
 .small{
   font-size:13px;
   color:var(--muted);
-  line-height:1.6;
+  line-height:1.7;
 }
 #message{
   display:none;
-  padding:10px;
+  padding:12px;
   border-radius:8px;
-  margin:10px 0;
+  margin:12px 0;
   font-size:13px;
   white-space:pre-wrap;
+  line-height:1.6;
 }
-.ok{background:#e2f5e8;color:#176b39}
+.ok{background:#e8f1e5;color:#41643b}
 .error{background:#ffebeb;color:#a52c2c}
 .reward{
-  border:1px solid #e0ebe2;
+  border:1px solid #e7e5d9;
   border-radius:12px;
   padding:16px;
   margin:12px 0;
+  background:#fffefa;
 }
 .reward h3{
   margin:0 0 8px;
@@ -127,13 +137,14 @@ button:disabled{
 .reward p{
   margin:6px 0;
   font-size:14px;
-  line-height:1.5;
+  line-height:1.6;
+  overflow-wrap:anywhere;
 }
 .status{
   font-size:13px;
   font-weight:bold;
 }
-.active{color:#21834b}
+.active{color:#43804b}
 .inactive{color:#c64b4b}
 .reward-actions{
   display:flex;
@@ -149,12 +160,24 @@ button:disabled{
 }
 .badge{
   display:inline-block;
-  background:#f7f0df;
+  background:#f5eddd;
   color:#92702d;
-  padding:5px 10px;
+  padding:6px 12px;
   border-radius:20px;
   font-size:12px;
   margin-bottom:8px;
+}
+.footer{
+  text-align:center;
+  font-size:12px;
+  color:#898b7e;
+  padding:15px;
+}
+@media(max-width:480px){
+  .container{padding:12px}
+  .card{padding:16px}
+  .row{gap:5px}
+  .row button{min-width:40%}
 }
 </style>
 </head>
@@ -163,8 +186,8 @@ button:disabled{
 <div class="container">
 
   <div class="header">
-    <h1>NICHA CRM</h1>
-    <p>ระบบจัดการของรางวัลสะสมครั้ง</p>
+    <h1>HANA CAM</h1>
+    <p>VISIT REWARDS MANAGEMENT</p>
   </div>
 
   <div id="adminPanel" class="hidden">
@@ -194,13 +217,19 @@ button:disabled{
       <input type="hidden" id="rewardId">
 
       <label for="rewardVisits">จำนวนครั้งที่ต้องสะสม</label>
-      <input
-        id="rewardVisits"
-        type="number"
-        min="1"
-        step="1"
-        placeholder="เช่น 10"
-      >
+      <select id="rewardVisits">
+        <option value="">เลือกจำนวนครั้ง</option>
+        <option value="10">10 ครั้ง</option>
+        <option value="20">20 ครั้ง</option>
+        <option value="30">30 ครั้ง</option>
+        <option value="40">40 ครั้ง</option>
+        <option value="50">50 ครั้ง</option>
+      </select>
+
+      <p class="small">
+        ระบบ HANA CAM รองรับระดับรางวัล 10, 20, 30, 40 และ 50 ครั้ง
+        โดยแต่ละระดับมีรางวัลได้ 1 รายการ
+      </p>
 
       <label for="rewardName">ชื่อของรางวัล</label>
       <input
@@ -220,7 +249,7 @@ button:disabled{
       <label for="rewardStatus">สถานะ</label>
       <select id="rewardStatus">
         <option value="ใช้งาน">เปิดใช้งาน</option>
-        <option value="ไม่ใช้งาน">ปิดใช้งาน</option>
+        <option value="ปิดใช้งาน">ปิดใช้งาน</option>
       </select>
 
       <div class="row">
@@ -243,51 +272,78 @@ button:disabled{
     </div>
 
   </div>
+
+  <div class="footer">
+    HANA CAM | VISIT REWARDS MANAGEMENT
+  </div>
 </div>
 
 <script>
+/* =====================================
+   HANA CAM VISIT REWARDS
+   ใช้ฐานข้อมูล HANA CAM DATABASE
+===================================== */
+
 const API_URL =
-'https://script.google.com/macros/s/AKfycbyTicniXNgmKtRavQPXdaJa8FWU05-_alup6V4A6Ikm5B1rxMDs8Bv4cj5G6ywPt0Pu0Q/exec';
+'https://script.google.com/macros/s/AKfycbyFcAVgLlGGvEdU_skfvqCDoBoPt-U8Je0cAl11HIYMhpXtpqnyKvVyMeFlfsxCfiQg/exec';
+
+const HANA_BASE_URL =
+'https://hanamassage.github.io/HanaCAM/';
 
 const SESSION_KEY = 'NICHA_STAFF_PIN';
 
 let staffPin = '';
 let rewards = [];
+let busy = false;
 
-/* =========================
+/* =====================================
    SESSION INITIALIZATION
-========================= */
+===================================== */
 
 function initializePage(){
+
   staffPin = sessionStorage.getItem(SESSION_KEY) || '';
 
   if(!/^\d{6}$/.test(staffPin)){
-    window.top.location.href = 'staff-center.html';
+    window.top.location.href =
+      HANA_BASE_URL + 'staff-center.html';
     return;
   }
 
-  document.getElementById('adminPanel').classList.remove('hidden');
+  document.getElementById('adminPanel')
+    .classList.remove('hidden');
+
   loadRewards();
 }
 
-/* =========================
-   BACK TO CENTER
-========================= */
+/* =====================================
+   BACK TO STAFF CENTER
+===================================== */
 
 function backToCenter(){
-  if(window.parent && window.parent !== window &&
-     typeof window.parent.backToMenu === 'function'){
+
+  if(
+    window.parent &&
+    window.parent !== window &&
+    typeof window.parent.backToMenu === 'function'
+  ){
     window.parent.backToMenu();
   }else{
-    window.location.href = 'staff-center.html';
+    window.location.href =
+      HANA_BASE_URL + 'staff-center.html';
   }
 }
 
-/* =========================
-   API
-========================= */
+/* =====================================
+   API CONNECTION
+===================================== */
 
 async function api(action,data={}){
+
+  if(!staffPin){
+    throw new Error('ไม่พบข้อมูล PIN กรุณาเข้าสู่ระบบใหม่');
+  }
+
   const response = await fetch(API_URL,{
     method:'POST',
     headers:{
@@ -295,7 +351,8 @@ async function api(action,data={}){
     },
     body:JSON.stringify({
       ...data,
-      action
+      pin:staffPin,
+      action:action
     })
   });
 
@@ -303,14 +360,21 @@ async function api(action,data={}){
     throw new Error('HTTP '+response.status);
   }
 
-  return await response.json();
+  const result = await response.json();
+
+  if(result && result.success === false){
+    throw new Error(result.message || 'เกิดข้อผิดพลาด');
+  }
+
+  return result;
 }
 
-/* =========================
+/* =====================================
    MESSAGE
-========================= */
+===================================== */
 
 function showMessage(message,isError=false){
+
   const box = document.getElementById('message');
 
   box.textContent = message;
@@ -318,24 +382,27 @@ function showMessage(message,isError=false){
   box.style.display = 'block';
 }
 
-/* =========================
+function clearMessage(){
+  const box = document.getElementById('message');
+  box.textContent = '';
+  box.style.display = 'none';
+}
+
+/* =====================================
    LOAD REWARDS
-========================= */
+===================================== */
 
 async function loadRewards(){
+
+  if(busy) return;
+
   const list = document.getElementById('rewardList');
 
   list.textContent = 'กำลังโหลดรายการ...';
 
   try{
-    const result = await api('getAllVisitRewards',{
-      pin:staffPin
-    });
 
-    if(!result.success){
-      list.textContent = result.message || 'โหลดรายการไม่สำเร็จ';
-      return;
-    }
+    const result = await api('getAllVisitRewards');
 
     rewards = Array.isArray(result.rewards)
       ? result.rewards
@@ -344,24 +411,30 @@ async function loadRewards(){
     renderRewards();
 
   }catch(error){
+
     list.textContent =
-      'โหลดรายการไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อ';
+      'โหลดรายการไม่สำเร็จ: ' +
+      (error.message || 'กรุณาตรวจสอบการเชื่อมต่อ');
+
   }
 }
 
-/* =========================
-   RENDER
-========================= */
+/* =====================================
+   RENDER REWARDS
+===================================== */
 
 function renderRewards(){
+
   const list = document.getElementById('rewardList');
 
   list.innerHTML = '';
 
   if(!rewards.length){
+
     const empty = document.createElement('div');
     empty.className = 'empty';
     empty.textContent = 'ยังไม่มีของรางวัลสะสมครั้ง';
+
     list.appendChild(empty);
     return;
   }
@@ -372,6 +445,7 @@ function renderRewards(){
   });
 
   sorted.forEach(reward=>{
+
     const item = document.createElement('div');
     item.className = 'reward';
 
@@ -388,11 +462,14 @@ function renderRewards(){
       reward.description || 'ไม่มีรายละเอียด';
 
     const status = document.createElement('p');
-    status.className = 'status ' +
-      (reward.status === 'ใช้งาน' ? 'active' : 'inactive');
+
+    const isActive = reward.status === 'ใช้งาน';
+
+    status.className =
+      'status '+(isActive ? 'active' : 'inactive');
 
     status.textContent =
-      'สถานะ: '+(reward.status || 'ไม่ระบุ');
+      'สถานะ: '+(isActive ? 'เปิดใช้งาน' : 'ปิดใช้งาน');
 
     const actions = document.createElement('div');
     actions.className = 'reward-actions';
@@ -405,9 +482,7 @@ function renderRewards(){
     const toggle = document.createElement('button');
     toggle.className = 'secondary';
     toggle.textContent =
-      reward.status === 'ใช้งาน'
-        ? 'ปิดใช้งาน'
-        : 'เปิดใช้งาน';
+      isActive ? 'ปิดใช้งาน' : 'เปิดใช้งาน';
     toggle.onclick = ()=>toggleReward(reward.rewardId);
 
     const del = document.createElement('button');
@@ -416,16 +491,27 @@ function renderRewards(){
     del.onclick = ()=>deleteReward(reward.rewardId);
 
     actions.append(edit,toggle,del);
-    item.append(badge,title,description,status,actions);
+
+    item.append(
+      badge,
+      title,
+      description,
+      status,
+      actions
+    );
+
     list.appendChild(item);
   });
 }
 
-/* =========================
+/* =====================================
    NEW REWARD
-========================= */
+===================================== */
 
 function newReward(){
+
+  clearMessage();
+
   document.getElementById('formTitle').textContent =
     'เพิ่มของรางวัลสะสมครั้ง';
 
@@ -435,7 +521,8 @@ function newReward(){
   document.getElementById('rewardDescription').value = '';
   document.getElementById('rewardStatus').value = 'ใช้งาน';
 
-  document.getElementById('formCard').classList.remove('hidden');
+  document.getElementById('formCard')
+    .classList.remove('hidden');
 
   document.getElementById('formCard').scrollIntoView({
     behavior:'smooth',
@@ -443,11 +530,14 @@ function newReward(){
   });
 }
 
-/* =========================
+/* =====================================
    EDIT REWARD
-========================= */
+===================================== */
 
 function editReward(rewardId){
+
+  clearMessage();
+
   const reward = rewards.find(item=>
     String(item.rewardId) === String(rewardId)
   );
@@ -464,7 +554,7 @@ function editReward(rewardId){
     reward.rewardId || '';
 
   document.getElementById('rewardVisits').value =
-    reward.visitsRequired || '';
+    String(reward.visitsRequired || '');
 
   document.getElementById('rewardName').value =
     reward.name || '';
@@ -475,7 +565,8 @@ function editReward(rewardId){
   document.getElementById('rewardStatus').value =
     reward.status || 'ใช้งาน';
 
-  document.getElementById('formCard').classList.remove('hidden');
+  document.getElementById('formCard')
+    .classList.remove('hidden');
 
   document.getElementById('formCard').scrollIntoView({
     behavior:'smooth',
@@ -483,19 +574,24 @@ function editReward(rewardId){
   });
 }
 
-/* =========================
+/* =====================================
    CLOSE FORM
-========================= */
+===================================== */
 
 function closeForm(){
-  document.getElementById('formCard').classList.add('hidden');
+
+  document.getElementById('formCard')
+    .classList.add('hidden');
 }
 
-/* =========================
+/* =====================================
    SAVE REWARD
-========================= */
+===================================== */
 
 async function saveReward(){
+
+  if(busy) return;
+
   const rewardId =
     document.getElementById('rewardId').value.trim();
 
@@ -511,8 +607,11 @@ async function saveReward(){
   const status =
     document.getElementById('rewardStatus').value;
 
-  if(!Number.isInteger(visitsRequired) || visitsRequired <= 0){
-    showMessage('กรุณาระบุจำนวนครั้งสะสมให้ถูกต้อง',true);
+  if(![10,20,30,40,50].includes(visitsRequired)){
+    showMessage(
+      'กรุณาเลือกจำนวนครั้ง 10, 20, 30, 40 หรือ 50 ครั้ง',
+      true
+    );
     return;
   }
 
@@ -521,21 +620,37 @@ async function saveReward(){
     return;
   }
 
+  const duplicate = rewards.find(item=>
+    Number(item.visitsRequired) === visitsRequired &&
+    String(item.rewardId) !== String(rewardId)
+  );
+
+  if(duplicate){
+    showMessage(
+      'มีรางวัลระดับ '+visitsRequired+' ครั้งอยู่แล้ว',
+      true
+    );
+    return;
+  }
+
   const btn = document.getElementById('saveBtn');
+
+  busy = true;
   btn.disabled = true;
   btn.textContent = 'กำลังบันทึก...';
 
   try{
+
     const action = rewardId
       ? 'editVisitReward'
       : 'addVisitReward';
 
     const data = {
-      pin:staffPin,
-      visitsRequired,
-      name,
-      description,
-      status
+      visitsRequired:visitsRequired,
+      name:name,
+      description:description,
+      status:status,
+      sort:visitsRequired
     };
 
     if(rewardId){
@@ -544,32 +659,37 @@ async function saveReward(){
 
     const result = await api(action,data);
 
-    if(!result.success){
-      showMessage(
-        result.message || 'บันทึกของรางวัลไม่สำเร็จ',
-        true
-      );
-      return;
-    }
-
-    showMessage('บันทึกของรางวัลเรียบร้อยแล้ว');
+    showMessage(
+      result.message || 'บันทึกของรางวัลเรียบร้อยแล้ว'
+    );
 
     closeForm();
+
     await loadRewards();
 
   }catch(error){
-    showMessage('เกิดข้อผิดพลาดในการบันทึก',true);
+
+    showMessage(
+      error.message || 'เกิดข้อผิดพลาดในการบันทึก',
+      true
+    );
+
   }finally{
+
+    busy = false;
     btn.disabled = false;
     btn.textContent = 'บันทึก';
   }
 }
 
-/* =========================
+/* =====================================
    TOGGLE STATUS
-========================= */
+===================================== */
 
 async function toggleReward(rewardId){
+
+  if(busy) return;
+
   const reward = rewards.find(item=>
     String(item.rewardId) === String(rewardId)
   );
@@ -578,7 +698,7 @@ async function toggleReward(rewardId){
 
   const newStatus =
     reward.status === 'ใช้งาน'
-      ? 'ไม่ใช้งาน'
+      ? 'ปิดใช้งาน'
       : 'ใช้งาน';
 
   const actionText =
@@ -590,37 +710,45 @@ async function toggleReward(rewardId){
     return;
   }
 
+  busy = true;
+
   try{
+
     const result = await api('editVisitReward',{
-      pin:staffPin,
       rewardId:reward.rewardId,
-      visitsRequired:reward.visitsRequired,
+      visitsRequired:Number(reward.visitsRequired),
       name:reward.name,
       description:reward.description || '',
-      status:newStatus
+      status:newStatus,
+      sort:Number(reward.visitsRequired)
     });
 
-    if(!result.success){
-      showMessage(
-        result.message || 'เปลี่ยนสถานะไม่สำเร็จ',
-        true
-      );
-      return;
-    }
+    showMessage(
+      result.message || 'เปลี่ยนสถานะเรียบร้อยแล้ว'
+    );
 
-    showMessage('เปลี่ยนสถานะเรียบร้อยแล้ว');
     await loadRewards();
 
   }catch(error){
-    showMessage('เกิดข้อผิดพลาดในการเปลี่ยนสถานะ',true);
+
+    showMessage(
+      error.message || 'เปลี่ยนสถานะไม่สำเร็จ',
+      true
+    );
+
+  }finally{
+    busy = false;
   }
 }
 
-/* =========================
+/* =====================================
    DELETE REWARD
-========================= */
+===================================== */
 
 async function deleteReward(rewardId){
+
+  if(busy) return;
+
   const reward = rewards.find(item=>
     String(item.rewardId) === String(rewardId)
   );
@@ -634,33 +762,40 @@ async function deleteReward(rewardId){
 
   if(!confirmed) return;
 
+  busy = true;
+
   try{
+
     const result = await api('deleteVisitReward',{
-      pin:staffPin,
       rewardId:reward.rewardId
     });
 
-    if(!result.success){
-      showMessage(
-        result.message || 'ลบของรางวัลไม่สำเร็จ',
-        true
-      );
-      return;
-    }
+    showMessage(
+      result.message || 'ลบของรางวัลเรียบร้อยแล้ว'
+    );
 
-    showMessage('ลบของรางวัลเรียบร้อยแล้ว');
     await loadRewards();
 
   }catch(error){
-    showMessage('เกิดข้อผิดพลาดในการลบ',true);
+
+    showMessage(
+      error.message || 'เกิดข้อผิดพลาดในการลบ',
+      true
+    );
+
+  }finally{
+    busy = false;
   }
 }
 
-/* =========================
+/* =====================================
    START
-========================= */
+===================================== */
 
 initializePage();
+
+console.log('HANA CAM VISIT REWARDS READY');
+
 </script>
 
 </body>
