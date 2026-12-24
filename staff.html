@@ -4,15 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123d32">
-<title>NICHA CRM | Staff</title>
+<meta name="theme-color" content="#173f35">
+<title>HANA CAM | Staff Management</title>
 
 <style>
 *{box-sizing:border-box}
 body{
   margin:0;
-  background:#f1f7f2;
-  color:#244333;
+  background:#f4f2e9;
+  color:#294638;
   font-family:Arial,sans-serif;
 }
 .container{
@@ -22,8 +22,8 @@ body{
   padding:18px;
 }
 .header{
-  background:#123d32;
-  color:white;
+  background:#173f35;
+  color:#f8f3e8;
   padding:24px 20px;
   border-radius:18px;
   text-align:center;
@@ -32,24 +32,25 @@ body{
 .header h1{
   margin:0 0 7px;
   font-size:25px;
-  letter-spacing:1px;
+  letter-spacing:2px;
 }
 .header p{
   margin:0;
   font-size:13px;
   opacity:.85;
+  letter-spacing:1px;
 }
 .card{
-  background:white;
+  background:#fff;
   border-radius:16px;
   padding:20px;
   margin-bottom:16px;
-  box-shadow:0 3px 12px rgba(0,0,0,.06);
+  box-shadow:0 3px 12px rgba(0,0,0,.05);
 }
 h2{
   margin:0 0 16px;
   font-size:18px;
-  color:#123d32;
+  color:#173f35;
 }
 label{
   display:block;
@@ -60,16 +61,14 @@ label{
 input,select{
   width:100%;
   padding:13px;
-  border:1px solid #d6e2d9;
+  border:1px solid #deded2;
   border-radius:10px;
   font-size:16px;
   background:white;
-  color:#244333;
+  color:#294638;
   outline:none;
 }
-input:focus,select:focus{
-  border-color:#26735a;
-}
+input:focus,select:focus{border-color:#66836d}
 button{
   border:0;
   border-radius:10px;
@@ -84,13 +83,13 @@ button:disabled{
 }
 .primary{
   width:100%;
-  background:#123d32;
+  background:#173f35;
   color:white;
   margin-top:15px;
 }
 .secondary{
-  background:#e8f1eb;
-  color:#123d32;
+  background:#eeeede;
+  color:#294638;
 }
 .danger{
   background:#a83232;
@@ -107,19 +106,19 @@ button:disabled{
 }
 .search-row button{
   white-space:nowrap;
-  background:#123d32;
+  background:#173f35;
   color:white;
 }
 .member-box{
-  background:#f3f8f4;
-  border:1px solid #dce9df;
+  background:#f6f6ef;
+  border:1px solid #e4e4d7;
   border-radius:13px;
   padding:16px;
 }
 .member-name{
   font-size:20px;
   font-weight:bold;
-  color:#123d32;
+  color:#173f35;
   margin-bottom:10px;
 }
 .member-info{
@@ -131,16 +130,17 @@ button:disabled{
   background:white;
   border-radius:10px;
   padding:12px;
+  border:1px solid #efefe7;
 }
 .info-label{
   font-size:12px;
-  color:#718078;
+  color:#788078;
   margin-bottom:5px;
 }
 .info-value{
   font-size:19px;
   font-weight:bold;
-  color:#123d32;
+  color:#173f35;
   overflow-wrap:anywhere;
 }
 .hidden{display:none!important}
@@ -149,11 +149,11 @@ button:disabled{
   border-radius:10px;
   margin-top:12px;
   font-size:14px;
-  line-height:1.5;
+  line-height:1.6;
   white-space:pre-line;
 }
 .success{
-  background:#e5f5e9;
+  background:#e8f3e9;
   color:#176335;
 }
 .error{
@@ -161,18 +161,18 @@ button:disabled{
   color:#a83232;
 }
 .notice{
-  background:#fff8e7;
-  color:#785b12;
+  background:#f7f1df;
+  color:#78602c;
   padding:12px;
   border-radius:10px;
   font-size:13px;
-  line-height:1.5;
+  line-height:1.6;
   margin-top:12px;
 }
 .small{
   font-size:12px;
-  color:#78877e;
-  line-height:1.5;
+  color:#788078;
+  line-height:1.6;
 }
 .top-row{
   display:flex;
@@ -187,12 +187,12 @@ button:disabled{
 }
 hr{
   border:0;
-  border-top:1px solid #e5ece7;
+  border-top:1px solid #e8e8df;
   margin:18px 0;
 }
 .footer{
   text-align:center;
-  color:#849188;
+  color:#92968b;
   font-size:12px;
   padding:10px;
 }
@@ -209,11 +209,10 @@ hr{
 <div class="container">
 
   <div class="header">
-    <h1>NICHA CRM</h1>
+    <h1>HANA CAM</h1>
     <p>STAFF MANAGEMENT SYSTEM</p>
   </div>
 
-  <!-- STAFF APP -->
   <main id="staffSection">
 
     <div class="card">
@@ -232,17 +231,22 @@ hr{
     <div class="card">
       <h2>ค้นหาสมาชิก</h2>
 
-      <label for="searchInput">เบอร์โทรศัพท์หรือชื่อสมาชิก</label>
+      <label for="searchInput">เบอร์โทรศัพท์สมาชิก</label>
       <div class="search-row">
         <input
           id="searchInput"
-          type="text"
-          placeholder="กรอกเบอร์โทรหรือชื่อ"
+          type="tel"
+          inputmode="numeric"
+          placeholder="กรอกเบอร์โทรศัพท์"
           autocomplete="off"
         >
         <button id="searchBtn" onclick="searchMember()">
           ค้นหา
         </button>
+      </div>
+
+      <div class="small" style="margin-top:8px">
+        ค้นหาด้วยเบอร์โทรศัพท์อย่างน้อย 4 หลัก
       </div>
 
       <div id="searchMessage"></div>
@@ -257,7 +261,7 @@ hr{
 
         <div class="member-info">
           <div class="info-item">
-            <div class="info-label">แต้มสะสม</div>
+            <div class="info-label">แต้มคงเหลือ</div>
             <div id="memberPoints" class="info-value">0</div>
           </div>
 
@@ -268,7 +272,7 @@ hr{
 
           <div class="info-item">
             <div class="info-label">จำนวนครั้งสะสม</div>
-            <div id="memberVisits" class="info-value">0</div>
+            <div id="memberVisits" class="info-value">-</div>
           </div>
 
           <div class="info-item">
@@ -348,28 +352,24 @@ hr{
       <div id="deductMessage"></div>
 
     </section>
-
   </main>
 
   <div class="footer">
-    NICHA CRM | Member & Loyalty Management
+    HANA CAM | Member & Loyalty Management
   </div>
 
 </div>
 
 <script>
-/**************************************************
- * NICHA CRM STAFF
- * ใช้ PIN จาก STAFF CENTER จุดเดียว
- * ค้นหาสมาชิก
- * เพิ่มแต้ม 100 บาท = 1 แต้ม
- * บันทึกบริการและเพิ่มจำนวนครั้ง 1 ครั้ง
- * หักแต้มสมาชิก
- **************************************************/
+/* =========================================
+   HANA CAM STAFF
+   HANA CAM DATABASE API
+   ========================================= */
 
 const API_URL =
-'https://script.google.com/macros/s/AKfycbyTicniXNgmKtRavQPXdaJa8FWU05-_alup6V4A6Ikm5B1rxMDs8Bv4cj5G6ywPt0Pu0Q/exec';
+'https://script.google.com/macros/s/AKfycbyFcAVgLlGGvEdU_skfvqCDoBoPt-U8Je0cAl11HIYMhpXtpqnyKvVyMeFlfsxCfiQg/exec';
 
+const HANA_BASE_URL = 'https://hanamassage.github.io/HanaCAM/';
 const POINT_RATE = 100;
 const SESSION_KEY = 'NICHA_STAFF_PIN';
 
@@ -377,19 +377,20 @@ let staffPIN = '';
 let currentMember = null;
 let saving = false;
 
-/* -----------------------------------------------
-   CHECK CENTRAL LOGIN
------------------------------------------------- */
+/* =========================================
+   CENTRAL LOGIN
+   ========================================= */
 
 function initializeStaffPage() {
   staffPIN = sessionStorage.getItem(SESSION_KEY) || '';
 
   if (!/^\d{6}$/.test(staffPIN)) {
-    window.top.location.href = 'staff-center.html';
+    window.top.location.href = HANA_BASE_URL + 'staff-center.html';
     return;
   }
 
-  document.getElementById('staffSection').classList.remove('hidden');
+  document.getElementById('staffSection')
+    .classList.remove('hidden');
 }
 
 function backToCenter() {
@@ -400,13 +401,13 @@ function backToCenter() {
   ) {
     window.parent.backToMenu();
   } else {
-    window.location.href = 'staff-center.html';
+    window.location.href = HANA_BASE_URL + 'staff-center.html';
   }
 }
 
-/* -----------------------------------------------
+/* =========================================
    API
------------------------------------------------- */
+   ========================================= */
 
 async function api(action, params = {}) {
   if (!staffPIN) {
@@ -419,13 +420,14 @@ async function api(action, params = {}) {
       'Content-Type': 'text/plain;charset=utf-8'
     },
     body: JSON.stringify({
+      ...params,
       action: action,
-      ...params
+      pin: staffPIN
     })
   });
 
   if (!response.ok) {
-    throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ');
+    throw new Error('เชื่อมต่อเซิร์ฟเวอร์ HANA CAM ไม่สำเร็จ');
   }
 
   const result = await response.json();
@@ -437,13 +439,12 @@ async function api(action, params = {}) {
   return result;
 }
 
-/* -----------------------------------------------
+/* =========================================
    MESSAGE
------------------------------------------------- */
+   ========================================= */
 
 function showMessage(id, message, type) {
   const el = document.getElementById(id);
-
   if (!el) return;
 
   if (!message) {
@@ -461,7 +462,6 @@ function showMessage(id, message, type) {
 
 function setLoading(buttonId, loading, loadingText) {
   const btn = document.getElementById(buttonId);
-
   if (!btn) return;
 
   if (loading) {
@@ -469,36 +469,14 @@ function setLoading(buttonId, loading, loadingText) {
     btn.textContent = loadingText || 'กำลังดำเนินการ...';
     btn.disabled = true;
   } else {
-    btn.textContent =
-      btn.dataset.originalText || btn.textContent;
+    btn.textContent = btn.dataset.originalText || btn.textContent;
     btn.disabled = false;
   }
 }
 
-/* -----------------------------------------------
-   MEMBER DATA HELPERS
------------------------------------------------- */
-
-function getMemberObject(result) {
-  if (!result) return null;
-
-  if (result.member) return result.member;
-  if (result.data && result.data.member) return result.data.member;
-
-  if (Array.isArray(result.members)) {
-    return result.members[0] || null;
-  }
-
-  if (Array.isArray(result.data)) {
-    return result.data[0] || null;
-  }
-
-  if (result.data && typeof result.data === 'object') {
-    return result.data;
-  }
-
-  return result;
-}
+/* =========================================
+   MEMBER HELPERS
+   ========================================= */
 
 function getValue(obj, keys, fallback = '') {
   if (!obj) return fallback;
@@ -516,9 +494,67 @@ function getValue(obj, keys, fallback = '') {
   return fallback;
 }
 
-/* -----------------------------------------------
+function getMemberObject(result) {
+  if (!result) return null;
+
+  if (result.member) return result.member;
+
+  if (result.data && result.data.member) {
+    return result.data.member;
+  }
+
+  if (Array.isArray(result.members)) {
+    return result.members[0] || null;
+  }
+
+  if (Array.isArray(result.data)) {
+    return result.data[0] || null;
+  }
+
+  if (result.data && typeof result.data === 'object') {
+    return result.data;
+  }
+
+  return result;
+}
+
+function normalizeMember(member) {
+  if (!member) return null;
+
+  return {
+    ...member,
+    lineUserId: getValue(
+      member,
+      ['lineUserId', 'LINE User ID', 'line_user_id']
+    ),
+    name: getValue(
+      member,
+      ['name', 'ชื่อสมาชิก', 'displayName', 'memberName'],
+      'สมาชิก HANA CAM'
+    ),
+    phone: getValue(
+      member,
+      ['phone', 'เบอร์โทร', 'เบอร์โทรศัพท์', 'telephone'],
+      '-'
+    ),
+    points: Number(getValue(
+      member,
+      ['points', 'remainingPoints', 'แต้มคงเหลือ', 'แต้มสะสม'],
+      0
+    )) || 0,
+    level: getValue(
+      member,
+      ['level', 'ระดับสมาชิก', 'memberLevel'],
+      '-'
+    )
+  };
+}
+
+/* =========================================
    SEARCH MEMBER
------------------------------------------------- */
+   HANA API: searchMember
+   ค้นหาด้วยเบอร์โทรศัพท์
+   ========================================= */
 
 async function searchMember() {
   if (saving) return;
@@ -526,10 +562,12 @@ async function searchMember() {
   const keyword =
     document.getElementById('searchInput').value.trim();
 
-  if (!keyword) {
+  const phoneDigits = keyword.replace(/\D/g, '');
+
+  if (phoneDigits.length < 4) {
     showMessage(
       'searchMessage',
-      'กรุณากรอกเบอร์โทรศัพท์หรือชื่อสมาชิก',
+      'กรุณากรอกเบอร์โทรศัพท์อย่างน้อย 4 หลัก',
       'error'
     );
     return;
@@ -539,32 +577,67 @@ async function searchMember() {
   setLoading('searchBtn', true, 'กำลังค้นหา...');
 
   showMessage('searchMessage', '', '');
-  document.getElementById('memberSection').classList.add('hidden');
+  showMessage('memberMessage', '', '');
+  showMessage('addMessage', '', '');
+  showMessage('deductMessage', '', '');
+
+  document.getElementById('memberSection')
+    .classList.add('hidden');
+
+  currentMember = null;
 
   try {
     const result = await api('searchMember', {
-      pin: staffPIN,
-      keyword: keyword,
-      phone: keyword,
-      search: keyword
+      phone: phoneDigits
     });
 
-    if (result.success === false) {
-      throw new Error(result.message || 'ค้นหาสมาชิกไม่สำเร็จ');
+    const members = Array.isArray(result.members)
+      ? result.members
+      : [];
+
+    if (!members.length) {
+      throw new Error('ไม่พบสมาชิก กรุณาตรวจสอบเบอร์โทรศัพท์');
     }
 
-    const member = getMemberObject(result);
+    if (members.length > 1) {
+      throw new Error(
+        'พบสมาชิกมากกว่า 1 ราย กรุณากรอกเบอร์โทรศัพท์ให้ครบถ้วนขึ้น'
+      );
+    }
 
-    if (!member || !getValue(member, ['lineUserId', 'LINE User ID', 'line_user_id'])) {
-      throw new Error('ไม่พบสมาชิก กรุณาตรวจสอบข้อมูลอีกครั้ง');
+    let member = normalizeMember(members[0]);
+
+    if (!member.lineUserId) {
+      throw new Error('ไม่พบ LINE User ID ของสมาชิก');
+    }
+
+    // ดึงข้อมูลสมาชิกปัจจุบันจาก HANA CAM อีกครั้ง
+    const detailResult = await api('getMember', {
+      lineUserId: member.lineUserId
+    });
+
+    const detail = normalizeMember(
+      getMemberObject(detailResult)
+    );
+
+    if (detail) {
+      member = {
+        ...member,
+        ...detail
+      };
     }
 
     currentMember = member;
     renderMember(member);
 
-    document.getElementById('memberSection').classList.remove('hidden');
+    document.getElementById('memberSection')
+      .classList.remove('hidden');
 
-    showMessage('searchMessage', 'ค้นหาสมาชิกสำเร็จ', 'success');
+    showMessage(
+      'searchMessage',
+      'ค้นหาสมาชิก HANA CAM สำเร็จ',
+      'success'
+    );
 
   } catch (error) {
     currentMember = null;
@@ -574,111 +647,109 @@ async function searchMember() {
       error.message || 'เกิดข้อผิดพลาดในการค้นหา',
       'error'
     );
+
   } finally {
     saving = false;
     setLoading('searchBtn', false);
   }
 }
 
-/* -----------------------------------------------
+/* =========================================
    DISPLAY MEMBER
------------------------------------------------- */
+   ========================================= */
 
 function renderMember(member) {
-  const name = getValue(
-    member,
-    ['ชื่อสมาชิก', 'name', 'displayName', 'memberName'],
-    'สมาชิก NICHA'
-  );
+  member = normalizeMember(member);
 
-  const points = Number(getValue(
-    member,
-    ['แต้มสะสม', 'points', 'totalPoints'],
-    0
-  )) || 0;
+  document.getElementById('memberName').textContent =
+    member.name;
 
-  const level = getValue(
-    member,
-    ['ระดับสมาชิก', 'level', 'memberLevel'],
-    '-'
-  );
-
-  const visits = Number(getValue(
-    member,
-    ['จำนวนครั้งสะสม', 'visits', 'totalVisits'],
-    0
-  )) || 0;
-
-  const phone = getValue(
-    member,
-    ['เบอร์โทรศัพท์', 'phone', 'telephone', 'เบอร์'],
-    '-'
-  );
-
-  document.getElementById('memberName').textContent = name;
   document.getElementById('memberPoints').textContent =
-    points.toLocaleString('th-TH');
+    member.points.toLocaleString('th-TH');
 
-  document.getElementById('memberLevel').textContent = level;
+  document.getElementById('memberLevel').textContent =
+    member.level;
+
+  const visits = getValue(
+    member,
+    ['totalVisits', 'visits', 'จำนวนครั้งสะสม'],
+    null
+  );
 
   document.getElementById('memberVisits').textContent =
-    visits.toLocaleString('th-TH');
+    visits === null
+      ? '-'
+      : Number(visits).toLocaleString('th-TH');
 
-  document.getElementById('memberPhone').textContent = phone;
+  document.getElementById('memberPhone').textContent =
+    member.phone;
 }
 
-/* -----------------------------------------------
+/* =========================================
    REFRESH MEMBER
------------------------------------------------- */
+   ========================================= */
 
 async function refreshMember() {
   if (!currentMember) return;
 
-  const lineUserId = getValue(
-    currentMember,
-    ['lineUserId', 'LINE User ID', 'line_user_id']
-  );
-
+  const lineUserId = currentMember.lineUserId;
   if (!lineUserId) return;
 
+  const oldVisits = getValue(
+    currentMember,
+    ['totalVisits', 'visits', 'จำนวนครั้งสะสม'],
+    null
+  );
+
   const result = await api('getMember', {
-    pin: staffPIN,
     lineUserId: lineUserId
   });
 
-  const member = getMemberObject(result);
+  const member = normalizeMember(
+    getMemberObject(result)
+  );
 
   if (member) {
-    currentMember = member;
-    renderMember(member);
+    currentMember = {
+      ...currentMember,
+      ...member
+    };
+
+    if (oldVisits !== null) {
+      currentMember.totalVisits = oldVisits;
+    }
+
+    renderMember(currentMember);
   }
 }
 
-/* -----------------------------------------------
+/* =========================================
    PREVIEW POINTS
------------------------------------------------- */
+   ========================================= */
 
-document.getElementById('amountInput').addEventListener('input', function() {
-  const amount = Number(this.value);
+document.getElementById('amountInput')
+  .addEventListener('input', function() {
 
-  const preview = document.getElementById('previewMessage');
+    const amount = Number(this.value);
+    const preview = document.getElementById('previewMessage');
 
-  if (!Number.isFinite(amount) || amount <= 0) {
-    preview.textContent = 'กรุณากรอกยอดใช้บริการ';
-    return;
-  }
+    if (!Number.isFinite(amount) || amount <= 0) {
+      preview.textContent = 'กรุณากรอกยอดใช้บริการ';
+      return;
+    }
 
-  const points = Math.floor(amount / POINT_RATE);
+    const points = Math.floor(amount / POINT_RATE);
 
-  preview.textContent =
-    'ยอด ' + amount.toLocaleString('th-TH') +
-    ' บาท จะได้รับ ' + points.toLocaleString('th-TH') +
-    ' แต้ม และเพิ่มจำนวนครั้งสะสม 1 ครั้ง';
+    preview.textContent =
+      'ยอด ' + amount.toLocaleString('th-TH') +
+      ' บาท จะได้รับ ' + points.toLocaleString('th-TH') +
+      ' แต้ม และเพิ่มจำนวนครั้งสะสม 1 ครั้ง';
 });
 
-/* -----------------------------------------------
+/* =========================================
    ADD POINTS + RECORD SERVICE
------------------------------------------------- */
+   HANA API: addPoints
+   ========================================= */
 
 async function addPoints() {
   if (saving) return;
@@ -688,10 +759,7 @@ async function addPoints() {
     return;
   }
 
-  const lineUserId = getValue(
-    currentMember,
-    ['lineUserId', 'LINE User ID', 'line_user_id']
-  );
+  const lineUserId = currentMember.lineUserId;
 
   const amount = Number(
     document.getElementById('amountInput').value
@@ -728,7 +796,7 @@ async function addPoints() {
 
   const confirmed = confirm(
     'ยืนยันบันทึกบริการหรือไม่?\n\n' +
-    'สมาชิก: ' + getValue(currentMember, ['ชื่อสมาชิก', 'name'], '-') + '\n' +
+    'สมาชิก: ' + currentMember.name + '\n' +
     'บริการ: ' + item + '\n' +
     'ยอดใช้บริการ: ' + amount.toLocaleString('th-TH') + ' บาท\n' +
     'แต้มที่จะได้รับ: ' + earned + ' แต้ม\n' +
@@ -742,41 +810,48 @@ async function addPoints() {
 
   try {
     const result = await api('addPoints', {
-      pin: staffPIN,
       lineUserId: lineUserId,
       amount: String(amount),
       item: item
     });
 
-    if (result.success === false) {
-      throw new Error(result.message || 'บันทึกบริการไม่สำเร็จ');
-    }
-
     const totalPoints = getValue(
       result,
       ['totalPoints', 'points', 'แต้มสะสม'],
-      ''
+      null
     );
 
     const totalVisits = getValue(
       result,
       ['totalVisits', 'visits', 'จำนวนครั้งสะสม'],
-      ''
+      null
     );
 
+    if (totalPoints !== null) {
+      currentMember.points = Number(totalPoints);
+    } else {
+      currentMember.points += earned;
+    }
+
+    if (totalVisits !== null) {
+      currentMember.totalVisits = Number(totalVisits);
+    }
+
+    renderMember(currentMember);
+
     let message =
-      'บันทึกบริการสำเร็จ\n' +
+      'บันทึกบริการ HANA CAM สำเร็จ\n' +
       'บริการ: ' + item + '\n' +
       'ยอดใช้บริการ: ' + amount.toLocaleString('th-TH') + ' บาท\n' +
       'ได้รับแต้ม: ' + earned + ' แต้ม\n' +
       'สะสมจำนวนครั้ง: +1 ครั้ง';
 
-    if (totalPoints !== '') {
+    if (totalPoints !== null) {
       message += '\nแต้มคงเหลือ: ' +
         Number(totalPoints).toLocaleString('th-TH');
     }
 
-    if (totalVisits !== '') {
+    if (totalVisits !== null) {
       message += '\nจำนวนครั้งสะสม: ' +
         Number(totalVisits).toLocaleString('th-TH') + ' ครั้ง';
     }
@@ -785,9 +860,11 @@ async function addPoints() {
 
     document.getElementById('serviceInput').value = '';
     document.getElementById('amountInput').value = '';
+
     document.getElementById('previewMessage').textContent =
       'กรุณากรอกยอดใช้บริการ';
 
+    // ดึงแต้มและระดับสมาชิกใหม่จากฐานข้อมูล
     await refreshMember();
 
   } catch (error) {
@@ -797,15 +874,17 @@ async function addPoints() {
       '\nโปรดตรวจสอบประวัติรายการก่อนกดบันทึกซ้ำ',
       'error'
     );
+
   } finally {
     saving = false;
     setLoading('addBtn', false);
   }
 }
 
-/* -----------------------------------------------
+/* =========================================
    DEDUCT POINTS
------------------------------------------------- */
+   HANA API: deductPoints
+   ========================================= */
 
 async function deductPoints() {
   if (saving) return;
@@ -815,10 +894,7 @@ async function deductPoints() {
     return;
   }
 
-  const lineUserId = getValue(
-    currentMember,
-    ['lineUserId', 'LINE User ID', 'line_user_id']
-  );
+  const lineUserId = currentMember.lineUserId;
 
   const points = Number(
     document.getElementById('deductInput').value
@@ -828,20 +904,24 @@ async function deductPoints() {
     document.getElementById('deductReason').value.trim();
 
   if (!Number.isInteger(points) || points <= 0) {
-    showMessage('deductMessage', 'กรุณากรอกจำนวนแต้มให้ถูกต้อง', 'error');
+    showMessage(
+      'deductMessage',
+      'กรุณากรอกจำนวนแต้มให้ถูกต้อง',
+      'error'
+    );
     return;
   }
 
   if (!reason) {
-    showMessage('deductMessage', 'กรุณากรอกรายละเอียดการหักแต้ม', 'error');
+    showMessage(
+      'deductMessage',
+      'กรุณากรอกรายละเอียดการหักแต้ม',
+      'error'
+    );
     return;
   }
 
-  const currentPoints = Number(getValue(
-    currentMember,
-    ['แต้มสะสม', 'points', 'totalPoints'],
-    0
-  )) || 0;
+  const currentPoints = Number(currentMember.points) || 0;
 
   if (points > currentPoints) {
     showMessage(
@@ -853,7 +933,8 @@ async function deductPoints() {
   }
 
   const confirmed = confirm(
-    'ยืนยันหักแต้มสมาชิกหรือไม่?\n\n' +
+    'ยืนยันหักแต้มสมาชิก HANA CAM หรือไม่?\n\n' +
+    'สมาชิก: ' + currentMember.name + '\n' +
     'จำนวนแต้ม: ' + points + '\n' +
     'รายละเอียด: ' + reason
   );
@@ -865,20 +946,28 @@ async function deductPoints() {
 
   try {
     const result = await api('deductPoints', {
-      pin: staffPIN,
       lineUserId: lineUserId,
       points: points,
       description: reason,
       item: reason
     });
 
-    if (result.success === false) {
-      throw new Error(result.message || 'หักแต้มไม่สำเร็จ');
-    }
+    const totalPoints = getValue(
+      result,
+      ['totalPoints', 'remainingPoints'],
+      currentPoints - points
+    );
+
+    currentMember.points = Number(totalPoints);
+    renderMember(currentMember);
 
     showMessage(
       'deductMessage',
-      'หักแต้มสำเร็จ จำนวน ' + points + ' แต้ม',
+      'หักแต้มสำเร็จ\n' +
+      'สมาชิก: ' + currentMember.name + '\n' +
+      'หักแต้ม: ' + points + ' แต้ม\n' +
+      'แต้มคงเหลือ: ' +
+      Number(totalPoints).toLocaleString('th-TH') + ' แต้ม',
       'success'
     );
 
@@ -893,32 +982,34 @@ async function deductPoints() {
       error.message || 'หักแต้มไม่สำเร็จ',
       'error'
     );
+
   } finally {
     saving = false;
     setLoading('deductBtn', false);
   }
 }
 
-/* -----------------------------------------------
+/* =========================================
    ENTER KEY
------------------------------------------------- */
+   ========================================= */
 
-document.getElementById('searchInput').addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') searchMember();
-});
+document.getElementById('searchInput')
+  .addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') searchMember();
+  });
 
-document.getElementById('amountInput').addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') addPoints();
-});
+document.getElementById('amountInput')
+  .addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') addPoints();
+  });
 
-/* -----------------------------------------------
+/* =========================================
    START
------------------------------------------------- */
+   ========================================= */
 
 initializeStaffPage();
 
-console.log('NICHA CRM STAFF READY');
-
+console.log('HANA CAM STAFF READY');
 </script>
 </body>
 </html>
