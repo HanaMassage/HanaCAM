@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123d32">
-<title>NICHA CRM | จัดการสิทธิพิเศษ</title>
+<title>HANA CAM | จัดการสิทธิพิเศษ</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
@@ -169,7 +169,7 @@ textarea{min-height:75px;resize:vertical}
 
 <header class="header">
   <div class="header-inner">
-    <div class="brand">NICHA HEALTH MASSAGE</div>
+    <div class="brand">HANA CAM</div>
     <h1>✨ จัดการสิทธิพิเศษสมาชิก</h1>
     <p>ระบบบริหารสิทธิประโยชน์ตามระดับสมาชิก</p>
   </div>
@@ -286,8 +286,14 @@ textarea{min-height:75px;resize:vertical}
 </main>
 
 <script>
+/* -----------------------------------------------
+   HANA CAM DATABASE CONNECTION
+------------------------------------------------ */
+
 const API_URL =
-'https://script.google.com/macros/s/AKfycbyTicniXNgmKtRavQPXdaJa8FWU05-_alup6V4A6Ikm5B1rxMDs8Bv4cj5G6ywPt0Pu0Q/exec';
+'https://script.google.com/macros/s/AKfycbyFcAVgLlGGvEdU_skfvqCDoBoPt-U8Je0cAl11HIYMhpXtpqnyKvVyMeFlfsxCfiQg/exec';
+
+const HANA_BASE_URL = 'https://hanamassage.github.io/HanaCAM/';
 
 const SESSION_KEY = 'NICHA_STAFF_PIN';
 
@@ -302,7 +308,7 @@ function initializePage() {
   staffPin = sessionStorage.getItem(SESSION_KEY) || '';
 
   if (!/^\d{6}$/.test(staffPin)) {
-    window.top.location.href = 'staff-center.html';
+    window.top.location.href = HANA_BASE_URL + 'staff-center.html';
     return;
   }
 
@@ -318,7 +324,7 @@ function backToCenter() {
   ) {
     window.parent.backToMenu();
   } else {
-    window.location.href = 'staff-center.html';
+    window.location.href = HANA_BASE_URL + 'staff-center.html';
   }
 }
 
@@ -334,7 +340,7 @@ function jsonp(action, params = {}) {
     }
 
     const callbackName =
-      'nichaCallback_' + Date.now() + '_' +
+      'hanaCallback_' + Date.now() + '_' +
       Math.random().toString(36).slice(2);
 
     const script = document.createElement('script');
