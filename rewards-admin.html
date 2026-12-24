@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NICHA CRM | จัดการของรางวัล</title>
+<meta name="theme-color" content="#173f35">
+<title>HANA CAM | จัดการของรางวัล</title>
 
 <style>
 *{box-sizing:border-box}
@@ -31,7 +32,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #message{padding:10px;border-radius:8px;margin:10px 0;display:none}
 .ok{background:#e2f5e8;color:#176b39}
 .error{background:#ffebeb;color:#a52c2c}
-.small{font-size:13px;color:#6d7d71}\n.image-preview{display:block;max-width:220px;max-height:180px;object-fit:cover;border-radius:12px;margin:8px 0 12px;border:1px solid #dce8df}\n.image-preview.hidden{display:none!important}
+.small{font-size:13px;color:#6d7d71}
+.image-preview{display:block;max-width:220px;max-height:180px;object-fit:cover;border-radius:12px;margin:8px 0 12px;border:1px solid #dce8df}
+.image-preview.hidden{display:none!important}
 </style>
 </head>
 
@@ -39,7 +42,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="container">
 
   <div class="header">
-    <h1>NICHA CRM</h1>
+    <h1>HANA CAM</h1>
     <div>ระบบจัดการของรางวัลสำหรับพนักงาน</div>
   </div>
 
@@ -81,7 +84,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </select>
 
       <div class="row">
-        <button onclick="saveReward()">บันทึก</button>
+        <button id="saveBtn" onclick="saveReward()">บันทึก</button>
         <button class="secondary" onclick="closeForm()">ยกเลิก</button>
       </div>
     </div>
@@ -96,12 +99,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <script>
 /**************************************************
- * NICHA CRM REWARDS ADMIN
+ * HANA CAM REWARDS ADMIN
  * ใช้ PIN จาก STAFF CENTER จุดเดียว
- * จัดการของรางวัลแลกแต้ม
+ * เชื่อมต่อ HANA CAM DATABASE
  **************************************************/
 
-const API_URL = 'https://script.google.com/macros/s/AKfycbyTicniXNgmKtRavQPXdaJa8FWU05-_alup6V4A6Ikm5B1rxMDs8Bv4cj5G6ywPt0Pu0Q/exec';
+const API_URL =
+'https://script.google.com/macros/s/AKfycbyFcAVgLlGGvEdU_skfvqCDoBoPt-U8Je0cAl11HIYMhpXtpqnyKvVyMeFlfsxCfiQg/exec';
+
+const HANA_BASE_URL = 'https://hanamassage.github.io/HanaCAM/';
 
 const SESSION_KEY = 'NICHA_STAFF_PIN';
 
@@ -118,7 +124,7 @@ function initializePage() {
   staffPin = sessionStorage.getItem(SESSION_KEY) || '';
 
   if (!/^\d{6}$/.test(staffPin)) {
-    window.top.location.href = 'staff-center.html';
+    window.top.location.href = HANA_BASE_URL + 'staff-center.html';
     return;
   }
 
@@ -134,7 +140,7 @@ function backToCenter() {
   ) {
     window.parent.backToMenu();
   } else {
-    window.location.href = 'staff-center.html';
+    window.location.href = HANA_BASE_URL + 'staff-center.html';
   }
 }
 
@@ -150,7 +156,11 @@ async function api(action, data = {}) {
   const response = await fetch(API_URL, {
     method: 'POST',
     headers: {'Content-Type':'text/plain;charset=utf-8'},
-    body: JSON.stringify({...data, action})
+    body: JSON.stringify({
+      ...data,
+      action,
+      pin: staffPin
+    })
   });
 
   if (!response.ok) {
@@ -181,10 +191,10 @@ async function loadRewards() {
   list.textContent = 'กำลังโหลดรายการ...';
 
   try {
-    const result = await api('getAllRewards', {pin:staffPin});
+    const result = await api('getAllRewards');
 
-    if (!result.success) {
-      list.textContent = result.message || 'โหลดรายการไม่สำเร็จ';
+    if (!result || !result.success) {
+      list.textContent = result?.message || 'โหลดรายการไม่สำเร็จ';
       return;
     }
 
@@ -214,12 +224,14 @@ function renderRewards() {
     const item = document.createElement('div');
     item.className = 'reward';
 
-    if(reward.imageUrl){
-      const image=document.createElement('img'); image.src=reward.imageUrl;
-      image.alt=reward.name||'รูปของรางวัล';
-      image.style.cssText='width:100%;max-width:180px;max-height:130px;object-fit:cover;border-radius:10px;margin-bottom:10px';
+    if (reward.imageUrl) {
+      const image = document.createElement('img');
+      image.src = reward.imageUrl;
+      image.alt = reward.name || 'รูปของรางวัล';
+      image.style.cssText = 'width:100%;max-width:180px;max-height:130px;object-fit:cover;border-radius:10px;margin-bottom:10px';
       item.appendChild(image);
     }
+
     const title = document.createElement('h3');
     title.textContent = reward.name || 'ไม่มีชื่อรางวัล';
 
@@ -251,47 +263,82 @@ function renderRewards() {
 }
 
 /* -----------------------------------------------
-   NEW REWARD
+   REWARD IMAGE
 ------------------------------------------------ */
 
-/* REWARD IMAGE */
 document.getElementById('rewardImageFile').addEventListener('change', function() {
   const file = this.files && this.files[0];
   if (!file) return;
+
   if (!/^image\/(jpeg|png|webp|gif)$/i.test(file.type)) {
-    showMessage('กรุณาเลือกไฟล์รูป JPG, PNG, WEBP หรือ GIF', true); this.value=''; return;
+    showMessage('กรุณาเลือกไฟล์รูป JPG, PNG, WEBP หรือ GIF', true);
+    this.value = '';
+    return;
   }
+
   if (file.size > 5 * 1024 * 1024) {
-    showMessage('รูปภาพต้องมีขนาดไม่เกิน 5 MB', true); this.value=''; return;
+    showMessage('รูปภาพต้องมีขนาดไม่เกิน 5 MB', true);
+    this.value = '';
+    return;
   }
+
   const reader = new FileReader();
+
   reader.onload = function() {
-    const img=document.getElementById('rewardImagePreview');
-    img.src=reader.result; img.classList.remove('hidden'); rewardImageCleared=false;
+    const img = document.getElementById('rewardImagePreview');
+    img.src = reader.result;
+    img.classList.remove('hidden');
+    rewardImageCleared = false;
   };
+
   reader.readAsDataURL(file);
 });
 
 function clearRewardImage() {
-  currentRewardImageUrl=''; rewardImageCleared=true;
-  document.getElementById('rewardImageFile').value='';
-  const img=document.getElementById('rewardImagePreview');
-  img.removeAttribute('src'); img.classList.add('hidden');
+  currentRewardImageUrl = '';
+  rewardImageCleared = true;
+
+  document.getElementById('rewardImageFile').value = '';
+
+  const img = document.getElementById('rewardImagePreview');
+  img.removeAttribute('src');
+  img.classList.add('hidden');
 }
 
 async function uploadSelectedRewardImage() {
-  const input=document.getElementById('rewardImageFile');
-  const file=input.files && input.files[0];
-  if (!file) return rewardImageCleared ? '' : currentRewardImageUrl;
-  const dataUrl=await new Promise((resolve,reject)=>{
-    const reader=new FileReader(); reader.onload=()=>resolve(reader.result);
-    reader.onerror=()=>reject(new Error('อ่านไฟล์รูปภาพไม่สำเร็จ')); reader.readAsDataURL(file);
+  const input = document.getElementById('rewardImageFile');
+  const file = input.files && input.files[0];
+
+  if (!file) {
+    return rewardImageCleared ? '' : currentRewardImageUrl;
+  }
+
+  const dataUrl = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('อ่านไฟล์รูปภาพไม่สำเร็จ'));
+    reader.readAsDataURL(file);
   });
-  const result=await api('uploadRewardImage',{pin:staffPin,fileName:file.name,dataUrl});
-  if(!result.success||!result.imageUrl) throw new Error(result.message||'อัปโหลดรูปภาพไม่สำเร็จ');
-  currentRewardImageUrl=result.imageUrl; rewardImageCleared=false; input.value='';
+
+  const result = await api('uploadRewardImage', {
+    fileName: file.name,
+    dataUrl
+  });
+
+  if (!result.success || !result.imageUrl) {
+    throw new Error(result.message || 'อัปโหลดรูปภาพไม่สำเร็จ');
+  }
+
+  currentRewardImageUrl = result.imageUrl;
+  rewardImageCleared = false;
+  input.value = '';
+
   return currentRewardImageUrl;
 }
+
+/* -----------------------------------------------
+   NEW REWARD
+------------------------------------------------ */
 
 function newReward() {
   document.getElementById('formTitle').textContent = 'เพิ่มของรางวัล';
@@ -299,10 +346,16 @@ function newReward() {
   document.getElementById('rewardName').value = '';
   document.getElementById('rewardPoints').value = '';
   document.getElementById('rewardStatus').value = 'ใช้งาน';
-  currentRewardImageUrl=''; rewardImageCleared=false;
-  document.getElementById('rewardImageFile').value='';
-  const preview=document.getElementById('rewardImagePreview');
-  preview.removeAttribute('src'); preview.classList.add('hidden');
+
+  currentRewardImageUrl = '';
+  rewardImageCleared = false;
+
+  document.getElementById('rewardImageFile').value = '';
+
+  const preview = document.getElementById('rewardImagePreview');
+  preview.removeAttribute('src');
+  preview.classList.add('hidden');
+
   document.getElementById('formCard').classList.remove('hidden');
 }
 
@@ -312,17 +365,28 @@ function newReward() {
 
 function editReward(index) {
   const reward = rewards[index];
+  if (!reward) return;
 
   document.getElementById('formTitle').textContent = 'แก้ไขของรางวัล';
-  document.getElementById('rewardId').value = reward.rewardId;
-  document.getElementById('rewardName').value = reward.name;
-  document.getElementById('rewardPoints').value = reward.points;
+  document.getElementById('rewardId').value = reward.rewardId || '';
+  document.getElementById('rewardName').value = reward.name || '';
+  document.getElementById('rewardPoints').value = reward.points || '';
   document.getElementById('rewardStatus').value = reward.status || 'ใช้งาน';
-  currentRewardImageUrl=reward.imageUrl||''; rewardImageCleared=false;
-  document.getElementById('rewardImageFile').value='';
-  const preview=document.getElementById('rewardImagePreview');
-  if(currentRewardImageUrl){preview.src=currentRewardImageUrl;preview.classList.remove('hidden');}
-  else{preview.removeAttribute('src');preview.classList.add('hidden');}
+
+  currentRewardImageUrl = reward.imageUrl || '';
+  rewardImageCleared = false;
+
+  document.getElementById('rewardImageFile').value = '';
+
+  const preview = document.getElementById('rewardImagePreview');
+
+  if (currentRewardImageUrl) {
+    preview.src = currentRewardImageUrl;
+    preview.classList.remove('hidden');
+  } else {
+    preview.removeAttribute('src');
+    preview.classList.add('hidden');
+  }
 
   document.getElementById('formCard').classList.remove('hidden');
 }
@@ -350,19 +414,30 @@ async function saveReward() {
     return;
   }
 
+  const btn = document.getElementById('saveBtn');
+  btn.disabled = true;
+  btn.textContent = 'กำลังบันทึก...';
+
   try {
     const action = rewardId ? 'editReward' : 'addReward';
+
     showMessage('กำลังบันทึกของรางวัล...');
+
     const imageUrl = await uploadSelectedRewardImage();
-    const data = {pin:staffPin, name, points, status, imageUrl};
+
+    const data = {
+      name,
+      points,
+      status,
+      imageUrl
+    };
 
     if (rewardId) data.rewardId = rewardId;
 
     const result = await api(action, data);
 
-    if (!result.success) {
-      showMessage(result.message || 'บันทึกไม่สำเร็จ', true);
-      return;
+    if (!result || !result.success) {
+      throw new Error(result?.message || 'บันทึกไม่สำเร็จ');
     }
 
     showMessage('บันทึกของรางวัลเรียบร้อยแล้ว');
@@ -371,6 +446,9 @@ async function saveReward() {
 
   } catch (error) {
     showMessage(error.message || 'เกิดข้อผิดพลาดในการบันทึก', true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'บันทึก';
   }
 }
 
@@ -380,6 +458,8 @@ async function saveReward() {
 
 async function toggleReward(index) {
   const reward = rewards[index];
+  if (!reward) return;
+
   const newStatus = reward.status === 'ใช้งาน' ? 'ไม่ใช้งาน' : 'ใช้งาน';
 
   if (!confirm('ต้องการ' + (newStatus === 'ใช้งาน' ? 'เปิด' : 'ปิด') + 'ใช้งานรางวัลนี้หรือไม่?')) {
@@ -388,17 +468,15 @@ async function toggleReward(index) {
 
   try {
     const result = await api('editReward', {
-      pin:staffPin,
-      rewardId:reward.rewardId,
-      name:reward.name,
-      points:reward.points,
-      status:newStatus,
-      imageUrl:reward.imageUrl || ''
+      rewardId: reward.rewardId,
+      name: reward.name,
+      points: reward.points,
+      status: newStatus,
+      imageUrl: reward.imageUrl || ''
     });
 
-    if (!result.success) {
-      showMessage(result.message || 'เปลี่ยนสถานะไม่สำเร็จ', true);
-      return;
+    if (!result || !result.success) {
+      throw new Error(result?.message || 'เปลี่ยนสถานะไม่สำเร็จ');
     }
 
     showMessage('เปลี่ยนสถานะเรียบร้อยแล้ว');
@@ -415,6 +493,7 @@ async function toggleReward(index) {
 
 async function deleteReward(index) {
   const reward = rewards[index];
+  if (!reward) return;
 
   if (!confirm('ยืนยันลบรางวัล "' + reward.name + '" หรือไม่?\nหากเคยมีการแลกแล้ว แนะนำให้ปิดใช้งานแทนการลบ')) {
     return;
@@ -422,13 +501,11 @@ async function deleteReward(index) {
 
   try {
     const result = await api('deleteReward', {
-      pin:staffPin,
-      rewardId:reward.rewardId
+      rewardId: reward.rewardId
     });
 
-    if (!result.success) {
-      showMessage(result.message || 'ลบไม่สำเร็จ', true);
-      return;
+    if (!result || !result.success) {
+      throw new Error(result?.message || 'ลบไม่สำเร็จ');
     }
 
     showMessage('ลบของรางวัลเรียบร้อยแล้ว');
