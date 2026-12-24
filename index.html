@@ -4024,7 +4024,12 @@ function nichaNotificationDate_(value){
 }
 function nichaNotificationSetDot_(count){
   const dot=document.getElementById('nichaNotificationDot');if(!dot)return;
-  const n=Math.max(0,Number(count)||0);dot.textContent=n>99?'99+':String(n);dot.style.display=n?'block':'none';
+  const overlay=document.getElementById('nichaNotificationOverlay');
+  // เมื่อเปิดหน้าต่างแจ้งเตือนแล้ว ให้ซ่อนตัวเลขตลอดเวลาที่หน้าต่างเปิดอยู่
+  const isPanelOpen=!!(overlay&&overlay.classList.contains('open'));
+  const n=isPanelOpen?0:Math.max(0,Number(count)||0);
+  dot.textContent=n>99?'99+':String(n);
+  dot.style.display=n?'block':'none';
 }
 async function nichaLoadNotifications_(showLoading){
   const list=document.getElementById('nichaNotificationList');
@@ -4059,9 +4064,60 @@ function nichaRenderNotifications_(){
   }).join('');
 }
 async function nichaOpenNotifications(){
-  const overlay=document.getElementById('nichaNotificationOverlay');if(!overlay)return;
-  overlay.classList.add('open');document.body.style.overflow='hidden';
-  await nichaLoadNotifications_(true);
+  const overlay=document.getElementById('nichaNotificationOverlay');
+  if(!overlay)return;
+
+  // เปิดหน้าต่างและซ่อนตัวเลขสีแดงทันทีที่คลิกกระดิ่ง
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+  nichaNotificationSetDot_(0);
+
+  if(nichaNotificationBusy)return;
+  nichaNotificationBusy=true;
+
+  try{
+    await nichaLoadNotifications_(true);
+
+    const token=nichaNotificationToken_();
+    if(!token)return;
+
+    // เก็บรายการที่ยังไม่อ่านไว้ก่อน แล้วแสดงเป็นอ่านแล้วทันที
+    const unreadItems=nichaNotificationsCache.filter(n=>!n.isRead);
+    if(!unreadItems.length){
+      nichaNotificationSetDot_(0);
+      return;
+    }
+
+    unreadItems.forEach(n=>{n.isRead=true;});
+    nichaRenderNotifications_();
+    nichaNotificationSetDot_(0);
+
+    // บันทึกสถานะอ่านแล้วของทุกรายการลงฐานข้อมูล
+    let failed=false;
+    for(const item of unreadItems){
+      try{
+        const data=await jsonp(
+          'markMemberNotificationRead',
+          {accessToken:token,notificationId:item.id},
+          {timeout:12000,attempts:1}
+        );
+        if(!data||!data.success)failed=true;
+      }catch(err){
+        failed=true;
+        console.warn('HANA CAM mark notification read:',err);
+      }
+    }
+
+    if(failed){
+      showToast('บันทึกสถานะอ่านแล้วได้ไม่ครบ กรุณาเปิดกระดิ่งอีกครั้ง');
+      await nichaLoadNotifications_(false);
+    }
+  }catch(err){
+    nichaNotificationSetDot_(0);
+    console.warn('HANA CAM open notifications:',err);
+  }finally{
+    nichaNotificationBusy=false;
+  }
 }
 function nichaCloseNotifications(){
   const overlay=document.getElementById('nichaNotificationOverlay');if(overlay)overlay.classList.remove('open');document.body.style.overflow='';
