@@ -1,3 +1,4 @@
+
 ```html
 <!DOCTYPE html>
 <html lang="th">
@@ -57,7 +58,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <section id="loginPanel" class="card">
 <h2>เข้าสู่ระบบพนักงาน</h2>
 <label for="centerPin">รหัส PIN พนักงาน 6 หลัก</label>
-<input id="centerPin" type="password" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="กรอกรหัส PIN">
+<input id="centerPin" type="password" maxlength="6"
+inputmode="numeric" autocomplete="off"
+placeholder="กรอกรหัส PIN">
 <button id="loginBtn" class="primary" onclick="loginCenter()">เข้าสู่ระบบ</button>
 <div id="loginMessage"></div>
 </section>
@@ -149,7 +152,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <div id="frameStatus" class="small"></div>
 
-<iframe id="appFrame" title="HANA CAM Staff App" allow="clipboard-read; clipboard-write"></iframe>
+<iframe id="appFrame" title="HANA CAM Staff App"
+allow="clipboard-read; clipboard-write"></iframe>
 
 </section>
 </main>
@@ -158,330 +162,331 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </div>
 
 <script>
-/* =================================
-   HANA CAM CONFIGURATION
-================================= */
+/**************************************************
+ * HANA CAM STAFF CENTER
+ * ระบบศูนย์จัดการพนักงาน
+ * PIN ที่อนุญาต: 112233 เท่านั้น
+ **************************************************/
 
-const API_URL='https://script.google.com/macros/s/AKfycbyFcAVgLlGGvEdU_skfvqCDoBoPt-U8Je0cAl11HIYMhpXtpqnyKvVyMeFlfsxCfiQg/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbyFcAVgLlGGvEdU_skfvqCDoBoPt-U8Je0cAl11HIYMhpXtpqnyKvVyMeFlfsxCfiQg/exec';
 
-const BASE_URL='https://hanamassage.github.io/HanaCAM/';
+const BASE_URL = 'https://hanamassage.github.io/HanaCAM/';
 
-const SESSION_KEY='HANA_CAM_STAFF_PIN';
+const SESSION_KEY = 'HANA_CAM_STAFF_PIN';
 
-const ALLOWED_STAFF_PIN='112233';
+const ALLOWED_STAFF_PIN = '112233';
 
-let staffPIN='';
-let currentPage='';
+let staffPIN = '';
+let currentPage = '';
 
-/* =================================
-   PAGE INFORMATION
-================================= */
+const PAGE_INFO = {
 
-const PAGE_INFO={
-
-'staff.html':{title:'บันทึกบริการ / เพิ่มแต้ม'},
-
-'rewards-admin.html':{title:'จัดการรางวัลแลกแต้ม'},
-
-'privileges-admin.html':{title:'จัดการสิทธิพิเศษสมาชิก'},
-
-'visits-admin.html':{title:'จัดการรางวัลสะสมครั้ง'},
-
-'visits-staff.html':{title:'จัดการสะสมครั้งสำหรับพนักงาน'},
-
-'coupons-admin.html':{title:'จัดการคูปอง'},
-
-'coupon-history.html':{title:'ประวัติการใช้คูปอง'},
-
-'member-level-admin.html':{title:'กำหนดระดับสมาชิก'},
-
-'member-admin.html':{title:'จัดการข้อมูลสมาชิกทั้งหมด'},
-
-'MemberOffersAdmin.html':{title:'คอร์สสมาชิก & โปรโมชั่น'}
-
-};
-
-/* =================================
-   API CONNECTION
-================================= */
-
-async function api(action,params={}){
-
-const response=await fetch(API_URL,{
-method:'POST',
-headers:{
-'Content-Type':'text/plain;charset=utf-8'
+'staff.html': {
+  title: 'บันทึกบริการ / เพิ่มแต้ม'
 },
-body:JSON.stringify({
-action,
-...params
-})
-});
 
-if(!response.ok){
-throw new Error('เชื่อมต่อระบบไม่สำเร็จ');
-}
+'rewards-admin.html': {
+  title: 'จัดการรางวัลแลกแต้ม'
+},
 
-return await response.json();
+'privileges-admin.html': {
+  title: 'จัดการสิทธิพิเศษสมาชิก'
+},
 
-}
+'visits-admin.html': {
+  title: 'จัดการรางวัลสะสมครั้ง'
+},
 
-/* =================================
-   MESSAGE
-================================= */
+'visits-staff.html': {
+  title: 'จัดการสะสมครั้งสำหรับพนักงาน'
+},
 
-function showMessage(id,message,type='error'){
+'coupons-admin.html': {
+  title: 'จัดการคูปอง'
+},
 
-const el=document.getElementById(id);
+'coupon-history.html': {
+  title: 'ประวัติการใช้คูปอง'
+},
 
-el.innerHTML='';
+'member-level-admin.html': {
+  title: 'กำหนดระดับสมาชิก'
+},
 
-if(!message)return;
+'member-admin.html': {
+  title: 'จัดการข้อมูลสมาชิกทั้งหมด'
+},
 
-const div=document.createElement('div');
-
-div.className='status '+type;
-div.textContent=message;
-
-el.appendChild(div);
-
-}
-
-/* =================================
-   LOGIN
-================================= */
-
-async function loginCenter(){
-
-const pin=document.getElementById('centerPin').value.trim();
-
-const btn=document.getElementById('loginBtn');
-
-if(!/^\d{6}$/.test(pin)){
-
-showMessage('loginMessage','กรุณากรอก PIN ให้ครบ 6 หลัก');
-
-return;
-
-}
-
-/* อนุญาตเฉพาะ PIN 112233 */
-
-if(pin!==ALLOWED_STAFF_PIN){
-
-showMessage('loginMessage','PIN พนักงานไม่ถูกต้อง');
-
-return;
-
-}
-
-btn.disabled=true;
-btn.textContent='กำลังตรวจสอบ...';
-
-try{
-
-const result=await api('staffLogin',{pin});
-
-if(!result||result.success!==true){
-
-throw new Error(result?.message||'PIN ไม่ถูกต้อง');
-
-}
-
-staffPIN=pin;
-
-sessionStorage.setItem(SESSION_KEY,pin);
-
-document.getElementById('loginPanel').classList.add('hidden');
-
-document.getElementById('dashboard').classList.remove('hidden');
-
-document.getElementById('centerPin').value='';
-
-showMessage('loginMessage','');
-
-}catch(error){
-
-showMessage(
-'loginMessage',
-error.message||'เข้าสู่ระบบไม่สำเร็จ'
-);
-
-}finally{
-
-btn.disabled=false;
-btn.textContent='เข้าสู่ระบบ';
-
-}
-
-}
-
-/* =================================
-   OPEN PAGE
-================================= */
-
-function openPage(file){
-
-const savedPIN=sessionStorage.getItem(SESSION_KEY);
-
-if(
-!staffPIN||
-savedPIN!==staffPIN||
-staffPIN!==ALLOWED_STAFF_PIN
-){
-
-alert('กรุณาเข้าสู่ระบบก่อน');
-
-logoutCenter(false);
-
-return;
-
-}
-
-const info=PAGE_INFO[file];
-
-if(!info)return;
-
-currentPage=file;
-
-document.getElementById('menuPanel').classList.add('hidden');
-
-document.getElementById('pagePanel').classList.remove('hidden');
-
-document.getElementById('pageTitle').textContent=info.title;
-
-document.getElementById('frameStatus').textContent='กำลังเปิดระบบ...';
-
-document.querySelectorAll('.menu button').forEach(btn=>{
-
-btn.classList.toggle(
-'active',
-btn.dataset.page===file
-);
-
-});
-
-const frame=document.getElementById('appFrame');
-
-frame.onload=function(){
-
-if(currentPage!==file)return;
-
-document.getElementById('frameStatus').textContent=
-'เปิดหน้า '+info.title+' แล้ว';
-
+'MemberOffersAdmin.html': {
+  title: 'คอร์สสมาชิก & โปรโมชั่น'
 };
 
-frame.onerror=function(){
 
-document.getElementById('frameStatus').textContent=
-'ไม่สามารถเปิดหน้านี้ได้ กรุณาตรวจสอบไฟล์หน้าเว็บ';
+/**************************************************
+ * API CONNECTION
+ **************************************************/
 
-};
+async function api(action, params = {}) {
 
-frame.src=BASE_URL+file+'?v='+Date.now();
+  const response = await fetch(API_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'text/plain;charset=utf-8'
+    },
+    body: JSON.stringify({
+      action,
+      ...params
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error('เชื่อมต่อระบบไม่สำเร็จ');
+  }
+
+  return await response.json();
+}
+
+
+/**************************************************
+ * MESSAGE
+ **************************************************/
+
+function showMessage(id, message, type = 'error') {
+
+  const el = document.getElementById(id);
+
+  el.innerHTML = '';
+
+  if (!message) return;
+
+  const div = document.createElement('div');
+
+  div.className = 'status ' + type;
+  div.textContent = message;
+
+  el.appendChild(div);
+}
+
+
+/**************************************************
+ * LOGIN
+ **************************************************/
+
+async function loginCenter() {
+
+  const pin = document.getElementById('centerPin').value.trim();
+  const btn = document.getElementById('loginBtn');
+
+  if (!/^\d{6}$/.test(pin)) {
+    showMessage('loginMessage', 'กรุณากรอก PIN ให้ครบ 6 หลัก');
+    return;
+  }
+
+  // ตรวจสอบ PIN ที่อนุญาตก่อนส่งไปยัง API
+  if (pin !== ALLOWED_STAFF_PIN) {
+    showMessage('loginMessage', 'PIN ไม่ถูกต้อง');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'กำลังตรวจสอบ...';
+
+  try {
+
+    const result = await api('staffLogin', { pin });
+
+    if (!result || result.success !== true) {
+      throw new Error(result?.message || 'PIN ไม่ถูกต้อง');
+    }
+
+    staffPIN = ALLOWED_STAFF_PIN;
+
+    sessionStorage.setItem(SESSION_KEY, ALLOWED_STAFF_PIN);
+
+    document.getElementById('loginPanel').classList.add('hidden');
+    document.getElementById('dashboard').classList.remove('hidden');
+
+    document.getElementById('centerPin').value = '';
+
+    showMessage('loginMessage', '');
+
+  } catch (error) {
+
+    showMessage(
+      'loginMessage',
+      error.message || 'เข้าสู่ระบบไม่สำเร็จ'
+    );
+
+  } finally {
+
+    btn.disabled = false;
+    btn.textContent = 'เข้าสู่ระบบ';
+
+  }
+}
+
+
+/**************************************************
+ * OPEN PAGE
+ **************************************************/
+
+function openPage(file) {
+
+  const savedPIN = sessionStorage.getItem(SESSION_KEY);
+
+  if (
+    staffPIN !== ALLOWED_STAFF_PIN ||
+    savedPIN !== ALLOWED_STAFF_PIN
+  ) {
+
+    alert('กรุณาเข้าสู่ระบบก่อน');
+
+    logoutCenter(false);
+
+    return;
+  }
+
+  const info = PAGE_INFO[file];
+
+  if (!info) return;
+
+  currentPage = file;
+
+  document.getElementById('menuPanel').classList.add('hidden');
+
+  document.getElementById('pagePanel').classList.remove('hidden');
+
+  document.getElementById('pageTitle').textContent = info.title;
+
+  document.getElementById('frameStatus').textContent = 'กำลังเปิดระบบ...';
+
+  document.querySelectorAll('.menu button').forEach(btn => {
+
+    btn.classList.toggle(
+      'active',
+      btn.dataset.page === file
+    );
+
+  });
+
+  const frame = document.getElementById('appFrame');
+
+  frame.onload = function() {
+
+    if (currentPage !== file) return;
+
+    document.getElementById('frameStatus').textContent =
+      'เปิดหน้า ' + info.title + ' แล้ว';
+
+  };
+
+  frame.src = BASE_URL + file + '?v=' + Date.now();
 
 }
 
-/* =================================
-   BACK TO MENU
-================================= */
 
-function backToMenu(){
+/**************************************************
+ * BACK TO MENU
+ **************************************************/
 
-document.getElementById('pagePanel').classList.add('hidden');
+function backToMenu() {
 
-document.getElementById('menuPanel').classList.remove('hidden');
+  document.getElementById('pagePanel').classList.add('hidden');
 
-document.querySelectorAll('.menu button').forEach(btn=>{
+  document.getElementById('menuPanel').classList.remove('hidden');
 
-btn.classList.remove('active');
+  document.querySelectorAll('.menu button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  currentPage = '';
+
+}
+
+window.backToMenu = backToMenu;
+
+
+/**************************************************
+ * LOGOUT
+ **************************************************/
+
+function logoutCenter(askConfirm = true) {
+
+  if (
+    askConfirm &&
+    !confirm('ต้องการออกจากระบบพนักงานหรือไม่?')
+  ) {
+    return;
+  }
+
+  staffPIN = '';
+  currentPage = '';
+
+  sessionStorage.removeItem(SESSION_KEY);
+
+  const frame = document.getElementById('appFrame');
+
+  frame.onload = null;
+  frame.src = 'about:blank';
+
+  document.getElementById('frameStatus').textContent = '';
+
+  document.getElementById('centerPin').value = '';
+
+  document.getElementById('dashboard').classList.add('hidden');
+
+  document.getElementById('pagePanel').classList.add('hidden');
+
+  document.getElementById('menuPanel').classList.remove('hidden');
+
+  document.getElementById('loginPanel').classList.remove('hidden');
+
+  document.querySelectorAll('.menu button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  showMessage('loginMessage', '');
+
+}
+
+
+/**************************************************
+ * ENTER KEY
+ **************************************************/
+
+document.getElementById('centerPin').addEventListener('keydown', e => {
+
+  if (e.key === 'Enter') {
+    loginCenter();
+  }
 
 });
 
-currentPage='';
 
-document.getElementById('appFrame').src='about:blank';
+/**************************************************
+ * AUTO RESTORE SESSION
+ **************************************************/
 
-document.getElementById('frameStatus').textContent='';
+(function restoreSession() {
 
-}
+  const savedPIN = sessionStorage.getItem(SESSION_KEY);
 
-window.backToMenu=backToMenu;
+  if (savedPIN === ALLOWED_STAFF_PIN) {
 
-/* =================================
-   LOGOUT
-================================= */
+    staffPIN = ALLOWED_STAFF_PIN;
 
-function logoutCenter(askConfirm=true){
+    document.getElementById('loginPanel').classList.add('hidden');
 
-if(
-askConfirm&&
-!confirm('ต้องการออกจากระบบพนักงานหรือไม่?')
-)return;
+    document.getElementById('dashboard').classList.remove('hidden');
 
-staffPIN='';
-currentPage='';
+  } else {
 
-sessionStorage.removeItem(SESSION_KEY);
+    sessionStorage.removeItem(SESSION_KEY);
 
-const frame=document.getElementById('appFrame');
-
-frame.onload=null;
-frame.onerror=null;
-frame.src='about:blank';
-
-document.getElementById('frameStatus').textContent='';
-
-document.getElementById('centerPin').value='';
-
-document.getElementById('dashboard').classList.add('hidden');
-
-document.getElementById('pagePanel').classList.add('hidden');
-
-document.getElementById('menuPanel').classList.remove('hidden');
-
-document.getElementById('loginPanel').classList.remove('hidden');
-
-document.querySelectorAll('.menu button').forEach(btn=>{
-
-btn.classList.remove('active');
-
-});
-
-showMessage('loginMessage','');
-
-}
-
-/* =================================
-   ENTER KEY
-================================= */
-
-document.getElementById('centerPin').addEventListener('keydown',e=>{
-
-if(e.key==='Enter')loginCenter();
-
-});
-
-/* =================================
-   AUTO RESTORE SESSION
-================================= */
-
-(function restoreSession(){
-
-const savedPIN=sessionStorage.getItem(SESSION_KEY);
-
-if(savedPIN===ALLOWED_STAFF_PIN){
-
-staffPIN=ALLOWED_STAFF_PIN;
-
-document.getElementById('loginPanel').classList.add('hidden');
-
-document.getElementById('dashboard').classList.remove('hidden');
-
-}
+  }
 
 })();
+
 
 console.log('HANA CAM STAFF CENTER READY');
 
