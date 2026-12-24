@@ -4,63 +4,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123d32">
-<title>NICHA CRM | จัดการสมาชิก</title>
+<meta name="theme-color" content="#173f35">
+<title>HANA CAM | จัดการสมาชิก</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
-  margin:0;padding:20px;background:#f1f7f2;
-  color:#244333;font-family:Arial,sans-serif;
+  margin:0;
+  padding:20px;
+  background:#f5f1e8;
+  color:#35483b;
+  font-family:Arial,sans-serif;
 }
+
 .container{max-width:1100px;margin:auto}
+
 .header{
-  background:#123d32;color:white;padding:22px;
-  border-radius:16px;margin-bottom:18px;
+  background:#173f35;
+  color:#fff;
+  padding:22px;
+  border-radius:16px;
+  margin-bottom:18px;
+  box-shadow:0 4px 14px #173f3518;
 }
+
 .header h2{margin:0 0 8px}
+
 .card{
-  background:white;padding:18px;border-radius:14px;
-  margin-bottom:15px;box-shadow:0 2px 10px #0000000b;
+  background:#fff;
+  padding:18px;
+  border-radius:14px;
+  margin-bottom:15px;
+  box-shadow:0 2px 10px #0000000b;
 }
+
 input{
-  width:100%;padding:13px;border:1px solid #ccd9cf;
-  border-radius:9px;font-size:15px;
+  width:100%;
+  padding:13px;
+  border:1px solid #d8d0bf;
+  border-radius:9px;
+  font-size:15px;
+  outline:none;
 }
+
+input:focus{border-color:#b69a63}
+
 button{
-  border:0;padding:10px 14px;border-radius:8px;
-  cursor:pointer;font-weight:bold;
+  border:0;
+  padding:10px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
 }
-.refresh{background:#28734b;color:white}
-.disable{background:#ffe5e5;color:#a32626}
-.enable{background:#dff5e5;color:#176b38}
-table{width:100%;border-collapse:collapse;min-width:950px}
+
+.refresh{background:#173f35;color:white}
+.disable{background:#f8e5df;color:#a33b2b}
+.enable{background:#e6f1e7;color:#27643c}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:950px;
+}
+
 th,td{
-  padding:12px 9px;border-bottom:1px solid #e5ece6;
-  text-align:left;font-size:14px;
+  padding:12px 9px;
+  border-bottom:1px solid #eee9df;
+  text-align:left;
+  font-size:14px;
 }
-th{background:#edf5ee}
+
+th{
+  background:#f3f0e7;
+  color:#35483b;
+}
+
 .table-wrap{overflow-x:auto}
+
 .status{
-  padding:5px 9px;border-radius:20px;
-  font-size:12px;font-weight:bold;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
 }
-.active{background:#dcf5e3;color:#176b38}
-.inactive{background:#ffe1e1;color:#a32626}
+
+.active{background:#e4f1e5;color:#27643c}
+.inactive{background:#f8e5df;color:#a33b2b}
+
 .visit-count{
-  display:inline-block;min-width:42px;text-align:center;
-  padding:6px 10px;border-radius:20px;
-  background:#edf5ee;color:#176b38;font-weight:bold;
+  display:inline-block;
+  min-width:42px;
+  text-align:center;
+  padding:6px 10px;
+  border-radius:20px;
+  background:#f3f0e7;
+  color:#876b3e;
+  font-weight:bold;
 }
+
 .summary{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
 }
-.summary div{background:#edf5ee;padding:15px;border-radius:10px}
-.summary strong{display:block;font-size:23px;margin-top:5px}
-#message{margin:12px 0;color:#28734b}
+
+.summary div{
+  background:#f3f0e7;
+  padding:15px;
+  border-radius:10px;
+}
+
+.summary strong{
+  display:block;
+  font-size:23px;
+  margin-top:5px;
+  color:#173f35;
+}
+
+#message{
+  margin:12px 0;
+  color:#876b3e;
+}
+
 @media(max-width:600px){
   body{padding:10px}
   .summary{grid-template-columns:1fr}
+  .header{padding:18px}
 }
 </style>
 </head>
@@ -69,22 +139,41 @@ th{background:#edf5ee}
 <div class="container">
 
 <div class="header">
-  <h2>NICHA CRM</h2>
+  <h2>HANA CAM</h2>
   <div>ระบบจัดการข้อมูลสมาชิก</div>
 </div>
 
 <div class="card">
   <div class="summary">
-    <div>สมาชิกทั้งหมด<strong id="total">0</strong></div>
-    <div>เปิดใช้งาน<strong id="activeTotal">0</strong></div>
-    <div>ปิดใช้งาน<strong id="inactiveTotal">0</strong></div>
+    <div>
+      สมาชิกทั้งหมด
+      <strong id="total">0</strong>
+    </div>
+
+    <div>
+      เปิดใช้งาน
+      <strong id="activeTotal">0</strong>
+    </div>
+
+    <div>
+      ปิดใช้งาน
+      <strong id="inactiveTotal">0</strong>
+    </div>
   </div>
 </div>
 
 <div class="card">
-  <input id="search" placeholder="ค้นหาชื่อ เบอร์โทร หรือ LINE User ID">
+  <input
+    id="search"
+    placeholder="ค้นหาชื่อ เบอร์โทร หรือ LINE User ID"
+  >
+
   <br><br>
-  <button class="refresh" onclick="loadMembers()">รีเฟรชข้อมูล</button>
+
+  <button class="refresh" onclick="loadMembers()">
+    รีเฟรชข้อมูล
+  </button>
+
   <div id="message">กำลังเตรียมระบบ...</div>
 </div>
 
@@ -104,8 +193,11 @@ th{background:#edf5ee}
           <th>จัดการ</th>
         </tr>
       </thead>
+
       <tbody id="memberList">
-        <tr><td colspan="9">กำลังโหลดข้อมูล...</td></tr>
+        <tr>
+          <td colspan="9">กำลังโหลดข้อมูล...</td>
+        </tr>
       </tbody>
     </table>
   </div>
@@ -114,16 +206,23 @@ th{background:#edf5ee}
 </div>
 
 <script>
+/* HANA CAM DATABASE API */
 const API_URL =
-'https://script.google.com/macros/s/AKfycbyTicniXNgmKtRavQPXdaJa8FWU05-_alup6V4A6Ikm5B1rxMDs8Bv4cj5G6ywPt0Pu0Q/exec';
+'https://script.google.com/macros/s/AKfycbyFcAVgLlGGvEdU_skfvqCDoBoPt-U8Je0cAl11HIYMhpXtpqnyKvVyMeFlfsxCfiQg/exec';
+
+/*
+ * ใช้ Session PIN เดิมของ Staff Center
+ * เพื่อให้ระบบพนักงานที่มีอยู่ทำงานร่วมกันได้
+ */
+const SESSION_KEY = 'NICHA_STAFF_PIN';
 
 let members = [];
 
 function getPIN(){
-  return sessionStorage.getItem('NICHA_STAFF_PIN') || '';
+  return sessionStorage.getItem(SESSION_KEY) || '';
 }
 
-async function api(action, params={}){
+async function api(action, params = {}){
   const pin = getPIN();
 
   if(!pin){
@@ -142,11 +241,15 @@ async function api(action, params={}){
     })
   });
 
+  if(!response.ok){
+    throw new Error('ไม่สามารถเชื่อมต่อฐานข้อมูล HANA CAM ได้');
+  }
+
   return await response.json();
 }
 
 function showMessage(text){
-  document.getElementById('message').textContent=text;
+  document.getElementById('message').textContent = text;
 }
 
 async function loadMembers(){
@@ -156,66 +259,97 @@ async function loadMembers(){
     const result = await api('getAllMembersAdmin');
 
     if(!result || result.success === false){
-      throw new Error(result?.message || 'ไม่สามารถโหลดข้อมูลได้');
+      throw new Error(
+        result?.message || 'ไม่สามารถโหลดข้อมูลได้'
+      );
     }
 
     members = result.members || result.data || [];
 
     renderMembers();
-    showMessage('โหลดข้อมูลเรียบร้อย');
+    showMessage('โหลดข้อมูลสมาชิก HANA CAM เรียบร้อย');
 
   }catch(error){
     showMessage(error.message);
+
     document.getElementById('memberList').innerHTML =
-      '<tr><td colspan="9">'+escapeHTML(error.message)+'</td></tr>';
+      '<tr><td colspan="9">' +
+      escapeHTML(error.message) +
+      '</td></tr>';
   }
 }
 
 function renderMembers(){
   const keyword =
-    document.getElementById('search').value.toLowerCase().trim();
+    document.getElementById('search').value
+      .toLowerCase()
+      .trim();
 
   const filtered = members.filter(m=>{
     const text = [
-      m.name,m.phone,m.lineUserId
+      m.name,
+      m.phone,
+      m.lineUserId
     ].join(' ').toLowerCase();
 
     return text.includes(keyword);
   });
 
   const active = members.filter(m=>isActive(m)).length;
-  const inactive = members.length-active;
+  const inactive = members.length - active;
 
-  document.getElementById('total').textContent=members.length;
-  document.getElementById('activeTotal').textContent=active;
-  document.getElementById('inactiveTotal').textContent=inactive;
+  document.getElementById('total').textContent =
+    members.length.toLocaleString('th-TH');
 
-  const tbody=document.getElementById('memberList');
+  document.getElementById('activeTotal').textContent =
+    active.toLocaleString('th-TH');
+
+  document.getElementById('inactiveTotal').textContent =
+    inactive.toLocaleString('th-TH');
+
+  const tbody = document.getElementById('memberList');
 
   if(!filtered.length){
-    tbody.innerHTML='<tr><td colspan="9">ไม่พบข้อมูลสมาชิก</td></tr>';
+    tbody.innerHTML =
+      '<tr><td colspan="9">ไม่พบข้อมูลสมาชิก</td></tr>';
     return;
   }
 
-  tbody.innerHTML=filtered.map((m,index)=>{
-    const enabled=isActive(m);
-    const lineId=m.lineUserId || m.lineUserID || '';
-    const visitCount=Math.max(0,Number(m.visitCount)||0);
+  tbody.innerHTML = filtered.map((m,index)=>{
+    const enabled = isActive(m);
+    const lineId = m.lineUserId || m.lineUserID || '';
+    const visitCount = Math.max(0,Number(m.visitCount)||0);
 
     return `
       <tr>
         <td>${index+1}</td>
+
         <td>${escapeHTML(m.name || '-')}</td>
-        <td><span class="visit-count">${visitCount.toLocaleString('th-TH')} ครั้ง</span></td>
+
+        <td>
+          <span class="visit-count">
+            ${visitCount.toLocaleString('th-TH')} ครั้ง
+          </span>
+        </td>
+
         <td>${escapeHTML(m.phone || '-')}</td>
-        <td>${Number(m.remainingPoints || 0).toLocaleString()}</td>
-        <td>${Number(m.lifetimePoints || 0).toLocaleString()}</td>
+
+        <td>
+          ${Number(m.remainingPoints || 0).toLocaleString('th-TH')}
+        </td>
+
+        <td>
+          ${Number(m.lifetimePoints || 0).toLocaleString('th-TH')}
+        </td>
+
         <td>${escapeHTML(m.level || '-')}</td>
+
         <td>
           <span class="status ${enabled?'active':'inactive'}">
             ${enabled?'เปิดใช้งาน':'ปิดใช้งาน'}
           </span>
         </td>
+
         <td>
           <button
             class="${enabled?'disable':'enable'}"
@@ -229,41 +363,53 @@ function renderMembers(){
 }
 
 function isActive(m){
-  const status=String(m.status || m.memberStatus || 'เปิดใช้งาน')
-    .toLowerCase();
+  const status = String(
+    m.status || m.memberStatus || 'เปิดใช้งาน'
+  ).trim().toLowerCase();
 
-  return !['ปิดใช้งาน','ปิด','inactive','disabled','false','0']
-    .includes(status);
+  return ![
+    'ปิดใช้งาน',
+    'ปิด',
+    'inactive',
+    'disabled',
+    'false',
+    '0'
+  ].includes(status);
 }
 
 async function changeStatus(encodedId, currentlyActive){
-  const lineUserId=decodeURIComponent(encodedId);
+  const lineUserId = decodeURIComponent(encodedId);
 
   if(!lineUserId){
     alert('ไม่พบ LINE User ID ของสมาชิก');
     return;
   }
 
-  const actionText=currentlyActive?'ปิดใช้งาน':'เปิดใช้งาน';
+  const actionText = currentlyActive
+    ? 'ปิดใช้งาน'
+    : 'เปิดใช้งาน';
 
   if(!confirm('ยืนยัน'+actionText+'สมาชิกคนนี้หรือไม่?')){
     return;
   }
 
-  showMessage('กำลังบันทึกสถานะ...');
+  showMessage('กำลังบันทึกสถานะสมาชิก...');
 
   try{
-    const result=await api('setMemberStatus',{
+    const result = await api('setMemberStatus',{
       lineUserId:lineUserId,
       status:currentlyActive?'ปิดใช้งาน':'เปิดใช้งาน',
       active:!currentlyActive
     });
 
-    if(result && result.success===false){
-      throw new Error(result.message || 'บันทึกไม่สำเร็จ');
+    if(!result || result.success === false){
+      throw new Error(
+        result?.message || 'บันทึกสถานะไม่สำเร็จ'
+      );
     }
 
-    alert('บันทึกสถานะเรียบร้อย');
+    alert('บันทึกสถานะสมาชิกเรียบร้อย');
+
     await loadMembers();
 
   }catch(error){
