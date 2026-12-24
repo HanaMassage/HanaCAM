@@ -4,148 +4,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F8F5EF">
+<meta name="theme-color" content="#414936">
 <title>HANA CAM | คอร์สสมาชิก & โปรโมชั่น</title>
 
 <style>
 *{box-sizing:border-box}
-:root{
---cream:#F8F5EF;
---white:#FFFEFC;
---gold:#B49A70;
---gold2:#D8C6A8;
---ink:#39372F;
---brown:#746B59;
---muted:#9A9183;
---line:#E5DACA;
---danger:#A83D32;
-}
-body{
-margin:0;
-background:var(--cream);
-color:var(--ink);
-font-family:Arial,"Noto Sans Thai",sans-serif
-}
+body{margin:0;background:#f5f3eb;color:#303829;font-family:Arial,sans-serif}
 .wrap{max-width:1000px;margin:auto;padding:16px}
-.head{
-padding:24px;
-background:linear-gradient(135deg,#EDE5D8,#D8C6A8);
-color:var(--ink);
-border:1px solid var(--gold2);
-border-radius:18px;
-margin-bottom:16px
-}
-.head h1{
-margin:0 0 7px;
-font:bold 25px Georgia,serif;
-letter-spacing:2px;
-color:#746044
-}
-.head p{margin:0;color:#746B59;font-size:13px}
-.card{
-background:var(--white);
-border:1px solid var(--line);
-border-radius:16px;
-padding:18px;
-margin-bottom:15px;
-box-shadow:0 4px 15px #343a2508
-}
-h2{font-size:18px;margin:0 0 14px;color:var(--brown)}
-.grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px
-}
+.head{padding:22px;background:linear-gradient(135deg,#414936,#687054);color:#fff;border-radius:18px;margin-bottom:16px}
+.head h1{margin:0 0 7px;font-size:24px}
+.head p{margin:0;color:#e6e7dc;font-size:13px}
+.card{background:#fff;border:1px solid #e8e4d8;border-radius:16px;padding:18px;margin-bottom:15px;box-shadow:0 4px 15px #343a2510}
+h2{font-size:18px;margin:0 0 14px;color:#414936}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .field{margin-bottom:12px}
-.field label{
-display:block;
-font-size:13px;
-margin-bottom:6px;
-color:var(--brown)
-}
-.field input,.field textarea,.field select{
-width:100%;
-padding:12px;
-border:1px solid var(--line);
-border-radius:10px;
-font:inherit;
-background:#fff;
-color:var(--ink)
-}
-.field input:focus,.field textarea:focus,.field select:focus{
-outline:none;
-border-color:var(--gold)
-}
+.field label{display:block;font-size:13px;margin-bottom:6px;color:#62664c}
+.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #dddccf;border-radius:10px;font:inherit;background:#fff;color:#303829}
 .field textarea{min-height:85px;resize:vertical}
 .full{grid-column:1/-1}
 .buttons{display:flex;gap:8px;flex-wrap:wrap}
-.btn{
-border:0;
-border-radius:10px;
-padding:12px 15px;
-background:var(--gold);
-color:white;
-font-weight:bold;
-cursor:pointer
-}
-.btn.light{
-background:#F0E9DD;
-color:var(--brown);
-border:1px solid var(--line)
-}
-.btn.danger{background:var(--danger)}
+.btn{border:0;border-radius:10px;padding:12px 15px;background:#414936;color:#fff;font-weight:bold;cursor:pointer}
+.btn.light{background:#e9ecdf;color:#414936}
+.btn.danger{background:#a83d32}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.status{
-margin-top:12px;
-padding:12px;
-border-radius:10px;
-background:#F0F3EA;
-color:#526448;
-white-space:pre-wrap;
-font-size:13px
-}
+.status{margin-top:12px;padding:12px;border-radius:10px;background:#edf3e9;color:#414936;white-space:pre-wrap;overflow-wrap:anywhere}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
-.tab{flex:1;background:#F0E9DD;color:var(--brown)}
-.tab.active{background:var(--gold);color:white}
+.tab{flex:1;background:#e9ecdf;color:#414936}
+.tab.active{background:#414936;color:#fff}
 .list{display:grid;gap:10px}
-.item{
-border:1px solid var(--line);
-border-radius:12px;
-padding:14px;
-display:flex;
-gap:12px;
-align-items:flex-start;
-background:#FFFEFC
-}
-.item img{
-width:76px;
-height:76px;
-object-fit:cover;
-border-radius:9px;
-border:1px solid var(--line)
-}
+.item{border:1px solid #e7e5da;border-radius:12px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.item img{width:76px;height:76px;object-fit:cover;border-radius:9px}
 .item-info{flex:1;min-width:0}
-.item-info strong{display:block;margin-bottom:5px;color:var(--brown)}
-.muted{font-size:12px;color:var(--muted);line-height:1.6}
+.item-info strong{display:block;margin-bottom:5px}
+.muted{font-size:12px;color:#777b62;line-height:1.5}
 .item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.small{font-size:12px;color:var(--muted);line-height:1.6}
+.small{font-size:12px;color:#777b62;line-height:1.5}
 .hidden{display:none!important}
-.image-preview{
-display:block;
-width:180px;
-max-height:180px;
-object-fit:cover;
-border-radius:12px;
-border:1px solid var(--line);
-margin-top:10px
-}
-.upload-note{margin-top:7px;font-size:12px;color:var(--muted);line-height:1.5}
+.image-preview{display:block;width:180px;max-height:180px;object-fit:cover;border-radius:12px;border:1px solid #ddd;margin-top:10px}
+.upload-note{margin-top:7px;font-size:12px;color:#777b62;line-height:1.5}
+.loading{padding:15px;text-align:center;color:#777b62}
 @media(max-width:600px){
-.grid{grid-template-columns:1fr}
-.wrap{padding:10px}
-.item{gap:9px}
-.item img{width:62px;height:62px}
-.head h1{font-size:22px}
+ .grid{grid-template-columns:1fr}
+ .wrap{padding:10px}
+ .item{gap:9px}
+ .item img{width:62px;height:62px}
+ .head h1{font-size:21px}
 }
 </style>
 </head>
@@ -153,540 +56,780 @@ margin-top:10px
 <body>
 <div class="wrap">
 
-<div class="head">
-<h1>HANA CAM</h1>
-<p>จัดการคอร์สพิเศษเฉพาะสมาชิก · โปรโมชั่นสำหรับสมาชิก</p>
-</div>
+  <div class="head">
+    <h1>HANA CAM</h1>
+    <p>จัดการคอร์สพิเศษเฉพาะสมาชิก · โปรโมชั่นสำหรับคุณ</p>
+  </div>
 
-<section class="card">
+  <section class="card">
+    <h2>รายการคอร์สและโปรโมชั่น</h2>
 
-<h2>รายการคอร์สและโปรโมชั่น</h2>
+    <div class="tabs">
+      <button class="btn tab active" id="tabCourse" onclick="setType('course')">คอร์สสมาชิก</button>
+      <button class="btn tab" id="tabPromotion" onclick="setType('promotion')">โปรโมชั่น</button>
+    </div>
 
-<div class="tabs">
-<button class="btn tab active" id="tabCourse" onclick="setType('course')">คอร์สสมาชิก</button>
-<button class="btn tab" id="tabPromotion" onclick="setType('promotion')">โปรโมชั่น</button>
-</div>
+    <div id="formTitle" class="small" style="margin-bottom:10px">
+      เพิ่มคอร์สพิเศษสำหรับสมาชิก
+    </div>
 
-<div id="formTitle" class="small" style="margin-bottom:10px">
-เพิ่มคอร์สพิเศษสำหรับสมาชิก
-</div>
+    <input type="hidden" id="itemId">
 
-<input type="hidden" id="itemId">
+    <div class="grid">
+      <div class="field">
+        <label>ชื่อรายการ *</label>
+        <input id="title" maxlength="150" placeholder="ชื่อคอร์ส / โปรโมชั่น">
+      </div>
 
-<div class="grid">
+      <div class="field">
+        <label>สถานะ</label>
+        <select id="status">
+          <option value="ใช้งาน">แสดงให้สมาชิกเห็น</option>
+          <option value="ซ่อน">ซ่อนจากสมาชิก</option>
+        </select>
+      </div>
 
-<div class="field">
-<label>ชื่อรายการ *</label>
-<input id="title" maxlength="150" placeholder="ชื่อคอร์ส / โปรโมชั่น">
-</div>
+      <div class="field">
+        <label>ระยะเวลา (คอร์สเท่านั้น)</label>
+        <input id="duration" placeholder="เช่น 60 นาที">
+      </div>
 
-<div class="field">
-<label>สถานะ</label>
-<select id="status">
-<option value="ใช้งาน">แสดงให้สมาชิกเห็น</option>
-<option value="ซ่อน">ซ่อนจากสมาชิก</option>
-</select>
-</div>
+      <div class="field">
+        <label>ราคา (บาท)</label>
+        <input id="price" type="number" min="0" step="1" placeholder="เช่น 590">
+      </div>
 
-<div class="field">
-<label>ระยะเวลา (คอร์สเท่านั้น)</label>
-<input id="duration" placeholder="เช่น 60 นาที">
-</div>
+      <div class="field full">
+        <label>รายละเอียด</label>
+        <textarea id="description" maxlength="1500" placeholder="รายละเอียดและเงื่อนไข"></textarea>
+      </div>
 
-<div class="field">
-<label>ราคา (บาท)</label>
-<input id="price" type="number" min="0" step="1" placeholder="เช่น 590">
-</div>
+      <div class="field full">
+        <label>รูปภาพรายการ</label>
+        <input type="file" id="imageFile" accept="image/jpeg,image/png,image/webp,image/gif">
 
-<div class="field full">
-<label>รายละเอียด</label>
-<textarea id="description" maxlength="1500" placeholder="รายละเอียดและเงื่อนไข"></textarea>
-</div>
+        <div class="buttons" style="margin-top:8px">
+          <button type="button" class="btn light" id="uploadBtn" onclick="uploadImage()">อัปโหลดรูปภาพ</button>
+        </div>
 
-<div class="field full">
-<label>รูปภาพรายการ</label>
-<input type="file" id="imageFile" accept="image/jpeg,image/png,image/webp,image/gif">
+        <img id="imagePreview" class="image-preview hidden" alt="ตัวอย่างรูปภาพ">
 
-<div class="buttons" style="margin-top:8px">
-<button type="button" class="btn light" id="uploadBtn" onclick="uploadImage()">อัปโหลดรูปภาพ</button>
-</div>
+        <div class="upload-note" id="imageMessage">
+          เลือกรูปจากเครื่อง แล้วกดอัปโหลด รูปจะถูกจัดเก็บใน Google Drive
+        </div>
 
-<img id="imagePreview" class="image-preview hidden" alt="ตัวอย่างรูปภาพ">
+        <input type="hidden" id="image">
+      </div>
 
-<div class="upload-note" id="imageMessage">
-เลือกรูปจากเครื่อง แล้วกดอัปโหลด รูปจะถูกจัดเก็บใน Google Drive
-</div>
+      <div class="field">
+        <label>วันเริ่มต้น (ไม่บังคับ)</label>
+        <input id="startDate" type="date">
+      </div>
 
-<input type="hidden" id="image">
-</div>
+      <div class="field">
+        <label>วันสิ้นสุด (ไม่บังคับ)</label>
+        <input id="endDate" type="date">
+      </div>
 
-<div class="field">
-<label>วันเริ่มต้น (ไม่บังคับ)</label>
-<input id="startDate" type="date">
-</div>
+      <div class="field">
+        <label>ลำดับการแสดง</label>
+        <input id="order" type="number" step="1" value="0">
+      </div>
+    </div>
 
-<div class="field">
-<label>วันสิ้นสุด (ไม่บังคับ)</label>
-<input id="endDate" type="date">
-</div>
+    <div class="buttons">
+      <button class="btn" id="saveBtn" onclick="saveItem()">บันทึกรายการ</button>
+      <button class="btn light" onclick="resetForm()">ล้างฟอร์ม</button>
+      <button class="btn light" onclick="loadItems()">รีเฟรช</button>
+    </div>
 
-<div class="field">
-<label>ลำดับการแสดง</label>
-<input id="order" type="number" step="1" value="0">
-</div>
+    <div id="statusBox" class="status hidden"></div>
+  </section>
 
-</div>
+  <section class="card">
+    <h2 id="listTitle">คอร์สสมาชิกที่จัดการอยู่</h2>
+    <div id="itemsList" class="list">
+      <div class="small">กำลังเตรียมโหลดรายการ...</div>
+    </div>
+  </section>
 
-<div class="buttons">
-<button class="btn" id="saveBtn" onclick="saveItem()">บันทึกรายการ</button>
-<button class="btn light" onclick="resetForm()">ล้างฟอร์ม</button>
-<button class="btn light" onclick="loadItems()">รีเฟรช</button>
-</div>
-
-<div id="statusBox" class="status hidden"></div>
-
-</section>
-
-<section class="card">
-<h2 id="listTitle">คอร์สสมาชิกที่จัดการอยู่</h2>
-<div id="itemsList" class="list">
-<div class="small">กำลังโหลดรายการ...</div>
-</div>
-</section>
-
-<p class="small">HANA CAM MEMBER MANAGEMENT</p>
+  <p class="small">
+    ข้อมูลหน้านี้จัดเก็บในชีต MemberOffers แยกจากระบบแต้ม คูปอง และของรางวัลเดิม
+  </p>
 
 </div>
 
 <script>
+/* =====================================================
+   HANA CAM CONFIGURATION
+===================================================== */
 
-// ====================================
-// HANA CAM DATABASE API
-// ====================================
-
+// API ของ HANA CAM
 const API_URL =
 'https://script.google.com/macros/s/AKfycbyFcAVgLlGGvEdU_skfvqCDoBoPt-U8Je0cAl11HIYMhpXtpqnyKvVyMeFlfsxCfiQg/exec';
 
-// ใช้ Session Key เดียวกับ HANA CAM Staff Center
+// ใช้ Session PIN ตัวเดียวกับ Staff Center ของ HANA CAM
 const STAFF_SESSION_KEY = 'HANA_CAM_STAFF_PIN';
 
 let staffPIN = sessionStorage.getItem(STAFF_SESSION_KEY) || '';
 let currentType = 'course';
 let allItems = [];
+let isLoading = false;
 
 
-// ====================================
-// ตรวจสอบ SESSION
-// ====================================
+/* =====================================================
+   ตรวจสอบ PIN พนักงาน
+===================================================== */
 
 function checkStaffSession(){
+  staffPIN = sessionStorage.getItem(STAFF_SESSION_KEY) || '';
 
-staffPIN = sessionStorage.getItem(STAFF_SESSION_KEY) || '';
+  if(!staffPIN){
+    showStatus(
+      'ไม่พบ PIN พนักงาน HANA CAM\nกรุณากลับไปเข้าสู่ระบบที่ Staff Center แล้วเปิดหน้านี้ใหม่',
+      true
+    );
 
-if(!/^\d{6}$/.test(staffPIN)){
+    document.getElementById('itemsList').innerHTML =
+      '<div class="small">กรุณาเข้าสู่ระบบผ่าน Staff Center ก่อนใช้งาน</div>';
 
-staffPIN = '';
+    return false;
+  }
 
-showStatus(
-'ไม่พบ PIN พนักงาน HANA CAM กรุณากลับไปเข้าสู่ระบบผ่าน Staff Center ก่อนเปิดหน้านี้',
-true
-);
-
-document.getElementById('itemsList').innerHTML =
-'<div class="small">กรุณาเข้าสู่ระบบผ่าน HANA CAM Staff Center ก่อนใช้งาน</div>';
-
-return false;
-
-}
-
-return true;
-
+  return true;
 }
 
 
-// ====================================
-// API
-// ====================================
+/* =====================================================
+   API REQUEST
+   กำหนดเวลาสูงสุด 20 วินาที ป้องกันหน้าค้าง
+===================================================== */
 
-async function api(action,params={}){
+async function api(action, params = {}){
+  if(!checkStaffSession()){
+    throw new Error('ไม่พบ PIN พนักงาน HANA CAM');
+  }
 
-if(!checkStaffSession()){
-throw new Error('ไม่พบ PIN พนักงาน กรุณาเข้าสู่ระบบผ่าน HANA CAM Staff Center');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+
+  try{
+    const response = await fetch(API_URL,{
+      method:'POST',
+      headers:{
+        'Content-Type':'text/plain;charset=utf-8'
+      },
+      body:JSON.stringify({
+        action:action,
+        pin:staffPIN,
+        ...params
+      }),
+      signal:controller.signal
+    });
+
+    const responseText = await response.text();
+
+    if(!response.ok){
+      throw new Error('เซิร์ฟเวอร์ตอบกลับ HTTP ' + response.status);
+    }
+
+    let result;
+
+    try{
+      result = JSON.parse(responseText);
+    }catch(parseError){
+      throw new Error(
+        'API HANA CAM ส่งข้อมูลกลับมาไม่ใช่ JSON\n' +
+        responseText.substring(0,300)
+      );
+    }
+
+    return result;
+
+  }catch(error){
+
+    if(error.name === 'AbortError'){
+      throw new Error(
+        'เชื่อมต่อ API เกิน 20 วินาที\n' +
+        'กรุณาตรวจสอบการเผยแพร่ Apps Script และการเชื่อมต่อฐานข้อมูล HANA CAM'
+      );
+    }
+
+    if(error instanceof TypeError){
+      throw new Error(
+        'เชื่อมต่อ API HANA CAM ไม่สำเร็จ\n' +
+        'กรุณาตรวจสอบ URL API และสิทธิ์การเข้าถึง Web App'
+      );
+    }
+
+    throw error;
+
+  }finally{
+    clearTimeout(timeout);
+  }
 }
 
-const res = await fetch(API_URL,{
-method:'POST',
-headers:{
-'Content-Type':'text/plain;charset=utf-8'
-},
-body:JSON.stringify({
-action,
-pin:staffPIN,
-...params
-})
-});
 
-if(!res.ok){
-throw new Error('เชื่อมต่อ HANA CAM DATABASE ไม่สำเร็จ');
-}
-
-return await res.json();
-
-}
-
-
-// ====================================
-// IMAGE URL
-// ====================================
+/* =====================================================
+   IMAGE URL
+===================================================== */
 
 function memberOfferImagePreviewUrl(value){
+  const raw = String(value || '').trim();
 
-const raw = String(value || '').trim();
+  if(!raw) return '';
 
-if(!raw)return '';
+  const match = raw.match(
+    /(?:drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=|thumbnail\?id=))([A-Za-z0-9_-]+)/
+  );
 
-const m = raw.match(
-/(?:drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=|thumbnail\?id=))([A-Za-z0-9_-]+)/
-);
-
-return m && m[1]
-? 'https://drive.google.com/thumbnail?id='+encodeURIComponent(m[1])+'&sz=w900'
-: raw;
-
+  return match && match[1]
+    ? 'https://drive.google.com/thumbnail?id=' +
+      encodeURIComponent(match[1]) + '&sz=w900'
+    : raw;
 }
 
 
-// ====================================
-// STATUS
-// ====================================
+/* =====================================================
+   STATUS MESSAGE
+===================================================== */
 
-function showStatus(msg,isError=false){
+function showStatus(message,isError=false){
+  const element = document.getElementById('statusBox');
 
-const el = document.getElementById('statusBox');
+  element.textContent = message;
+  element.classList.remove('hidden');
 
-el.textContent = msg;
-el.classList.remove('hidden');
-
-el.style.background = isError ? '#FFF0EF' : '#F0F3EA';
-el.style.color = isError ? '#A83232' : '#526448';
-
+  element.style.background = isError ? '#fff0ef' : '#edf3e9';
+  element.style.color = isError ? '#a83232' : '#414936';
 }
 
 
-// ====================================
-// TYPE
-// ====================================
+/* =====================================================
+   SWITCH TAB
+===================================================== */
 
 function setType(type){
+  currentType = type;
 
-currentType = type;
+  document.getElementById('tabCourse')
+    .classList.toggle('active',type === 'course');
 
-document.getElementById('tabCourse')
-.classList.toggle('active',type==='course');
+  document.getElementById('tabPromotion')
+    .classList.toggle('active',type === 'promotion');
 
-document.getElementById('tabPromotion')
-.classList.toggle('active',type==='promotion');
+  document.getElementById('formTitle').textContent =
+    type === 'course'
+      ? 'เพิ่มคอร์สพิเศษสำหรับสมาชิก'
+      : 'เพิ่มโปรโมชั่นสำหรับคุณ';
 
-document.getElementById('formTitle').textContent =
-type==='course'
-? 'เพิ่มคอร์สพิเศษสำหรับสมาชิก'
-: 'เพิ่มโปรโมชั่นสำหรับสมาชิก';
+  document.getElementById('listTitle').textContent =
+    type === 'course'
+      ? 'คอร์สสมาชิกที่จัดการอยู่'
+      : 'โปรโมชั่นที่จัดการอยู่';
 
-document.getElementById('listTitle').textContent =
-type==='course'
-? 'คอร์สสมาชิกที่จัดการอยู่'
-: 'โปรโมชั่นที่จัดการอยู่';
-
-resetForm();
-renderList();
-
+  renderList();
+  resetForm();
 }
 
 
-// ====================================
-// RESET
-// ====================================
+/* =====================================================
+   RESET FORM
+===================================================== */
 
 function resetForm(){
 
-[
-'itemId',
-'title',
-'duration',
-'price',
-'description',
-'image',
-'startDate',
-'endDate'
-].forEach(id=>{
-document.getElementById(id).value='';
-});
+  [
+    'itemId',
+    'title',
+    'duration',
+    'price',
+    'description',
+    'image',
+    'startDate',
+    'endDate'
+  ].forEach(id=>{
+    document.getElementById(id).value = '';
+  });
 
-document.getElementById('status').value='ใช้งาน';
-document.getElementById('order').value='0';
-document.getElementById('saveBtn').textContent='บันทึกรายการ';
-document.getElementById('imageFile').value='';
+  document.getElementById('status').value = 'ใช้งาน';
+  document.getElementById('order').value = '0';
 
-document.getElementById('imagePreview').src='';
-document.getElementById('imagePreview').classList.add('hidden');
+  document.getElementById('saveBtn').textContent = 'บันทึกรายการ';
 
-document.getElementById('imageMessage').textContent =
-'เลือกรูปจากเครื่อง แล้วกดอัปโหลด รูปจะถูกจัดเก็บใน Google Drive';
+  document.getElementById('imageFile').value = '';
 
+  const preview = document.getElementById('imagePreview');
+  preview.src = '';
+  preview.classList.add('hidden');
+
+  document.getElementById('imageMessage').textContent =
+    'เลือกรูปจากเครื่อง แล้วกดอัปโหลด รูปจะถูกจัดเก็บใน Google Drive';
 }
 
 
-// ====================================
-// LOAD
-// ====================================
+/* =====================================================
+   LOAD ITEMS
+===================================================== */
 
 async function loadItems(){
 
-if(!checkStaffSession())return;
+  if(isLoading) return;
 
-document.getElementById('itemsList').innerHTML =
-'<div class="small">กำลังโหลดรายการ...</div>';
+  if(!checkStaffSession()) return;
 
-try{
+  isLoading = true;
 
-const data = await api('getAllMemberOffers');
+  const list = document.getElementById('itemsList');
 
-if(!data.success){
-throw new Error(data.message || 'โหลดข้อมูลไม่สำเร็จ');
+  list.innerHTML =
+    '<div class="loading">กำลังเชื่อมต่อฐานข้อมูล HANA CAM...</div>';
+
+  try{
+
+    const data = await api('getAllMemberOffers');
+
+    if(!data || data.success !== true){
+      throw new Error(
+        data && data.message
+          ? data.message
+          : 'โหลดข้อมูลไม่สำเร็จ กรุณาตรวจสอบ API'
+      );
+    }
+
+    allItems = Array.isArray(data.offers) ? data.offers : [];
+
+    renderList();
+
+    document.getElementById('statusBox').classList.add('hidden');
+
+  }catch(error){
+
+    console.error('HANA CAM loadItems error:',error);
+
+    list.innerHTML = '';
+
+    const message = document.createElement('div');
+    message.className = 'small';
+    message.style.color = '#a83232';
+    message.textContent = error.message || 'เกิดข้อผิดพลาดในการโหลดรายการ';
+
+    list.appendChild(message);
+
+    showStatus(
+      'โหลดรายการไม่สำเร็จ\n' + (error.message || 'ไม่ทราบสาเหตุ'),
+      true
+    );
+
+  }finally{
+    isLoading = false;
+  }
 }
 
-allItems = data.offers || [];
 
-renderList();
-
-}catch(e){
-
-document.getElementById('itemsList').textContent=e.message;
-showStatus(e.message,true);
-
-}
-
-
-// ====================================
-// RENDER
-// ====================================
-
-}
+/* =====================================================
+   RENDER LIST
+===================================================== */
 
 function renderList(){
 
-const box = document.getElementById('itemsList');
+  const box = document.getElementById('itemsList');
 
-box.innerHTML='';
+  box.innerHTML = '';
 
-const items = allItems.filter(x=>x.type===currentType);
+  const items = allItems.filter(item =>
+    item.type === currentType
+  );
 
-if(!items.length){
+  if(!items.length){
+    box.innerHTML =
+      '<div class="small">ยังไม่มีรายการในหมวดนี้</div>';
+    return;
+  }
 
-box.innerHTML='<div class="small">ยังไม่มีรายการในหมวดนี้</div>';
+  items.forEach(item=>{
 
-return;
+    const row = document.createElement('div');
+    row.className = 'item';
 
+    if(item.image){
+
+      const img = document.createElement('img');
+
+      img.src = memberOfferImagePreviewUrl(item.image);
+      img.alt = '';
+      img.onerror = ()=>img.remove();
+
+      row.appendChild(img);
+    }
+
+    const info = document.createElement('div');
+    info.className = 'item-info';
+
+    const title = document.createElement('strong');
+    title.textContent = item.title || '';
+
+    const desc = document.createElement('div');
+    desc.className = 'muted';
+
+    desc.textContent = [
+      item.description,
+      item.duration,
+      item.price !== '' && item.price != null
+        ? 'ราคา ' + item.price + ' บาท'
+        : '',
+      item.status,
+      item.startDate ? 'เริ่ม ' + item.startDate : '',
+      item.endDate ? 'ถึง ' + item.endDate : ''
+    ].filter(Boolean).join(' · ');
+
+    info.append(title,desc);
+
+    const actions = document.createElement('div');
+    actions.className = 'item-actions';
+
+    const edit = document.createElement('button');
+    edit.className = 'btn light';
+    edit.textContent = 'แก้ไข';
+    edit.onclick = ()=>editItem(item);
+
+    const del = document.createElement('button');
+    del.className = 'btn danger';
+    del.textContent = 'ลบ';
+    del.onclick = ()=>deleteItem(item.id);
+
+    actions.append(edit,del);
+    info.appendChild(actions);
+
+    row.appendChild(info);
+    box.appendChild(row);
+
+  });
 }
 
-items.forEach(item=>{
 
-const row=document.createElement('div');
-row.className='item';
-
-if(item.image){
-
-const img=document.createElement('img');
-
-img.src=memberOfferImagePreviewUrl(item.image);
-img.alt='';
-img.onerror=()=>img.remove();
-
-row.appendChild(img);
-
-}
-
-const info=document.createElement('div');
-info.className='item-info';
-
-const title=document.createElement('strong');
-title.textContent=item.title;
-
-const desc=document.createElement('div');
-desc.className='muted';
-
-desc.textContent=[
-item.description,
-item.duration,
-item.price!==''?'ราคา '+item.price+' บาท':'',
-item.status,
-item.startDate?'เริ่ม '+item.startDate:'',
-item.endDate?'ถึง '+item.endDate:''
-].filter(Boolean).join(' · ');
-
-info.append(title,desc);
-
-const actions=document.createElement('div');
-actions.className='item-actions';
-
-const edit=document.createElement('button');
-edit.className='btn light';
-edit.textContent='แก้ไข';
-edit.onclick=()=>editItem(item);
-
-const del=document.createElement('button');
-del.className='btn danger';
-del.textContent='ลบ';
-del.onclick=()=>deleteItem(item.id);
-
-actions.append(edit,del);
-
-info.appendChild(actions);
-row.appendChild(info);
-box.appendChild(row);
-
-});
-
-}
-
-
-// ====================================
-// EDIT
-// ====================================
+/* =====================================================
+   EDIT ITEM
+===================================================== */
 
 function editItem(item){
 
-document.getElementById('itemId').value=item.id;
-document.getElementById('title').value=item.title||'';
-document.getElementById('duration').value=item.duration||'';
-document.getElementById('price').value=item.price||'';
-document.getElementById('description').value=item.description||'';
-document.getElementById('image').value=item.image||'';
-document.getElementById('startDate').value=item.startDate||'';
-document.getElementById('endDate').value=item.endDate||'';
-document.getElementById('status').value=item.status||'ใช้งาน';
-document.getElementById('order').value=item.order||0;
+  document.getElementById('itemId').value = item.id || '';
+  document.getElementById('title').value = item.title || '';
+  document.getElementById('duration').value = item.duration || '';
+  document.getElementById('price').value = item.price || '';
+  document.getElementById('description').value = item.description || '';
+  document.getElementById('image').value = item.image || '';
+  document.getElementById('startDate').value = item.startDate || '';
+  document.getElementById('endDate').value = item.endDate || '';
+  document.getElementById('status').value = item.status || 'ใช้งาน';
+  document.getElementById('order').value = item.order || 0;
 
-document.getElementById('saveBtn').textContent='บันทึกการแก้ไข';
-document.getElementById('imageFile').value='';
+  document.getElementById('saveBtn').textContent = 'บันทึกการแก้ไข';
 
-const preview=document.getElementById('imagePreview');
+  document.getElementById('imageFile').value = '';
 
-preview.src=memberOfferImagePreviewUrl(item.image)||'';
-preview.classList.toggle('hidden',!item.image);
+  const preview = document.getElementById('imagePreview');
 
-document.getElementById('imageMessage').textContent =
-item.image
-? 'มีรูปภาพที่บันทึกไว้แล้ว'
-: 'ยังไม่มีรูปภาพ';
+  preview.src = memberOfferImagePreviewUrl(item.image) || '';
+  preview.classList.toggle('hidden',!item.image);
 
-window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('imageMessage').textContent =
+    item.image ? 'มีรูปภาพที่บันทึกไว้แล้ว' : 'ยังไม่มีรูปภาพ';
 
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 
-// ====================================
-// IMAGE PREVIEW
-// ====================================
+/* =====================================================
+   IMAGE FILE PREVIEW
+===================================================== */
 
 document.getElementById('imageFile').addEventListener('change',function(){
 
-const file=this.files&&this.files[0];
+  const file = this.files && this.files[0];
 
-const preview=document.getElementById('imagePreview');
-const message=document.getElementById('imageMessage');
+  const preview = document.getElementById('imagePreview');
+  const message = document.getElementById('imageMessage');
 
-if(!file)return;
+  if(!file) return;
 
-const allowed=[
-'image/jpeg',
-'image/png',
-'image/webp',
-'image/gif'
-];
+  const allowed = [
+    'image/jpeg',
+    'image/png',
+    'image/webp',
+    'image/gif'
+  ];
 
-if(!allowed.includes(file.type)){
+  if(!allowed.includes(file.type)){
+    this.value = '';
+    message.textContent = 'รองรับเฉพาะ JPG, PNG, WEBP หรือ GIF';
+    showStatus('ชนิดไฟล์ไม่ถูกต้อง',true);
+    return;
+  }
 
-this.value='';
-message.textContent='รองรับเฉพาะ JPG, PNG, WEBP หรือ GIF';
+  if(file.size > 5 * 1024 * 1024){
+    this.value = '';
+    message.textContent = 'รูปภาพต้องมีขนาดไม่เกิน 5 MB';
+    showStatus('รูปภาพต้องมีขนาดไม่เกิน 5 MB',true);
+    return;
+  }
 
-showStatus('ชนิดไฟล์ไม่ถูกต้อง',true);
+  const reader = new FileReader();
 
-return;
+  reader.onload = function(event){
+    preview.src = event.target.result;
+    preview.classList.remove('hidden');
+    message.textContent = 'เลือกรูปแล้ว กรุณากดอัปโหลดรูปภาพ';
+  };
 
-}
+  reader.onerror = function(){
+    showStatus('อ่านไฟล์รูปภาพไม่สำเร็จ',true);
+  };
 
-if(file.size>5*1024*1024){
-
-this.value='';
-message.textContent='รูปภาพต้องมีขนาดไม่เกิน 5 MB';
-
-showStatus('รูปภาพต้องมีขนาดไม่เกิน 5 MB',true);
-
-return;
-
-}
-
-const reader=new FileReader();
-
-reader.onload=function(e){
-
-preview.src=e.target.result;
-preview.classList.remove('hidden');
-
-message.textContent='เลือกรูปแล้ว กรุณากดอัปโหลดรูปภาพ';
-
-};
-
-reader.onerror=function(){
-
-showStatus('อ่านไฟล์รูปภาพไม่สำเร็จ',true);
-
-};
-
-reader.readAsDataURL(file);
+  reader.readAsDataURL(file);
 
 });
 
 
-// ====================================
-// UPLOAD IMAGE
-// ====================================
+/* =====================================================
+   UPLOAD IMAGE
+===================================================== */
 
 async function uploadSelectedImage(){
 
-const input=document.getElementById('imageFile');
-const file=input.files&&input.files[0];
+  const input = document.getElementById('imageFile');
+  const file = input.files && input.files[0];
 
-if(!file)return document.getElementById('image').value;
+  if(!file){
+    return document.getElementById('image').value;
+  }
 
-if(!checkStaffSession()){
+  if(!checkStaffSession()){
+    throw new Error('ไม่พบ PIN พนักงาน HANA CAM');
+  }
 
-throw new Error('ไม่พบ PIN พนักงาน กรุณากลับ Staff Center แล้วเข้าสู่ระบบใหม่');
+  const allowed = [
+    'image/jpeg',
+    'image/png',
+    'image/webp',
+    'image/gif'
+  ];
 
+  if(!allowed.includes(file.type)){
+    throw new Error('รองรับเฉพาะ JPG, PNG, WEBP หรือ GIF');
+  }
+
+  if(file.size > 5 * 1024 * 1024){
+    throw new Error('รูปภาพต้องมีขนาดไม่เกิน 5 MB');
+  }
+
+  const dataUrl = await new Promise((resolve,reject)=>{
+
+    const reader = new FileReader();
+
+    reader.onload = ()=>resolve(reader.result);
+
+    reader.onerror = ()=>reject(
+      new Error('อ่านไฟล์รูปภาพไม่สำเร็จ')
+    );
+
+    reader.readAsDataURL(file);
+
+  });
+
+  const result = await api('uploadMemberOfferImage',{
+    dataUrl:dataUrl,
+    fileName:file.name
+  });
+
+  if(!result.success || !result.imageUrl){
+    throw new Error(result.message || 'อัปโหลดรูปไม่สำเร็จ');
+  }
+
+  document.getElementById('image').value = result.imageUrl;
+
+  input.value = '';
+
+  const preview = document.getElementById('imagePreview');
+
+  preview.src = memberOfferImagePreviewUrl(result.imageUrl);
+  preview.classList.remove('hidden');
+
+  document.getElementById('imageMessage').textContent =
+    'อัปโหลดรูปภาพเข้า Google Drive สำเร็จแล้ว';
+
+  return result.imageUrl;
 }
 
-const allowed=[
-'image/jpeg',
-'image/png',
-'image/webp',
-'image/gif'
-];
 
-if(!allowed.includes(file.type)){
+/* =====================================================
+   UPLOAD BUTTON
+===================================================== */
 
-throw new Error('รองรับเฉพาะ JPG, PNG, WEBP หรือ GIF');
+async function uploadImage(){
 
+  const btn = document.getElementById('uploadBtn');
+
+  btn.disabled = true;
+  btn.textContent = 'กำลังอัปโหลด...';
+
+  try{
+
+    const url = await uploadSelectedImage();
+
+    if(!url){
+      throw new Error('กรุณาเลือกรูปภาพก่อน');
+    }
+
+    showStatus(
+      'อัปโหลดรูปภาพสำเร็จแล้ว\nกดบันทึกรายการเพื่อเก็บ URL ลงฐานข้อมูล'
+    );
+
+  }catch(error){
+
+    showStatus(error.message,true);
+
+  }finally{
+
+    btn.disabled = false;
+    btn.textContent = 'อัปโหลดรูปภาพ';
+
+  }
 }
 
-if(file.size>5*1024*1024){
 
-throw new Error('รูปภาพต้องมีขนาดไม่เกิน 5 MB');
+/* =====================================================
+   SAVE ITEM
+===================================================== */
 
+async function saveItem(){
+
+  if(!checkStaffSession()) return;
+
+  const title = document.getElementById('title').value.trim();
+
+  if(!title){
+    showStatus('กรุณากรอกชื่อรายการ',true);
+    return;
+  }
+
+  const btn = document.getElementById('saveBtn');
+
+  btn.disabled = true;
+  btn.textContent = 'กำลังบันทึก...';
+
+  try{
+
+    const imageUrl = await uploadSelectedImage();
+
+    const params = {
+
+      id:document.getElementById('itemId').value,
+
+      type:currentType,
+
+      title:title,
+
+      duration:document.getElementById('duration').value,
+
+      price:document.getElementById('price').value,
+
+      description:document.getElementById('description').value,
+
+      image:imageUrl,
+
+      startDate:document.getElementById('startDate').value,
+
+      endDate:document.getElementById('endDate').value,
+
+      status:document.getElementById('status').value,
+
+      order:document.getElementById('order').value
+
+    };
+
+    const data = await api('saveMemberOffer',params);
+
+    if(!data.success){
+      throw new Error(data.message || 'บันทึกไม่สำเร็จ');
+    }
+
+    showStatus('บันทึกรายการลงฐานข้อมูล HANA CAM สำเร็จ');
+
+    resetForm();
+
+    await loadItems();
+
+  }catch(error){
+
+    showStatus(error.message,true);
+
+  }finally{
+
+    btn.disabled = false;
+    btn.textContent = 'บันทึกรายการ';
+
+  }
 }
 
-const dataUrl=await new Promise((resolve,reject)=>{
 
-const reader=new FileReader();
+/* =====================================================
+   DELETE ITEM
+===================================================== */
 
-reader.onload=()=>resolve(reader
+async function deleteItem(id){
+
+  if(!checkStaffSession()) return;
+
+  if(!confirm('ยืนยันลบรายการนี้?')) return;
+
+  try{
+
+    const data = await api('deleteMemberOffer',{id:id});
+
+    if(!data.success){
+      throw new Error(data.message || 'ลบไม่สำเร็จ');
+    }
+
+    showStatus('ลบรายการสำเร็จ');
+
+    await loadItems();
+
+  }catch(error){
+
+    showStatus(error.message,true);
+
+  }
+}
+
+
+/* =====================================================
+   START PAGE
+===================================================== */
+
+window.addEventListener('DOMContentLoaded',function(){
+
+  staffPIN = sessionStorage.getItem(STAFF_SESSION_KEY) || '';
+
+  if(!staffPIN){
+
+    showStatus(
+      'กรุณาเข้าสู่ระบบผ่าน HANA CAM Staff Center ก่อนเปิดหน้านี้',
+      true
+    );
+
+    document.getElementById('itemsList').innerHTML =
+      '<div class="small">ไม่พบข้อมูลการเข้าสู่ระบบ กรุณากลับไปที่ Staff Center</div>';
+
+    return;
+  }
+
+  loadItems();
+
+});
+
+</script>
+</body>
+</html>
+```
